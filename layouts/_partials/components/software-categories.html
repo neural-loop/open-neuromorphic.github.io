@@ -1,17 +1,31 @@
 {{/* INPUT CONTRACT
-. (any) — renders software taxonomy category counts and landing-page links
+. (Page) optional — renders software category counts and landing-page links with active highlight
 */}}
 {{ $sw := partialCached "logic/get-software-index.html" . }}
+{{ $currentRel := "" }}
+{{ with .RelPermalink }}{{ $currentRel = . }}{{ end }}
 
 <div class="mb-8">
   <div class="content-panel p-5">
     <ul class="space-y-2">
+      {{ with $sw.main_page }}
+        {{ $isAllActive := eq $currentRel .RelPermalink }}
+        <li class="pb-2 border-b border-border dark:border-darkmode-border">
+          <a class="px-3 py-2 rounded-lg no-underline flex justify-between items-center transition-colors {{ if $isAllActive }}text-primary dark:text-darkmode-primary font-semibold bg-body/80 dark:bg-white/5{{ else }}hover:bg-body dark:hover:bg-white/5 hover:text-primary dark:hover:text-darkmode-primary{{ end }}"
+             href="{{ .RelPermalink }}"
+             style="min-width: 150px;">
+            <span class="text-base font-semibold">All Software</span>
+            <span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 text-xs font-bold px-2.5 py-0.5 rounded-full">{{ len $sw.all }}</span>
+          </a>
+        </li>
+      {{ end }}
       {{ range $sw.categories }}
+        {{ $isActive := and .landing_page (eq $currentRel .landing_page.RelPermalink) }}
         <li>
-          <a class="px-3 py-2 rounded-lg hover:bg-body dark:hover:bg-white/5 hover:text-primary dark:hover:text-darkmode-primary flex justify-between items-center transition-colors"
+          <a class="px-3 py-2 rounded-lg no-underline flex justify-between items-center transition-colors {{ if $isActive }}text-primary dark:text-darkmode-primary font-semibold bg-body/80 dark:bg-white/5{{ else }}hover:bg-body dark:hover:bg-white/5 hover:text-primary dark:hover:text-darkmode-primary{{ end }}"
              href="{{ if .landing_page }}{{ .landing_page.RelPermalink }}{{ else }}#{{ end }}"
              style="min-width: 150px;">
-            <span class="text-base font-semibold">{{ .title }}</span>
+            <span class="text-base font-semibold">{{ .link_title }}</span>
             <span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 text-xs font-bold px-2.5 py-0.5 rounded-full">{{ .count }}</span>
           </a>
         </li>

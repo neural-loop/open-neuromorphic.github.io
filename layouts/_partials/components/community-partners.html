@@ -22,14 +22,28 @@
               {{- range $supporter := $supporters -}}
                 {{- $display_name := $supporter.name -}}
                 {{- $display_page_path := $supporter.page_path -}}
+                {{- $display_slug := $supporter.slug | default "" -}}
                 {{- if $supporter.hero_display -}}
                   {{- $display_name = $supporter.hero_display.name -}}
                   {{- $display_page_path = $supporter.hero_display.page_path -}}
+                  {{- $display_slug = $supporter.hero_display.slug | default $display_slug -}}
                 {{- end -}}
 
                 {{- $page := "" -}}
-                {{- with $display_page_path -}}
-                  {{- $page = site.GetPage . -}}
+                {{- if $display_slug -}}
+                  {{- with index $tagIndex.software_by_slug $display_slug -}}
+                    {{- $page = . -}}
+                  {{- end -}}
+                {{- end -}}
+                {{- if and (not $page) $display_page_path -}}
+                  {{- with site.GetPage $display_page_path -}}
+                    {{- $page = . -}}
+                  {{- else -}}
+                    {{- $fallbackSlug := path.Base (strings.TrimSuffix "/" $display_page_path) -}}
+                    {{- with index $tagIndex.software_by_slug $fallbackSlug -}}
+                      {{- $page = . -}}
+                    {{- end -}}
+                  {{- end -}}
                 {{- end -}}
 
                 {{- if $page -}}
@@ -48,7 +62,7 @@
                   {{- $data_attr := printf `data-contributions="%s"` (delimit $contribution_strings "<br>") | safeHTMLAttr -}}
 
                   {{- with $supporter.logo -}}
-                    {{- $img := partial "helpers/resolve-image.html" (dict "src" . "ctx" $page "command" "Fit" "size" "150x50 Lanczos") -}}
+                    {{- $img := partial "helpers/resolve-image.html" (dict "src" . "ctx" $page "command" "Fit" "size" "150x50 Lanczos") }}
                     {{- if $img.found -}}
                       <a href="{{ $page.RelPermalink }}" title="{{ $display_name }}" class="partner-logo-link px-6 py-2 flex-shrink-0" data-project-name="{{ $display_name }}" data-project-description="{{ $page.Description }}" {{ $data_attr }}>
                         <img src="{{ $img.url }}" alt="{{ $display_name }} logo" class="partner-logo h-10 w-auto max-w-[150px] object-contain {{ if $supporter.dark_logo_invert }}dark:invert{{ end }}">

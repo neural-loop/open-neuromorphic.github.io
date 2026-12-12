@@ -64,9 +64,6 @@ LAYOUT_CORE_FILES = {
     "data/town_halls.toml",
 }
 
-# scripts/ files excluded even though "scripts/" is in LAYOUT_CORE_PREFIXES
-# below: personal/manual or one-off migration tooling unrelated to the regular
-# Hugo build or content validation.
 LAYOUT_SCRIPTS_EXCLUDE = {
     "scripts/extract_transcripts.py",
     "scripts/migrate_software_hierarchy.py",
