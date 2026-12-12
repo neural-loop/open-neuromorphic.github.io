@@ -1,6 +1,6 @@
 {{- /* INPUT CONTRACT
 . (any) — site-wide cached hardware index grouped by release year
-OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages)
+OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), next_by_permalink (dict of RelPermalink -> next Page)
 */ -}}
 {{- $all_hardware := where site.RegularPages "Type" "neuromorphic-hardware" -}}
 {{- $s := newScratch -}}
@@ -37,8 +37,16 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages)
   {{- $s.SetInMap "sortedGroups" $year $pages -}}
 {{- end -}}
 
+{{- $flatLen := len $flat -}}
+{{- range $i, $p := $flat -}}
+  {{- if lt (add $i 1) $flatLen -}}
+    {{- $s.SetInMap "nextByPermalink" $p.RelPermalink (index $flat (add $i 1)) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- return (dict
   "years" $sorted_years
   "groups" ($s.Get "sortedGroups" | default dict)
   "flat" $flat
+  "next_by_permalink" ($s.Get "nextByPermalink" | default dict)
 ) -}}

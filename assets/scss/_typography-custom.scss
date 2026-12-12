@@ -18,7 +18,9 @@ $link-underline-hover-color: var(--color-secondary);
   color: var(--color-primary);
 }
 
-nav#TableOfContents {
+nav#TableOfContents,
+nav.toc-nav,
+nav.mobile-toc {
   background-color: transparent !important;
 
   ul, ol {
@@ -56,7 +58,9 @@ nav#TableOfContents {
 }
 
 .dark {
-  nav#TableOfContents {
+  nav#TableOfContents,
+  nav.toc-nav,
+  nav.mobile-toc {
     a {
       &:hover {
         background-color: rgba(255, 255, 255, 0.05);
@@ -135,9 +139,9 @@ h1 a, h2 a, h3 a, h4 a, h5 a {
   @apply text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-darkmode-primary transition-colors no-underline;
 }
 
-.event-card .date-badge {
+.date-badge {
   background-color: var(--color-primary);
-  @apply text-white dark:text-darkmode-theme-dark py-2 px-4 rounded-md text-sm font-semibold inline-block;
+  @apply text-white dark:text-darkmode-theme-dark px-2.5 py-1 rounded-full text-xs font-semibold inline-block tracking-wide;
 }
 
 .image-attribution-caption {

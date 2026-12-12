@@ -30,7 +30,7 @@
     </div>
     <div class="flex justify-center items-center">
         {{ if $image }}
-          {{ partial "image" (dict "src" $image "ctx" $page "alt" $product "class" "bg-white rounded" "size" "x200") }}
+          {{ partial "image" (dict "src" $image "ctx" $page "alt" $product "class" "bg-white p-2 rounded-lg border border-border/60" "size" "x200") }}
         {{ end }}
     </div>
   </div>

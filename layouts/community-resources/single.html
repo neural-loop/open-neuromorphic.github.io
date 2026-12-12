@@ -7,7 +7,7 @@
         <div class="lg:col-8">
           {{ if .Params.video }}
             <div class="mb-6">
-              <div class="rounded-lg overflow-hidden shadow-lg">
+              <div class="rounded-xl overflow-hidden shadow-lg border border-border dark:border-darkmode-border">
                 {{ partial "youtube-lite.html" (dict "id" .Params.video) }}
               </div>
               {{ with .Params.website }}
@@ -73,11 +73,11 @@
 
         <aside class="lg:col-4 mt-8 lg:mt-0">
           <div class="sticky top-24">
-            <div class="p-6 rounded-lg bg-theme-light dark:bg-darkmode-theme-light shadow-lg">
+            <div class="content-panel p-6">
               {{ with .Params.image }}
                 {{ $img := partial "helpers/resolve-image.html" (dict "src" . "ctx" $ "command" "Fit" "size" "200x200") }}
                 {{ if $img.found }}
-                  <div class="p-2 bg-white dark:bg-gray-800 rounded-lg mb-4 flex justify-center">
+                  <div class="p-3 bg-white dark:bg-white/95 rounded-lg border border-border/60 mb-4 flex justify-center">
                     <img src="{{ $img.url }}" alt="{{ $.Title }} logo" class="max-h-32 w-auto">
                   </div>
                 {{ end }}

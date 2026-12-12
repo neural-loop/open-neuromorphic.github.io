@@ -35,7 +35,7 @@
 {{ end }}
 
 <div id="og-image-modal" class="fixed inset-0 bg-black bg-opacity-70 z-[100] hidden items-center justify-center p-4 backdrop-blur-sm">
-  <div class="bg-white dark:bg-darkmode-theme-dark rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+  <div class="bg-white dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
     <div class="flex justify-between items-center p-4 border-b border-border dark:border-darkmode-border flex-shrink-0">
       <h3 class="text-xl font-bold">Social Media Assets</h3>
       <button id="og-modal-close" class="p-2 -mr-2 text-2xl hover:text-primary dark:hover:text-darkmode-primary" aria-label="Close modal">×</button>
@@ -51,17 +51,20 @@
 {{ if site.Params.search.enable }}
 {{ $fuseJS := resources.Get "plugins/fuse.min.js" | minify | fingerprint }}
 <div id="search-modal"
-     class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-start justify-center pt-16 md:pt-24 backdrop-blur-sm"
+     class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden items-start justify-center pt-16 md:pt-24 px-4 backdrop-blur-sm"
      data-search-modal
      data-search-index-url="{{ (site.Home.OutputFormats.Get `SearchIndex`).RelPermalink }}"
      data-fuse-js-src="{{ $fuseJS.RelPermalink }}">
-  <div class="bg-white dark:bg-darkmode-theme-dark rounded-lg shadow-xl w-full max-w-3xl max-h-[80vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="bg-white dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl shadow-xl w-full max-w-3xl max-h-[80vh] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
     <div class="flex justify-between items-center p-4 border-b border-border dark:border-darkmode-border flex-shrink-0">
-      <h3 id="search-modal-title" class="text-xl font-bold">Search</h3>
+      <div class="flex items-center gap-3">
+        <h3 id="search-modal-title" class="text-xl font-bold">Search</h3>
+        <kbd class="hidden sm:inline-flex items-center px-2 py-0.5 text-xs font-mono rounded border border-border dark:border-darkmode-border bg-body dark:bg-darkmode-theme-dark text-gray-500 dark:text-gray-400">Esc</kbd>
+      </div>
       <button class="p-2 -mr-2 text-2xl hover:text-primary dark:hover:text-darkmode-primary" aria-label="Close search" data-search-close>×</button>
     </div>
     <div class="p-4 flex-shrink-0">
-      <input type="text" id="search-input" class="form-input w-full" placeholder="Type to search..." autocomplete="off">
+      <input type="text" id="search-input" class="form-input w-full" placeholder="Type to search... (⌘K / Ctrl+K)" autocomplete="off">
     </div>
     <div id="search-results" class="overflow-y-auto p-4 space-y-2">
       <div class="text-center text-gray-500 py-4" id="search-placeholder">Start typing to see results.</div>

@@ -2,11 +2,24 @@
 is_github (bool)   required
 is_gitlab (bool)   required
 repo_path (string) required
+stars     (int)    optional — build-time star count from github_stars.json
 class     (string) optional — image CSS classes, default "h-5"
 */}}
 {{- $class := .class | default "h-5" -}}
+{{- $stars := int (.stars | default 0) -}}
 {{- if .is_github -}}
-  <img class="{{ $class }}" src="https://img.shields.io/github/stars/{{ .repo_path }}.svg?style=social" alt="GitHub Stars">
+  {{- $label := "GitHub" -}}
+  {{- if gt $stars 0 -}}
+    {{- if ge $stars 1000 -}}
+      {{- $label = printf "%.1fk" (div (float $stars) 1000.0) | replaceRE `\.0k$` `k` -}}
+    {{- else -}}
+      {{- $label = string $stars -}}
+    {{- end -}}
+  {{- end -}}
+  <a href="https://github.com/{{ .repo_path }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-300/80 dark:bg-amber-900/30 dark:text-amber-200 dark:border-amber-500/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition-colors no-underline" title="View on GitHub">
+    <svg class="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.25l2.955 5.987 6.607.96-4.781 4.66 1.129 6.58L12 17.33l-5.91 3.107 1.129-6.58-4.781-4.66 6.607-.96L12 2.25z"/></svg>
+    <span>{{ $label }}</span>
+  </a>
 {{- else if .is_gitlab -}}
   <img class="{{ $class }}" src="https://img.shields.io/gitlab/stars/{{ .repo_path }}.svg?style=social" alt="GitLab Stars">
 {{- end -}}

@@ -6,7 +6,7 @@
       <div class="row justify-center">
         <aside class="lg:col-4 mb-8">
           <div class="sticky top-24">
-            <div class="p-6 rounded-lg bg-theme-light dark:bg-darkmode-theme-light shadow-lg">
+            <div class="content-panel p-6">
               {{ if .Params.image }}
                 {{ partial "image" (dict "src" .Params.image "ctx" . "alt" .Title "class" "mx-auto mb-6 rounded-full" "size" "150x150" "command" "Fill") }}
               {{ end }}
@@ -100,7 +100,7 @@
           {{ end }}
 
           {{ if not (or $initiativeContributions $sortedTimelineItems) }}
-            <div class="p-6 rounded bg-theme-light dark:bg-darkmode-theme-light shadow text-center">
+            <div class="content-panel p-6 text-center">
               <p class="text-lg text-gray-600 dark:text-gray-400">No specific contributions found for this individual.</p>
             </div>
           {{ end }}

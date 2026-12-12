@@ -30,7 +30,7 @@ view_all_text    (string) required
   {{ end }}
 
   {{ if $featured_event }}
-    <div class="bg-theme-light dark:bg-darkmode-theme-light p-4 md:p-6 rounded-lg shadow-lg">
+    <div class="content-panel p-5 md:p-6">
       <div class="flex flex-col lg:flex-row lg:space-x-6">
         <div class="lg:w-2/3 mb-6 lg:mb-0">
           <h4 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">Most Recent:</h4>
@@ -42,12 +42,12 @@ view_all_text    (string) required
               <a href="{{ $featured_event.RelPermalink }}" class="relative inline-block group">
                 {{ if $thumb.resource }}
                   {{ $processed := partial "helpers/resolve-image.html" (dict "resource" $thumb.resource "command" "Fill" "size" "150x84 Lanczos") }}
-                  <img src="{{ $processed.url }}" alt="{{ $thumb.alt }}" class="w-[150px] h-[84px] rounded object-cover">
+                  <img src="{{ $processed.url }}" alt="{{ $thumb.alt }}" class="w-[150px] h-[84px] rounded-lg object-cover">
                 {{ else if $thumb.url }}
-                  <img src="{{ $thumb.url }}" alt="{{ $thumb.alt }}" class="w-[150px] h-[84px] rounded object-cover">
+                  <img src="{{ $thumb.url }}" alt="{{ $thumb.alt }}" class="w-[150px] h-[84px] rounded-lg object-cover">
                 {{ end }}
                 {{ if $featured_event.Params.video }}
-                  {{ partial "components/video-play-overlay.html" (dict "size_class" "w-10 h-10" "icon_size_class" "w-6 h-6" "rounding_class" "rounded") }}
+                  {{ partial "components/video-play-overlay.html" (dict "size_class" "w-10 h-10" "icon_size_class" "w-6 h-6" "rounding_class" "rounded-lg") }}
                 {{ end }}
               </a>
             </div>
@@ -76,15 +76,15 @@ view_all_text    (string) required
         </div>
 
         {{ if $other_recent_events }}
-          <div class="lg:w-1/3 lg:pl-6 lg:border-l lg:border-gray-200 dark:lg:border-gray-700">
+          <div class="lg:w-1/3 pt-6 border-t border-border dark:border-darkmode-border lg:pt-0 lg:border-t-0 lg:pl-6 lg:border-l">
             <h4 class="text-lg font-semibold mb-3 text-gray-700 dark:text-gray-300 text-center lg:text-left">Also in {{ $section_title }}:</h4>
-            <ul class="space-y-2">
+            <ul class="space-y-2.5">
               {{ range $other_event := $other_recent_events }}
-                <li class="border-b border-gray-200 dark:border-gray-700 pb-2 last:border-b-0 last:pb-0">
+                <li class="border-b border-border/70 dark:border-darkmode-border/70 pb-2.5 last:border-b-0 last:pb-0">
                   <a href="{{ $other_event.RelPermalink }}" class="text-primary dark:text-darkmode-primary hover:underline text-sm font-medium block leading-tight">
                     {{ $other_event.Title | truncate 60 }}
                   </a>
-                  <p class="text-xs text-gray-500 dark:text-gray-400">{{ $other_event.Date.Format "Jan 2, 2006" }}</p>
+                  <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{ $other_event.Date.Format "Jan 2, 2006" }}</p>
                 </li>
               {{ end }}
             </ul>
@@ -93,7 +93,7 @@ view_all_text    (string) required
       </div>
     </div>
   {{ else }}
-    <div class="bg-theme-light dark:bg-darkmode-theme-light p-6 rounded-lg shadow-md text-center">
+    <div class="content-panel p-6 text-center">
       <p class="text-gray-600 dark:text-gray-400 mb-4">No recent events to display for this category.</p>
       <a href="{{ $resolved_view_all.url }}" class="btn btn-new-primary">{{ $view_all_text }}</a>
     </div>

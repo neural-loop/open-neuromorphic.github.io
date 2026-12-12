@@ -14,48 +14,51 @@ image_size (string) optional — default "500x"
 
 {{ $base_class := "event-card" }}
 {{ $variant_class := printf "%s--%s" $base_class $variant }}
+{{ $surface_class := cond (eq $variant "featured") "card-surface p-5 md:p-6" "card-surface-interactive p-5 h-full" }}
 
-<div class="{{ $base_class }} {{ $variant_class }} {{ if eq $variant "wide" }}row{{ end }}">
-  <div class="{{ if eq $variant "wide" }}lg:col-4 md:col-12{{ end }} {{ $base_class }}__media-container">
-    {{ if and (eq $variant "featured") $video_id }}
-      <div class="mb-4 rounded">
-        {{ partial "youtube-lite.html" (dict "id" $video_id) }}
-      </div>
-    {{ else }}
-      <a href="{{ $ctx.RelPermalink }}" class="{{ $base_class }}__image-link relative block group">
-        {{ if $thumb.resource }}
-          {{ $img := partial "helpers/resolve-image.html" (dict "resource" $thumb.resource "command" "Resize" "size" (printf "%s Lanczos" $image_size)) }}
-          <img src="{{ $img.url }}" alt="{{ $thumb.alt }}" class="{{ $base_class }}__image w-full object-cover rounded">
-        {{ else if $thumb.url }}
-          <img src="{{ $thumb.url }}" alt="{{ $thumb.alt }}" class="{{ $base_class }}__image w-full object-cover rounded">
-        {{ end }}
-        {{ if $video_id }}
-          {{ partial "components/video-play-overlay.html" (dict "rounding_class" "rounded") }}
-        {{ end }}
-      </a>
-    {{ end }}
-  </div>
+<div class="{{ $base_class }} {{ $variant_class }} {{ $surface_class }}">
+  <div class="{{ if eq $variant "wide" }}row items-center{{ else }}flex flex-col h-full{{ end }}">
+    <div class="{{ if eq $variant "wide" }}lg:col-4 md:col-12{{ end }} {{ $base_class }}__media-container">
+      {{ if and (eq $variant "featured") $video_id }}
+        <div class="mb-4 rounded-lg overflow-hidden">
+          {{ partial "youtube-lite.html" (dict "id" $video_id) }}
+        </div>
+      {{ else }}
+        <a href="{{ $ctx.RelPermalink }}" class="{{ $base_class }}__image-link relative block group">
+          {{ if $thumb.resource }}
+            {{ $img := partial "helpers/resolve-image.html" (dict "resource" $thumb.resource "command" "Resize" "size" (printf "%s Lanczos" $image_size)) }}
+            <img src="{{ $img.url }}" alt="{{ $thumb.alt }}" class="{{ $base_class }}__image w-full object-cover rounded-lg">
+          {{ else if $thumb.url }}
+            <img src="{{ $thumb.url }}" alt="{{ $thumb.alt }}" class="{{ $base_class }}__image w-full object-cover rounded-lg">
+          {{ end }}
+          {{ if $video_id }}
+            {{ partial "components/video-play-overlay.html" (dict "rounding_class" "rounded-lg") }}
+          {{ end }}
+        </a>
+      {{ end }}
+    </div>
 
-  <div class="{{ if eq $variant "wide" }}lg:col-8 md:col-12{{ end }} {{ $base_class }}__content-container">
-    <h4 class="{{ $base_class }}__title {{ if eq $variant "wide" }}mb-3 md:pt-4 lg:pt-0{{ else }}mb-3{{ end }}">
-      <a href="{{ $ctx.RelPermalink }}">{{ $ctx.Title }}</a>
-    </h4>
-    <ul class="{{ $base_class }}__meta-list">
-      <li class="{{ $base_class }}__meta-item inline-flex items-center">
-        {{ partial "icon.html" (dict "style" "regular" "name" "circle-user" "class" "mr-2") }}<span>{{ partial "components/author-links.html" $ctx }}</span>
-      </li>
-      {{ if and $displayDate (not $displayDate.IsZero) }}
+    <div class="{{ if eq $variant "wide" }}lg:col-8 md:col-12{{ else }}flex flex-col flex-grow{{ end }} {{ $base_class }}__content-container">
+      <h4 class="{{ $base_class }}__title {{ if eq $variant "wide" }}mb-3 md:pt-4 lg:pt-0{{ else }}mb-3{{ end }}">
+        <a href="{{ $ctx.RelPermalink }}" class="hover:text-primary dark:hover:text-darkmode-primary transition-colors">{{ $ctx.Title }}</a>
+      </h4>
+      <ul class="{{ $base_class }}__meta-list text-sm text-gray-600 dark:text-gray-400">
         <li class="{{ $base_class }}__meta-item inline-flex items-center">
-          {{ partial "icon.html" (dict "style" "regular" "name" "calendar" "class" "mr-2") }}{{ $displayDate.Format "January 2, 2006" }}
+          {{ partial "icon.html" (dict "style" "regular" "name" "circle-user" "class" "mr-2") }}<span>{{ partial "components/author-links.html" $ctx }}</span>
         </li>
-      {{ end }}
-      {{ if $times.is_upcoming }}
-        <li class="{{ $base_class }}__meta-item inline-flex items-center">
-          {{ partial "icon.html" (dict "style" "regular" "name" "clock" "class" "mr-2") }}
-          {{ partial "components/event-time.html" (dict "start" $times.start "end" $times.end "time_zone" $times.zone_string) }}
-        </li>
-      {{ end }}
-    </ul>
-    <p class="{{ $base_class }}__description {{ if eq $variant "wide" }}mb-2{{ else }}mb-6{{ end }}">{{ $ctx.Description }}</p>
+        {{ if and $displayDate (not $displayDate.IsZero) }}
+          <li class="{{ $base_class }}__meta-item inline-flex items-center">
+            {{ partial "icon.html" (dict "style" "regular" "name" "calendar" "class" "mr-2") }}{{ $displayDate.Format "January 2, 2006" }}
+          </li>
+        {{ end }}
+        {{ if $times.is_upcoming }}
+          <li class="{{ $base_class }}__meta-item inline-flex items-center">
+            {{ partial "icon.html" (dict "style" "regular" "name" "clock" "class" "mr-2") }}
+            {{ partial "components/event-time.html" (dict "start" $times.start "end" $times.end "time_zone" $times.zone_string) }}
+          </li>
+        {{ end }}
+      </ul>
+      <p class="{{ $base_class }}__description {{ if eq $variant "wide" }}mb-2{{ else }}mb-2 flex-grow{{ end }}">{{ $ctx.Description }}</p>
+    </div>
   </div>
 </div>

@@ -3,11 +3,11 @@
 */}}
 {{ $page := . }}
 {{ with $page.Params }}
-<div class="p-6 rounded-lg bg-theme-light dark:bg-darkmode-theme-light shadow-lg">
+<div class="content-panel p-6">
   {{ with .logo }}
     {{ $img := partial "helpers/resolve-image.html" (dict "src" . "ctx" $page "command" "Fit" "size" "200x200") }}
     {{ if $img.found }}
-      <div class="p-2 bg-white dark:bg-gray-800 rounded-lg mb-4 flex justify-center">
+      <div class="p-3 bg-white dark:bg-white/95 rounded-lg border border-border/60 mb-4 flex justify-center">
         <img src="{{ $img.url }}" alt="{{ $page.Title }} logo" class="max-h-24 w-auto">
       </div>
     {{ end }}
@@ -34,7 +34,7 @@
 
   <div class="flex justify-center items-center space-x-2 mb-4">
     {{ $repo := partial "logic/get-repo-info.html" $page }}
-    {{ partial "software/stars-badge.html" (dict "is_github" $repo.is_github "is_gitlab" $repo.is_gitlab "repo_path" $repo.repo_path "class" "inline-block h-5") }}
+    {{ partial "software/stars-badge.html" (dict "is_github" $repo.is_github "is_gitlab" $repo.is_gitlab "repo_path" $repo.repo_path "stars" $repo.stars "class" "inline-block h-5") }}
   </div>
 
   <div class="border-t border-border dark:border-darkmode-border pt-4">

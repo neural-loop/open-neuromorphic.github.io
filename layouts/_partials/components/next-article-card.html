@@ -5,7 +5,7 @@
 
 {{ if $next_page }}
 <div class="next-article-card-container mt-8 border-t border-border dark:border-darkmode-border pt-6">
-  <a href="{{ $next_page.RelPermalink }}" class="next-article-card group block p-4">
+  <a href="{{ $next_page.RelPermalink }}" class="next-article-card group block p-3 rounded-xl border border-transparent hover:border-border dark:hover:border-darkmode-border hover:bg-body/70 dark:hover:bg-white/5 transition-all">
     <div class="flex items-center gap-4">
 
       <div class="flex-shrink-0">
@@ -16,16 +16,16 @@
         {{ end }}
 
         {{ if $imgUrl }}
-          <img src="{{ $imgUrl }}" alt="Image of {{ $next_page.Title }}" class="w-20 h-20 object-cover rounded-md">
+          <img src="{{ $imgUrl }}" alt="Image of {{ $next_page.Title }}" class="w-20 h-20 object-cover rounded-lg">
         {{ else }}
-          <div class="w-20 h-20 bg-gray-200 dark:bg-darkmode-theme-dark flex items-center justify-center rounded-md">
+          <div class="w-20 h-20 bg-gray-200 dark:bg-darkmode-theme-dark flex items-center justify-center rounded-lg">
             {{ partial "icon.html" (dict "style" "solid" "name" "microchip" "class" "text-3xl text-gray-400") }}
           </div>
         {{ end }}
       </div>
 
       <div class="flex-grow">
-        <p class="text-sm font-medium text-gray-500 dark:text-gray-400">Next article</p>
+        <p class="text-xs uppercase tracking-wider font-semibold text-gray-500 dark:text-gray-400">Next article</p>
         <h4 class="text-md font-bold text-dark dark:text-darkmode-dark group-hover:text-primary dark:group-hover:text-darkmode-primary transition-colors">
           {{ $next_page.Title }}
         </h4>

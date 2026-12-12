@@ -6,6 +6,20 @@ class (string) optional — extra CSS classes
 {{ $class := .class | default "" }}
 {{ $ancestors := partial "logic/get-breadcrumbs.html" $ctx }}
 
+{{- if not $ctx.IsHome -}}
+  {{- $mobileBackUrl := site.Home.RelPermalink -}}
+  {{- $mobileBackLabel := "Home" -}}
+  {{- if gt (len $ancestors) 0 -}}
+    {{- $parent := index $ancestors (sub (len $ancestors) 1) -}}
+    {{- $mobileBackUrl = $parent.RelPermalink -}}
+    {{- $mobileBackLabel = $parent.Title -}}
+  {{- end -}}
+  <a href="{{ $mobileBackUrl }}" class="{{ $class }} inline-flex md:hidden items-center gap-1.5 text-sm font-medium text-primary dark:text-darkmode-primary hover:underline">
+    {{ partial "icon.html" (dict "style" "solid" "name" "chevron-right" "class" "h-3 w-3 rotate-180") }}
+    <span>{{ $mobileBackLabel }}</span>
+  </a>
+{{- end -}}
+
 <nav aria-label="Breadcrumb" class="{{ $class }} hidden md:inline-flex">
   <ol class="flex flex-wrap items-center capitalize text-sm space-x-2">
     <li>
@@ -17,7 +31,7 @@ class (string) optional — extra CSS classes
     {{ range $ancestors }}
       <li class="text-gray-400 dark:text-gray-500" aria-hidden="true">/</li>
       <li>
-        <a class="breadcrumb-link-parent text-indigo-600 dark:text-indigo-400" href="{{ .RelPermalink }}">
+        <a class="breadcrumb-link-parent text-primary dark:text-darkmode-primary" href="{{ .RelPermalink }}">
           <span class="breadcrumb-link-text">{{ .Title }}</span>
         </a>
       </li>

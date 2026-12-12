@@ -115,6 +115,12 @@ main {
     border-collapse: separate;
     border-spacing: 0;
 
+    @media (max-width: 767.98px) {
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
     &:before {
       content: none !important;
     }

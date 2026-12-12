@@ -4,15 +4,15 @@
 {{ $sw := partialCached "logic/get-software-index.html" . }}
 
 <div class="mb-8">
-  <div class="content-panel p-6">
-    <ul class="space-y-4">
+  <div class="content-panel p-5">
+    <ul class="space-y-2">
       {{ range $sw.categories }}
         <li>
-          <a class="hover:text-primary dark:hover:text-darkmode-primary flex justify-between items-center"
+          <a class="px-3 py-2 rounded-lg hover:bg-body dark:hover:bg-white/5 hover:text-primary dark:hover:text-darkmode-primary flex justify-between items-center transition-colors"
              href="{{ if .landing_page }}{{ .landing_page.RelPermalink }}{{ else }}#{{ end }}"
              style="min-width: 150px;">
-            <span class="text-xl font-semibold">{{ .title }}</span>
-            <span class="dark:bg-gray-500 dark:text-white bg-gray-300 font-bold text-black px-2 py-1 rounded-lg">{{ .count }}</span>
+            <span class="text-base font-semibold">{{ .title }}</span>
+            <span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200 text-xs font-bold px-2.5 py-0.5 rounded-full">{{ .count }}</span>
           </a>
         </li>
       {{ end }}

@@ -65,9 +65,9 @@ software_pages (dict) required — map of software slug -> Page from logic/get-t
 
   <div class="open-issues-list">
     {{ if and $all_issues (gt (len $all_issues) 0) }}
-      <ul class="divide-y divide-border dark:divide-darkmode-border rounded-lg border border-border dark:border-darkmode-border bg-theme-light dark:bg-darkmode-theme-light/30 overflow-hidden">
+      <ul class="divide-y divide-border dark:divide-darkmode-border rounded-xl border border-border dark:border-darkmode-border bg-theme-light dark:bg-darkmode-theme-light overflow-hidden">
         {{ range $all_issues }}
-          <li class="issue-item p-3 flex items-center gap-4">
+          <li class="issue-item p-3.5 flex items-center gap-4 hover:bg-body/60 dark:hover:bg-white/[0.03] transition-colors">
             <div class="flex-grow">
               <a href="{{ .url }}" target="_blank" rel="noopener" class="styled-link font-medium">
                 {{- .title -}}
@@ -76,7 +76,7 @@ software_pages (dict) required — map of software slug -> Page from logic/get-t
               {{ with .tags }}
                 <div class="flex flex-wrap gap-1.5 mt-1.5">
                   {{ range . }}
-                    <span data-issue-tag="{{ . }}" class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900 dark:text-indigo-200">{{ . }}</span>
+                    <span data-issue-tag="{{ . }}" class="text-xs font-medium px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-200">{{ . }}</span>
                   {{ end }}
                 </div>
               {{ end }}

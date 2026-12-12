@@ -1,10 +1,23 @@
 {{ define "main" }}
 {{ partial "page-header" . }}
+{{ $hasMobileToc := and .Params.showTableOfContents (partial "helpers/has-toc.html" .) }}
 
 <section class="section pt-6">
   <div class="container">
     <div class="row lg:items-stretch">
       <article class="lg:col-8">
+        {{ partial "components/sidebar-nav-guide.html" (dict "ctx" . "title" "ONR Program Guide" "items" hugo.Data.nav_sidebars.onr "variant" "mobile") }}
+        {{ if $hasMobileToc }}
+          <details class="lg:hidden mb-6 content-panel overflow-hidden group">
+            <summary class="p-4 cursor-pointer font-semibold flex items-center justify-between list-none [&::-webkit-details-marker]:hidden">
+              <span>On This Page</span>
+              {{ partial "icon.html" (dict "style" "solid" "name" "chevron-right" "class" "h-4 w-4 text-primary dark:text-darkmode-primary transition-transform duration-200 group-open:rotate-90") }}
+            </summary>
+            <div class="px-3 pb-4 pt-3 border-t border-border dark:border-darkmode-border">
+              {{ .TableOfContents | replaceRE `id="TableOfContents"` `class="mobile-toc"` | safeHTML }}
+            </div>
+          </details>
+        {{ end }}
         {{ partial "components/metadata-bar.html" (dict "ctx" . "type" "blog") }}
         <div class="content-panel p-6 mb-8">
           <h2 class="text-2xl font-bold mb-4">Resource Details</h2>

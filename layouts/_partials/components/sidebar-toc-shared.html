@@ -8,7 +8,7 @@
   </div>
   <div class="sticky top-24 space-y-6">
     <div class="px-3 pt-5 pb-5 content-panel">
-      <div class="pb-3">
+      <div class="pb-3 px-3">
         <strong class="text-xl">Table of Contents</strong>
       </div>
       <div id="tableOfContentContainer" class="max-h-[calc(100vh-28rem)] overflow-y-auto">
@@ -16,20 +16,10 @@
       </div>
 
       {{ if eq .Type "neuromorphic-hardware" }}
-      {{ $hw := partialCached "logic/get-sorted-hardware.html" . }}
-      {{ $sorted_hardware := $hw.flat }}
-      {{ $currentPageIndex := -1 }}
-      {{ range $index, $page := $sorted_hardware }}
-      {{ if eq $page.RelPermalink $.RelPermalink }}
-      {{ $currentPageIndex = $index }}
-      {{ end }}
-      {{ end }}
-
-      {{ if and (ne $currentPageIndex -1) (lt $currentPageIndex (sub (len $sorted_hardware) 1)) }}
-      {{ $nextPageIndex := add $currentPageIndex 1 }}
-      {{ $next_page := index $sorted_hardware $nextPageIndex }}
-      {{ partial "components/next-article-card.html" $next_page }}
-      {{ end }}
+        {{ $hw := partialCached "logic/get-sorted-hardware.html" . }}
+        {{ with index $hw.next_by_permalink .RelPermalink }}
+          {{ partial "components/next-article-card.html" . }}
+        {{ end }}
       {{ end }}
     </div>
   </div>

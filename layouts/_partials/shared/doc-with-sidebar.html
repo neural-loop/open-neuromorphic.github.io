@@ -6,6 +6,10 @@ show_edit_cta (bool)   optional — render GitHub edit CTA below content
 {{ $ctx := .ctx }}
 {{ $sidebar := .sidebar }}
 {{ $show_edit_cta := .show_edit_cta | default false }}
+{{ $isGov := strings.Contains $sidebar "governance" }}
+{{ $guideTitle := cond $isGov "Governance Guide" "ONR Program Guide" }}
+{{ $guideItems := cond $isGov hugo.Data.nav_sidebars.governance hugo.Data.nav_sidebars.onr }}
+{{ $hasMobileToc := and $ctx.IsPage $ctx.Params.showTableOfContents (partial "helpers/has-toc.html" $ctx) }}
 
 {{ partial "page-header" $ctx }}
 <section class="section {{ if $ctx.IsPage }}pt-6{{ else }}pt-7{{ end }}">
@@ -13,6 +17,18 @@ show_edit_cta (bool)   optional — render GitHub edit CTA below content
     <div class="row lg:items-stretch">
       {{ if $ctx.IsPage }}
         <article class="lg:col-8">
+          {{ partial "components/sidebar-nav-guide.html" (dict "ctx" $ctx "title" $guideTitle "items" $guideItems "variant" "mobile") }}
+          {{ if $hasMobileToc }}
+            <details class="lg:hidden mb-6 content-panel overflow-hidden group">
+              <summary class="p-4 cursor-pointer font-semibold flex items-center justify-between list-none [&::-webkit-details-marker]:hidden">
+                <span>On This Page</span>
+                {{ partial "icon.html" (dict "style" "solid" "name" "chevron-right" "class" "h-4 w-4 text-primary dark:text-darkmode-primary transition-transform duration-200 group-open:rotate-90") }}
+              </summary>
+              <div class="px-3 pb-4 pt-3 border-t border-border dark:border-darkmode-border">
+                {{ $ctx.TableOfContents | replaceRE `id="TableOfContents"` `class="mobile-toc"` | safeHTML }}
+              </div>
+            </details>
+          {{ end }}
           <div class="content mb-10">
             {{ $ctx.Content }}
           </div>
@@ -32,6 +48,7 @@ show_edit_cta (bool)   optional — render GitHub edit CTA below content
         </article>
       {{ else }}
         <div class="lg:col-8">
+          {{ partial "components/sidebar-nav-guide.html" (dict "ctx" $ctx "title" $guideTitle "items" $guideItems "variant" "mobile") }}
           <div class="content">
             {{ $ctx.Content }}
           </div>
