@@ -1,11 +1,12 @@
-/* assets/scss/components/_card-surface.scss */
 .card-surface {
-  @apply bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl shadow-md transition-all duration-300;
+  @apply bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl transition-all duration-300;
+  box-shadow: var(--card-shadow);
 }
 
 .card-surface-interactive {
   @apply card-surface;
   &:hover {
-    @apply shadow-lg border-primary/50 dark:border-darkmode-primary/50 -translate-y-1;
+    @apply border-primary/40 dark:border-darkmode-primary/50 -translate-y-0.5;
+    box-shadow: var(--card-shadow-hover);
   }
 }

@@ -14,22 +14,24 @@ const purgecssOptions = {
     /dark/, /show/, /dragging/, /fullscreen/, /loaded/, /visible/,
     'contributor-socials',
     'is-mobile-nav-open',
+    'is-active',
+    'copied',
     'contribution-bubble',
+    'bubble-content',
     'bubble-title',
     'bubble-description',
     'bubble-separator',
     'bubble-contributions',
     'is-highlighted',
-
-    // btn-* — defined in _buttons.scss with complex SCSS nesting; not detectable from hugo_stats.json
+    'col-span-full',
+    'scale-100',
+    'opacity-100',
+    'bg-fuchsia-200/75',
+    'dark:bg-fuchsia-500/50',
+    'dark:hover:bg-darkmode-theme-dark/50',
+    'divide-border',
+    'dark:divide-darkmode-border',
     /^btn-/,
-
-    // mission-board-filters.js dynamically adds these classes for active filter state
-    'bg-indigo-600',
-    'text-white',
-    /^dark:bg-indigo-/,
-    /^hover:bg-indigo-/,
-    /^dark:hover:bg-indigo-/,
   ],
 };
 

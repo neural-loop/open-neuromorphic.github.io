@@ -1,7 +1,7 @@
 {{/* INPUT CONTRACT
 . (any) — site-wide cached footer layout
 */}}
-<footer class="footer bg-gray-800 dark:bg-black text-gray-300 pt-16 pb-8 relative overflow-hidden">
+<footer class="footer bg-gray-900 dark:bg-black text-gray-300 pt-16 pb-8 relative overflow-hidden border-t border-gray-800 dark:border-darkmode-border">
   {{ with resources.Get "images/ONM.png" }}
     {{ $watermark_webp := .Process "webp" }}
     <div
@@ -19,10 +19,10 @@
         <p class="text-sm text-gray-400 mb-6">
           A global community fostering education, research, and open-source collaboration in brain-inspired AI and hardware.
         </p>
-        <ul class="social-icons flex justify-center md:justify-start space-x-3">
+        <ul class="social-icons flex justify-center md:justify-start">
           {{ range hugo.Data.social.main }}
             <li>
-              <a target="_blank" aria-label="{{ .name }}" rel="nofollow noopener" href="{{ .link | safeURL }}" class="bg-gray-700 hover:bg-primary dark:hover:bg-darkmode-primary text-white">
+              <a target="_blank" aria-label="{{ .name }}" rel="nofollow noopener" href="{{ .link | safeURL }}" class="bg-gray-800 hover:bg-primary dark:bg-gray-800 dark:hover:bg-darkmode-primary text-white dark:text-white dark:hover:text-darkmode-theme-dark">
                 {{ $iconData := partial "helpers/parse-fa-class.html" .icon }}
                 {{ partial "icon.html" (dict "style" $iconData.style "name" $iconData.name) }}
               </a>

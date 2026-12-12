@@ -1,7 +1,7 @@
 .community-partners-section {
   position: relative;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: theme('colors.theme-light');
 
   > * {
     position: relative;
@@ -11,17 +11,15 @@
   &::after {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 0;
+    pointer-events: none;
     background-image:
-      linear-gradient(45deg, theme('colors.body') 25%, transparent 105%),
-      linear-gradient(-45deg, theme('colors.body') 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, theme('colors.body') 75%),
-      linear-gradient(-45deg, transparent 75%, theme('colors.body') 75%);
-    background-size: 10px 10px;
+      linear-gradient(to right, rgba(91, 110, 225, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 110, 225, 0.055) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 75%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 75%, transparent 100%);
   }
 
   .dark & {
@@ -29,31 +27,36 @@
 
     &::after {
       background-image:
-        linear-gradient(45deg, theme('colors.darkmode.body') 25%, transparent 105%),
-        linear-gradient(-45deg, theme('colors.darkmode.body') 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, theme('colors.darkmode.body') 75%),
-        linear-gradient(-45deg, transparent 75%, theme('colors.darkmode.body') 75%);
+        linear-gradient(to right, rgba(140, 158, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 158, 255, 0.07) 1px, transparent 1px);
     }
   }
 
   .partners-slider-wrapper {
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
   }
 
   .partners-track {
-    @apply bg-white dark:bg-black;
+    @apply bg-white/80 dark:bg-darkmode-theme-light/80 backdrop-blur-sm border-y border-border/70 dark:border-darkmode-border/70;
     animation: scroll 40s linear infinite;
+    padding-bottom: 1.5rem;
+
     &:hover {
       animation-play-state: paused;
     }
-    padding-bottom: 30px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partners-track {
+      animation: none;
+    }
   }
 
   .partner-logo {
-    filter: grayscale(100%) contrast(70%) brightness(1.2);
-    opacity: 0.7;
+    filter: grayscale(100%) contrast(75%) brightness(1.1);
+    opacity: 0.72;
     transition: all 0.3s ease-in-out;
   }
 
@@ -66,8 +69,8 @@
 
   .bubbles-container {
     @apply absolute inset-0 pointer-events-none;
-    -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
   }
 
   @keyframes scroll {
@@ -81,13 +84,13 @@
 }
 
 .contribution-bubble {
-  @apply absolute top-0 left-0 dark:bg-darkmode-theme-dark text-white dark:text-darkmode-text rounded-lg shadow-lg z-40 dark:border-2 dark:border-darkmode-border;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 40%, black) 0%, color-mix(in srgb, var(--color-secondary) 40%, black) 100%);
+  @apply absolute top-0 left-0 text-white dark:text-darkmode-text rounded-xl shadow-xl z-40;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 42%, #0f172a) 0%, color-mix(in srgb, var(--color-secondary) 42%, #0f172a) 100%);
   @apply opacity-0 invisible transition-opacity ease-in-out;
   transition-duration: 300ms;
   will-change: opacity, transform;
   max-width: 280px;
-  padding: 0.75rem;
+  padding: 0.85rem;
   text-align: left;
   font-weight: 400;
 
@@ -100,7 +103,7 @@
     content: '';
     @apply absolute top-full left-1/2 -translate-x-1/2;
     @apply w-0 h-0 border-x-8 border-x-transparent border-t-8;
-    border-top-color: color-mix(in srgb, var(--color-secondary) 40%, black);
+    border-top-color: color-mix(in srgb, var(--color-secondary) 42%, #0f172a);
   }
 }
 
@@ -109,7 +112,7 @@
 }
 
 .bubble-description {
-  @apply text-xs text-gray-300 dark:text-white leading-snug;
+  @apply text-xs text-gray-200 dark:text-gray-300 leading-snug;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -117,7 +120,7 @@
 }
 
 .bubble-separator {
-  @apply h-px bg-gray-600 dark:bg-gray-500 my-2;
+  @apply h-px bg-gray-600 dark:bg-darkmode-border my-2;
 }
 
 .bubble-contributions {
@@ -125,59 +128,25 @@
 }
 
 .dark .contribution-bubble {
+  background: theme('colors.darkmode.theme-light');
+  border: 1px solid theme('colors.darkmode.border');
+
   &::before {
     content: '';
     @apply absolute top-full left-1/2 -translate-x-1/2;
     @apply w-0 h-0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 10px solid theme('colors.darkmode.border');
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 9px solid theme('colors.darkmode.border');
   }
 
   &::after {
-    border-top-color: theme('colors.darkmode.theme-dark');
-    margin-top: -2px;
+    border-top-color: theme('colors.darkmode.theme-light');
+    margin-top: -1px;
   }
 }
 
 .byline-paragraph {
-  @apply inline-flex items-center rounded-bl-lg rounded-br-lg px-4 py-2;
-
-  &::before, &::after {
-    content: '';
-    display: inline-block;
-    width: 30px;
-    height: 16px;
-    flex-shrink: 0;
-    background-size: 8px 8px;
-    background-color: var(--color-secondary);
-  }
-
-  &::before {
-    margin-right: 0.75rem;
-    background-image:
-      linear-gradient(45deg, theme('colors.body') 25%, transparent 25%),
-      linear-gradient(-45deg, theme('colors.body') 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, theme('colors.body') 75%),
-      linear-gradient(-45deg, transparent 75%, theme('colors.body') 75%);
-  }
-  &::after {
-    margin-left: 0.75rem;
-    background-image:
-      linear-gradient(45deg, theme('colors.body') 25%, transparent 25%),
-      linear-gradient(-45deg, theme('colors.body') 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, theme('colors.body') 75%),
-      linear-gradient(-45deg, transparent 75%, theme('colors.body') 75%);
-  }
-
-  .dark & {
-    &::before, &::after {
-      background-color: var(--color-primary);
-      background-image:
-        linear-gradient(45deg, theme('colors.darkmode.body') 25%, transparent 25%),
-        linear-gradient(-45deg, theme('colors.darkmode.body') 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, theme('colors.darkmode.body') 75%),
-        linear-gradient(-45deg, transparent 75%, theme('colors.darkmode.body') 75%);
-    }
-  }
+  @apply inline-flex items-center rounded-full border border-border dark:border-darkmode-border px-5 py-2;
+  box-shadow: var(--card-shadow);
 }

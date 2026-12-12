@@ -1,40 +1,24 @@
 .copy-code-button {
-  @apply absolute top-2 right-2 p-1.5 rounded-md bg-gray-700/50 text-gray-300;
-  @apply opacity-0 group-hover:opacity-100 transition-opacity duration-200;
-}
+  @apply absolute top-2 right-2 px-2 py-1 rounded-md bg-slate-800/80 text-slate-300 text-xs font-medium border border-slate-700/80;
+  @apply opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-visible:opacity-100 transition-opacity duration-200;
 
-.copy-code-button:hover {
-  @apply bg-gray-600 text-white;
-}
+  &:hover {
+    @apply bg-slate-700 text-white;
+  }
 
-.copy-code-button.copied {
-  @apply bg-green-600/80 text-white;
+  &.copied {
+    @apply bg-emerald-600/90 border-emerald-500 text-white opacity-100;
+  }
 }
 
 .filter-panel-glow {
-  --glow-size: 20px;
-  --glow-color-light: theme('colors.body');
-  --glow-color-dark: theme('colors.darkmode.body');
-  border-bottom: 3px solid rgba(57, 57, 57, 0.3);
-  border-top: 3px solid rgba(57, 57, 57, 0.3);
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.07),
-    0 4px 6px -4px rgba(0, 0, 0, 0.07),
-    0 calc(-1 * var(--glow-size)) var(--glow-size) var(--glow-color-light),
-    0 var(--glow-size) var(--glow-size) var(--glow-color-light);
-}
-
-.dark .filter-panel-glow {
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.3),
-    0 4px 6px -4px rgba(0, 0, 0, 0.3),
-    0 calc(-1 * var(--glow-size)) var(--glow-size) var(--glow-color-dark),
-    0 var(--glow-size) var(--glow-size) var(--glow-color-dark);
+  @apply bg-theme-light/95 dark:bg-darkmode-theme-light/95 backdrop-blur-md border border-border dark:border-darkmode-border;
+  box-shadow: var(--card-shadow);
 }
 
 .filter-tag {
   @apply cursor-pointer text-xs font-medium px-2.5 py-1 rounded-full transition-colors;
-  @apply bg-indigo-100 text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300 hover:bg-indigo-200 dark:hover:bg-indigo-800;
+  @apply bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200 hover:bg-indigo-200 dark:hover:bg-indigo-800/80;
 
   &.is-active {
     @apply bg-indigo-600 text-white dark:bg-indigo-500 dark:text-white hover:bg-indigo-700 dark:hover:bg-indigo-600;
@@ -48,30 +32,16 @@
 }
 
 .event-type-tag-link {
-  @apply inline-block font-semibold no-underline rounded-full text-xs transition-transform transform;
+  @apply inline-block font-semibold no-underline rounded-full text-xs px-2.5 py-0.5 transition-all;
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
-  color: white !important;
-  padding: 0.125rem 0.625rem !important;
+  color: #ffffff;
 
   &:hover {
     @apply -translate-y-px shadow-md;
   }
 
   .dark & {
-    background: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in srgb, var(--color-primary) 80%, black) 100%);
-    color: theme('colors.darkmode.text') !important;
-  }
-}
-
-.software-hacking-hours-promo {
-  .past-event-promo {
-    .flex {
-      img {
-        flex-shrink: 0;
-      }
-      div h4 a {
-        font-size: 1.1rem;
-      }
-    }
+    background: linear-gradient(135deg, #5668d9 0%, #764ba2 100%);
+    color: #ffffff;
   }
 }

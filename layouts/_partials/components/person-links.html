@@ -1,10 +1,10 @@
 {{- /* INPUT CONTRACT
 people   (any)    optional — slice or string of contributor slugs/names
-class    (string) optional — CSS class applied to each anchor link
+class    (string) optional — CSS class applied to each anchor link, default "styled-link"
 fallback (string) optional — text rendered when people is empty
 */ -}}
 {{- $people := partial "helpers/to-slice.html" .people -}}
-{{- $class := .class | default "" -}}
+{{- $class := .class | default "styled-link" -}}
 {{- $fallback := .fallback | default "" -}}
 {{- $count := len $people -}}
 {{- if gt $count 0 -}}

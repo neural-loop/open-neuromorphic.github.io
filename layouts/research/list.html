@@ -19,11 +19,11 @@
             {{ if eq .Type "research-papers" }}
             {{ .Render "card" }}
             {{ else if eq .Section "blog" }}
-            <div class="p-6 bg-theme-light dark:bg-darkmode-theme-light rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300">
+            <div class="p-6 bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl shadow-md hover:shadow-xl transition-all duration-300">
               <div class="flex flex-col h-full">
                 <div class="flex justify-between items-start mb-2">
                   <h3 class="text-xl font-bold text-dark dark:text-darkmode-dark pr-4"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-                  <span class="flex-shrink-0 text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 px-2.5 py-1 rounded-full">Blog Post</span>
+                  <span class="flex-shrink-0 text-xs font-semibold bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200 px-2.5 py-1 rounded-full">Blog Post</span>
                 </div>
                 <div class="text-sm text-gray-600 dark:text-gray-400 mb-3">
                   By {{ partial "components/author-links.html" . }} on {{ .Date.Format "Jan 2, 2006" }}
@@ -59,7 +59,7 @@
             }}
             {{ range $g := $guides }}
               {{ with site.GetPage $g.path }}
-              <a href="{{ .RelPermalink }}" class="group no-style block p-6 bg-theme-light dark:bg-darkmode-theme-light rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <a href="{{ .RelPermalink }}" class="group no-style block p-6 bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl shadow-md hover:shadow-xl hover:border-primary/40 dark:hover:border-darkmode-primary/50 hover:-translate-y-0.5 transition-all duration-300">
                 <div class="flex justify-between items-center">
                   <div>
                     <h3 class="text-xl font-semibold text-dark dark:text-darkmode-dark styled-link">{{ .Title }}</h3>

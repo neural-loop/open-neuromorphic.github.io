@@ -1,5 +1,23 @@
+:root {
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  --card-shadow-hover: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 16px 32px -12px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.dark {
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 28px -12px rgba(0, 0, 0, 0.5);
+  --card-shadow-hover: 0 4px 14px -2px rgba(0, 0, 0, 0.5), 0 18px 36px -14px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
 html {
   @apply text-base;
+  scroll-padding-top: 120px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -8,6 +26,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+
 h1,
 h2,
 h3,
@@ -20,16 +39,22 @@ h6 {
 h1,
 .h1 {
   @apply text-h1-sm md:text-h1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h2,
 .h2 {
   @apply text-h2-sm md:text-h2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h3,
 .h3 {
   @apply text-h3-sm md:text-h3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
 }
 
 h4,
@@ -47,6 +72,13 @@ h6,
   @apply text-h6 font-medium;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
 
 code {
   @apply after:border-none;
@@ -55,4 +87,3 @@ code {
 blockquote > p {
   @apply my-0 #{!important};
 }
-

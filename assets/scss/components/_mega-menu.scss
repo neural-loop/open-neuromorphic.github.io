@@ -1,26 +1,24 @@
-// assets/scss/components/_mega-menu.scss
-
 .mega-menu {
-  @apply absolute left-0 top-full w-full bg-white dark:bg-darkmode-theme-dark shadow-lg rounded-b-lg border-t border-border dark:border-darkmode-border;
+  @apply absolute left-0 top-full w-full bg-white dark:bg-darkmode-theme-light shadow-xl rounded-b-xl border border-border dark:border-darkmode-border;
   @apply invisible opacity-0 pointer-events-none;
-  transition: opacity 300ms ease-in-out, transform 300ms ease-in-out, visibility 300ms ease-in-out;
+  transition: opacity 250ms ease-in-out, transform 250ms ease-in-out, visibility 250ms ease-in-out;
 
   z-index: 20;
-  padding: 2.5rem 2rem;
-  transform: translateY(10px);
+  padding: 2rem;
+  transform: translateY(8px);
 
-  // Group-hover logic for visibility and animation
-  .group:hover & {
+  .group:hover &,
+  .group:focus-within & {
     @apply visible opacity-100 pointer-events-auto;
     transform: translateY(0);
   }
 }
 
 .mega-menu-item {
-  @apply block p-4 rounded-lg transition-colors duration-200;
+  @apply block p-4 rounded-xl transition-colors duration-200;
   text-decoration: none !important;
 
   &:hover {
-    @apply bg-gray-100 dark:bg-darkmode-theme-light;
+    @apply bg-gray-100 dark:bg-white/5;
   }
 }

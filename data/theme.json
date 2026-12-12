@@ -2,34 +2,34 @@
   "colors": {
     "default": {
       "theme_color": {
-        "primary": "#667eea",
+        "primary": "#5b6ee1",
         "secondary": "#764ba2",
-        "accent": "#f093fb",
-        "body": "#f1f7f8",
-        "border": "#eaeaea",
+        "accent": "#e879f9",
+        "body": "#f6f8fb",
+        "border": "#e2e8f0",
         "theme_light": "#ffffff",
-        "theme_dark": ""
+        "theme_dark": "#eef2f7"
       },
       "text_color": {
-        "default": "#444444",
-        "dark": "#040404",
-        "light": "#717171"
+        "default": "#334155",
+        "dark": "#0f172a",
+        "light": "#64748b"
       }
     },
     "darkmode": {
       "theme_color": {
         "primary": "#8c9eff",
-        "secondary": "#9e70c4",
+        "secondary": "#a478d1",
         "accent": "#f4b3fc",
-        "body": "#333",
-        "border": "#b86dbc",
-        "theme_light": "#222222",
-        "theme_dark": "#222222"
+        "body": "#0f1117",
+        "border": "#2a2f3d",
+        "theme_light": "#171a23",
+        "theme_dark": "#13161f"
       },
       "text_color": {
-        "default": "#f9f4fa",
-        "dark": "#fff",
-        "light": "#B4AFB6"
+        "default": "#e6e8f0",
+        "dark": "#ffffff",
+        "light": "#9ca3af"
       }
     }
   },

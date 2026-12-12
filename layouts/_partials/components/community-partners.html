@@ -13,11 +13,11 @@
     (dict "key" "blog" "label" "Blogs")
   -}}
 
-  <div class="community-partners-section bg-gray-50 dark:bg-darkmode-theme-dark pt-16 pb-10 relative">
+  <div class="community-partners-section bg-theme-light dark:bg-darkmode-theme-dark pt-10 md:pt-12 pb-10 relative">
     <div class="container mx-auto px-6">
-      <div class="partners-slider-wrapper mt-[120px]">
+      <div class="partners-slider-wrapper mt-6 md:mt-[100px]">
         <div class="partners-slider whitespace-nowrap">
-          <div class="partners-track inline-flex items-center pt-8">
+          <div class="partners-track inline-flex items-center pt-6">
             {{- range (seq 2) -}}
               {{- range $supporter := $supporters -}}
                 {{- $display_name := $supporter.name -}}
@@ -62,8 +62,8 @@
         </div>
       </div>
 
-      <div class="text-center mb-2 mx-2">
-        <p class="byline-paragraph bg-theme-light dark:bg-darkmode-theme-light font-secondary text-lg text-gray-600 dark:text-gray-400">
+      <div class="text-center mt-5 mb-2 mx-2">
+        <p class="byline-paragraph bg-theme-light dark:bg-darkmode-theme-light font-secondary text-base md:text-lg text-gray-600 dark:text-gray-400">
           In collaboration with our {{ if $supportersPage }}<a href="{{ $supportersPage.RelPermalink }}" class="byline-link font-semibold mx-1">foundational supporters</a>{{ else }}foundational supporters{{ end }} from the open-source ecosystem.
         </p>
       </div>

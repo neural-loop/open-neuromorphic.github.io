@@ -3,13 +3,13 @@
 }
 
 .og-preview-container {
-  @apply relative w-full rounded-lg overflow-hidden transition-all duration-300 ease-in-out;
-  box-shadow: 0 4px 12px rgba(0,0,0, 0.2), 0 0 0 1px theme('colors.border'), 0 0 15px color-mix(in srgb, var(--color-primary) 30%, transparent);
+  @apply relative w-full rounded-xl overflow-hidden transition-all duration-300 ease-in-out;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14), 0 0 0 1px theme('colors.border'), 0 0 18px color-mix(in srgb, var(--color-primary) 22%, transparent);
   aspect-ratio: 1.91 / 1;
 
   &:hover {
-    @apply lg:scale-110;
-    box-shadow: 0 6px 20px rgba(0,0,0, 0.15), 0 0 0 1px var(--color-primary), 0 0 25px color-mix(in srgb, var(--color-primary) 50%, transparent);
+    @apply lg:scale-105;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16), 0 0 0 1px var(--color-primary), 0 0 26px color-mix(in srgb, var(--color-primary) 38%, transparent);
 
     .social-share-overlay {
       @apply opacity-100;
@@ -21,9 +21,9 @@
 }
 
 .dark .og-preview-container {
-  box-shadow: 0 4px 12px rgba(0,0,0, 0.4), 0 0 0 1px theme('colors.darkmode.border'), 0 0 20px rgba(188, 251, 255, 0.4);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 0 1px theme('colors.darkmode.border'), 0 0 20px color-mix(in srgb, var(--color-primary) 24%, transparent);
   &:hover {
-    box-shadow: 0 6px 25px rgba(0,0,0, 0.3), 0 0 0 1px var(--color-primary), 0 0 30px rgba(188, 251, 255, 0.6);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-primary), 0 0 30px color-mix(in srgb, var(--color-primary) 42%, transparent);
   }
 }
 
@@ -33,7 +33,7 @@
 
 .image-dark-overlay {
   @apply absolute inset-0 z-[1] pointer-events-none;
-  background: rgba(0,0,0,0);
+  background: rgba(0, 0, 0, 0);
 }
 
 .social-share-overlay {
@@ -49,8 +49,8 @@
 .social-icon {
   @apply text-xl w-9 h-9 flex items-center justify-center transition-all duration-300 ease-in-out no-underline;
   color: white;
-  background: rgba(0,0,0, 0.6);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
   border-radius: 50%;
   pointer-events: auto;
 
@@ -66,16 +66,17 @@
 
 .dark .social-icon:hover {
   background: var(--color-primary);
+  color: theme('colors.darkmode.theme-dark');
 }
 
 .sharing-runner {
   @apply absolute bottom-0 left-0 right-0 h-10 flex items-center justify-between px-4 transition-all duration-300 ease-in-out z-[3] opacity-100;
-  background: rgba(0,0,0, 0.7);
-  backdrop-filter: blur(3px);
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
   color: white;
 
   span {
-    @apply text-lg font-medium;
+    @apply text-base font-medium;
   }
 }
 
@@ -92,6 +93,8 @@
   }
   .social-share-overlay {
     opacity: 1;
+    padding-top: 2rem;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.65), transparent);
   }
   .sharing-runner {
     @apply opacity-0;

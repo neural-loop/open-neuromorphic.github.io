@@ -1,9 +1,6 @@
-// assets/scss/_typography-custom.scss
-
-$link-underline-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+$link-underline-color: color-mix(in srgb, var(--color-primary) 42%, transparent);
 $link-underline-hover-color: var(--color-secondary);
 
-// Gradient text class
 .gradient-text {
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
   -webkit-background-clip: text;
@@ -12,17 +9,13 @@ $link-underline-hover-color: var(--color-secondary);
   color: transparent !important;
 }
 
-// Specific overrides for header navigation links if Tailwind classes aren't enough
 .navbar-nav .nav-link {
   @apply text-gray-700 dark:text-darkmode-light px-3 py-2;
 }
+
 .navbar-nav .nav-link:hover,
 .navbar-nav .nav-link.active {
-  color: theme('colors.primary');
-}
-
-h1.homepage {
-  font-size: 1.7em;
+  color: var(--color-primary);
 }
 
 nav#TableOfContents {
@@ -52,6 +45,8 @@ nav#TableOfContents {
   li.active > a {
     background-color: color-mix(in srgb, var(--color-primary) 10%, transparent);
     border-left-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 600;
   }
 
   ul ul, ol ol {
@@ -60,7 +55,6 @@ nav#TableOfContents {
   }
 }
 
-// Dark Mode Overrides for ToC
 .dark {
   nav#TableOfContents {
     a {
@@ -71,8 +65,8 @@ nav#TableOfContents {
     }
 
     li.active > a {
-      color: var(--color-primary) !important;
-      font-weight: 600 !important;
+      color: var(--color-primary);
+      font-weight: 600;
     }
 
     ul ul, ol ol {
@@ -81,125 +75,83 @@ nav#TableOfContents {
   }
 
   .author-card-compact h4 a {
-    color: var(--color-primary) !important;
+    color: var(--color-primary);
   }
-}
-
-.code span {
-  color: #000;
 }
 
 figcaption {
-  color: #000;
+  color: theme('colors.light');
   margin-top: 0 !important;
 }
 
-.authorContent {
-  ul li {
-    list-style: disc;
-    margin-left: 25px;
-    padding: 10px 30px 10px 0;
-  }
-
-  p {
-    margin-bottom: 10px;
-  }
+.dark figcaption {
+  color: theme('colors.darkmode.light');
 }
 
-//Links
 a {
   overflow-wrap: break-word;
 }
 
-// REFACTORED: Centralized Link Styling
 .styled-link,
 .byline-link,
-.content :is(:where(a):not(:where([class~="not-prose"], [class~="not-prose"] *, .btn))),
-section a:not(.breadcrumb-link-parent, .social-link-container, .btn, .hardware-card-wide-link, .social-icon, .no-style, .project-filter-link, .event-type-tag-link),
+.content :is(:where(a):not(:where([class~="not-prose"], [class~="not-prose"] *, .btn, .no-style))),
+.prose :is(:where(a):not(:where([class~="not-prose"], [class~="not-prose"] *, .btn, .no-style))),
+.company-info p > a,
 section a.social-link-container .social-link-text,
 .breadcrumb-link-text,
 .author-card-compact h4 a,
 .hardware-card-wide-link h3,
 .resource-card-link h3 {
   font-weight: inherit;
-  color: inherit !important;
-  text-decoration-line: underline !important;
-  text-decoration-thickness: 0.1em !important;
-  text-underline-offset: 3px !important;
-  transition: all 0.2s ease-in-out;
-  text-decoration-color: $link-underline-color !important;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 3px;
+  text-decoration-color: $link-underline-color;
+  transition: color 0.2s ease-in-out, text-decoration-color 0.2s ease-in-out;
 
   &:hover {
-    text-decoration-color: $link-underline-hover-color !important;
+    text-decoration-color: $link-underline-hover-color;
   }
 }
 
-// Container for hardware card link, which contains the h3 we want styled
+.content :is(:where(a):not(:where([class~="not-prose"], [class~="not-prose"] *, .btn, .no-style))):hover,
+.prose :is(:where(a):not(:where([class~="not-prose"], [class~="not-prose"] *, .btn, .no-style))):hover {
+  color: var(--color-primary);
+}
+
+.content :is(:where(h1, h2, h3, h4, h5, h6) a),
+.prose :is(:where(h1, h2, h3, h4, h5, h6) a),
+h1 a, h2 a, h3 a, h4 a, h5 a {
+  text-decoration: none;
+  font-weight: inherit;
+}
+
 .hardware-card-wide-link,
 .resource-card-link {
   text-decoration: none !important;
 }
 
-h1 a, h2 a, h3 a, h4 a, h5 a {
-  text-decoration: none !important;
-  font-weight: inherit !important;
+.contributor-socials a {
+  @apply text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-darkmode-primary transition-colors no-underline;
 }
 
-.social-icons a {
-  color: #FFF !important;
-}
-
-.dark {
-  figcaption {
-    color: #FFF;
-  }
-
-  h1 a, h2 a, h3 a, h4 a, h5 a {
-    color: #ffffff !important;
-  }
-
-  .social-icons a {
-    color: #000 !important;
-  }
-
-  .role-compact {
-    @apply text-sm text-text dark:text-darkmode-text mt-1;
-  }
-}
-
-// Style for the date badge within an event card context
 .event-card .date-badge {
-  background-color: theme('colors.primary');
-  @apply text-white py-2 px-4 rounded-md text-sm font-semibold inline-block;
-}
-
-.software-hacking-hours-promo {
-  .past-event-promo {
-    .flex {
-      div h4 a {
-        font-size: 1.1rem;
-      }
-    }
-  }
-}
-
-// Breadcrumb Links
-a.breadcrumb-link-parent {
-  text-decoration-line: none !important;
+  background-color: var(--color-primary);
+  @apply text-white dark:text-darkmode-theme-dark py-2 px-4 rounded-md text-sm font-semibold inline-block;
 }
 
 .image-attribution-caption {
   @apply text-right text-xs italic -mt-8 mb-4 pr-2 relative z-10;
 
   .attribution-backdrop {
-    @apply inline-block px-2 py-1 rounded-md;
-    background-color: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(2px);
-    color: white;
+    @apply inline-block px-2.5 py-1 rounded-md;
+    background-color: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    color: #f8fafc;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
 
     a {
-      color: theme('colors.primary') !important;
+      color: #c7d2fe !important;
       text-decoration: underline !important;
       text-underline-offset: 2px;
       transition: color 0.2s;

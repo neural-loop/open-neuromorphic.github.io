@@ -28,8 +28,6 @@
   }
 
   &__title {
-    &--compact {
-    }
     &--default {
       @apply mb-3;
     }
@@ -45,11 +43,8 @@
     @apply mb-4;
   }
 
-  &__social-icons {
-  }
-
   &__initiatives-container {
-    @apply my-2 ;
+    @apply my-2;
   }
 
   &__initiatives-heading {
@@ -71,7 +66,7 @@
   }
 
   &__badge {
-    @apply inline-block bg-indigo-100 dark:bg-indigo-900 text-indigo-700 dark:text-indigo-200 text-xs font-medium px-2 py-0.5 rounded-md;
+    @apply inline-block bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-200 text-xs font-medium px-2.5 py-0.5 rounded-full;
   }
 
   &__no-contributions-message {
@@ -80,5 +75,6 @@
 }
 
 .author-card-compact {
-  @apply bg-theme-light dark:bg-darkmode-theme-light rounded-lg p-4 text-center shadow flex flex-col justify-start items-center h-full;
+  @apply bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl p-5 text-center flex flex-col justify-start items-center h-full transition-shadow duration-300;
+  box-shadow: var(--card-shadow);
 }

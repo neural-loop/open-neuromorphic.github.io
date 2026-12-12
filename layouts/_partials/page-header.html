@@ -1,7 +1,7 @@
 {{/* INPUT CONTRACT
 . (Page) required — Hugo Page rendered for breadcrumb, edit link, title, and description
 */}}
-<section class="from-body to-theme-light dark:from-darkmode-body dark:to-darkmode-theme-light bg-gradient-to-b py-6">
+<section class="from-body to-theme-light dark:from-darkmode-body dark:to-darkmode-theme-light bg-gradient-to-b border-b border-border/70 dark:border-darkmode-border/70 py-7">
   <div class="container">
     <div>
       <div class="flex flex-wrap items-center justify-between gap-y-2 mb-4">
@@ -9,7 +9,7 @@
         {{ partial "components/edit-page-link.html" . }}
       </div>
       <h1 class="mb-3">{{ .Title | title }}</h1>
-      <p class="mb-3">{{ .Description }}</p>
+      <p class="mb-1 text-gray-600 dark:text-gray-400 max-w-3xl">{{ .Description }}</p>
     </div>
   </div>
 </section>

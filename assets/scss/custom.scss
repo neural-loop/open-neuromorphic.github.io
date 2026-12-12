@@ -1,28 +1,23 @@
-// Hero section background with fading checkerboard
 .hero-section {
   position: relative;
   overflow: hidden;
-  background-color: #ffffff;
+  background-color: theme('colors.theme-light');
 
   &::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     z-index: 0;
+    pointer-events: none;
     background-image:
-      linear-gradient(45deg, theme('colors.body') 25%, transparent 100%),
-      linear-gradient(-45deg, theme('colors.body') 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, theme('colors.body') 75%),
-      linear-gradient(-45deg, transparent 75%, theme('colors.body') 75%);
-    background-size: 10px 10px;
-    mask-image: linear-gradient(to bottom, black 0%, transparent 40%, transparent 60%, black 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 40%, transparent 60%, black 100%);
+      radial-gradient(ellipse 75% 60% at 50% 0%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 70%),
+      linear-gradient(to right, rgba(91, 110, 225, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(91, 110, 225, 0.07) 1px, transparent 1px);
+    background-size: 100% 100%, 28px 28px, 28px 28px;
+    mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 70%, transparent 100%);
   }
 
-  // Ensure content is above the pattern
   > .container {
     position: relative;
     z-index: 1;
@@ -34,18 +29,10 @@
 
   &::before {
     background-image:
-      linear-gradient(45deg, theme('colors.darkmode.body') 25%, transparent 100%),
-      linear-gradient(-45deg, theme('colors.darkmode.body') 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, theme('colors.darkmode.body') 75%),
-      linear-gradient(-45deg, transparent 75%, theme('colors.darkmode.body') 75%);
+      radial-gradient(ellipse 75% 60% at 50% 0%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%),
+      linear-gradient(to right, rgba(140, 158, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(140, 158, 255, 0.08) 1px, transparent 1px);
   }
-}
-
-.nav-dropdown.active .nav-dropdown-list {
-  @apply lg:bg-white dark:lg:bg-darkmode-theme-dark;
-}
-.nav-dropdown-list {
-  @apply lg:bg-white dark:lg:bg-darkmode-theme-dark;
 }
 
 div.chart {
@@ -60,25 +47,8 @@ div.chart {
   }
 }
 
-html, body {
-  scroll-padding-top: 120px;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-section.section-sm.hero {
-  padding-top: 2em !important;
-}
-
 .content :where(blockquote p:first-of-type):not(:where([class~="not-prose"], [class~="not-prose"] *))::before {
   content: none;
-}
-
-.bg-theme-light {
-  --tw-bg-opacity: 1;
-  background-color: #ffffff;
 }
 
 .toc {
@@ -90,25 +60,6 @@ section.section-sm.hero {
 #tableOfContentContainer {
   max-height: 65vh;
   overflow-y: auto;
-}
-
-nav#TableOfContents {
-  background-color: transparent !important;
-}
-
-.content img {
-  margin-bottom: 0;
-}
-
-.nav-dropdown-list {
-  min-width: 300px;
-  border-radius: 10px;
-}
-
-code {
-  color: #cdf3f5;
-  overflow-x: auto;
-  white-space: pre-wrap;
 }
 
 .gslider img {
@@ -123,43 +74,18 @@ code {
   font-weight: 400;
 }
 
-.content :is(:where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *))) {
-  background-color: #000 !important;
-  border-radius: 12px;
-}
-
-.content :is(:where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *))) code {
-  color: #cdf3f5;
-  background-color: transparent;
-}
-
 .share-link {
   margin: 10px;
   font-size: 1.2em;
 }
 
-.dark {
-  code {
-    color: #cdf3f5;
-    background-color: #000;
-  }
-
-  .content {
-    --tw-prose-bullets: #FFF !important;
-    --tw-prose-body: #FFF;
-  }
-
-  .nav-dropdown-list {
-    background: #000 !important;
-  }
-}
-
 .content-panel {
-  @apply bg-theme-light dark:bg-darkmode-theme-light rounded-lg shadow-md;
+  @apply bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl;
+  box-shadow: var(--card-shadow);
 }
 
 .support-badge {
-  @apply bg-blue-100 text-blue-800 text-xs font-medium me-2 px-2.5 py-0.5 rounded-full dark:bg-blue-900 dark:text-blue-300 border border-blue-400;
+  @apply inline-flex items-center bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full dark:bg-blue-900/50 dark:text-blue-200 border border-blue-300 dark:border-blue-500/50;
 }
 
 .meta-icon-img {
@@ -171,7 +97,7 @@ code {
 }
 
 .section-subtitle {
-  @apply text-center text-lg text-gray-600 dark:text-gray-400 mb-12 mx-auto;
+  @apply text-center text-lg text-gray-600 dark:text-gray-400 mb-12 mx-auto max-w-2xl;
 }
 
 .details-shortcode > summary .details-marker {

@@ -1,7 +1,7 @@
 {{/* INPUT CONTRACT
 . (Page) required — current Hugo Page for active menu highlighting and navigation drawer
 */}}
-<header class="py-4 bg-white dark:bg-darkmode-theme-light shadow-sm sticky top-0 z-30">
+<header class="py-3.5 bg-white/85 dark:bg-darkmode-theme-light/85 backdrop-blur-md border-b border-border/80 dark:border-darkmode-border/80 sticky top-0 z-30 transition-colors">
   <nav class="navbar container">
     <div class="order-0">
       <a class="navbar-brand block text-2xl font-bold gradient-text" href="{{ site.Home.RelPermalink }}">
@@ -35,14 +35,14 @@
         {{ $childEntries = $childEntries | append (dict "name" .Name "href" $href "is_external" $cr.is_external "is_active" $isActive) }}
       {{ end }}
       <li class="nav-item nav-dropdown group {{ if not $isMega }}relative{{ end }}">
-      <span class="nav-link {{ if $hasActiveChild }}active{{ end }} inline-flex items-center text-gray-700 dark:text-darkmode-light px-3 py-2 hover:text-primary dark:hover:text-darkmode-primary">
+      <button type="button" aria-haspopup="true" class="nav-link {{ if $hasActiveChild }}active{{ end }} inline-flex items-center bg-transparent border-0 cursor-pointer text-gray-700 dark:text-darkmode-light px-3 py-2 hover:text-primary dark:hover:text-darkmode-primary">
               {{ .Name }}
-              <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
-            </span>
+              <svg class="h-4 w-4 fill-current ml-0.5" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" /></svg>
+            </button>
       {{ if $isMega }}
       {{ partialCached "components/mega-menu.html" . .Identifier }}
       {{ else }}
-      <ul class="nav-dropdown-list lg:group-hover:visible lg:group-hover:opacity-100">
+      <ul class="nav-dropdown-list lg:group-hover:visible lg:group-hover:opacity-100 lg:group-focus-within:visible lg:group-focus-within:opacity-100">
         {{ range $childEntries }}
         <li class="nav-dropdown-item">
           <a class="nav-dropdown-link {{ if .is_active }}active{{ end }} text-gray-700 dark:text-darkmode-light hover:text-primary dark:hover:text-darkmode-primary"
@@ -75,20 +75,20 @@
 
     <div class="order-1 ml-auto flex items-center md:order-2 lg:ml-0">
       {{ with site.Params.search }}{{ if .enable }}
-      <button aria-label="search" class="search-btn mr-5" data-target="search-modal">
+      <button aria-label="search" class="search-btn mr-3" data-target="search-modal">
         {{ partial "icon.html" (dict "style" "solid" "name" "magnifying-glass" "class" "h-5 w-5") }}
       </button>
       {{ end }}{{ end }}
-      {{ partial "components/theme-switcher" (dict "class" "mr-5") }}
+      {{ partial "components/theme-switcher" (dict "class" "mr-4") }}
 
       {{ with site.Params.navigation_button }}
       {{ if .enable }}
       {{ $navBtn := partial "helpers/resolve-link.html" (dict "url" .link) }}
-      <a href="{{ $navBtn.url }}" class="btn btn-new-primary btn-sm !py-1 !px-3 hidden lg:inline-flex items-center" {{ if $navBtn.is_external }}target="_blank" rel="noopener"{{ end }}>
+      <a href="{{ $navBtn.url }}" class="btn btn-new-primary btn-sm !py-1.5 !px-3.5 hidden lg:inline-flex items-center" {{ if $navBtn.is_external }}target="_blank" rel="noopener"{{ end }}>
         <div class="text-center">
           <span class="block text-sm font-semibold leading-tight">{{ .label }}</span>
           {{ with .label_sub }}
-          <span class="block text-[10px] font-normal leading-tight opacity-80 -mt-px">{{ . }}</span>
+          <span class="block text-[10px] font-normal leading-tight opacity-85 -mt-px">{{ . }}</span>
           {{ end }}
         </div>
         {{- if $navBtn.is_external -}}

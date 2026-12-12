@@ -15,7 +15,7 @@ main {
 }
 
 .form-input {
-  @apply bg-theme-light text-dark placeholder:text-light focus:border-primary dark:border-darkmode-border dark:bg-darkmode-theme-light dark:text-darkmode-light w-full rounded border-transparent px-6 py-4 focus:ring-transparent;
+  @apply bg-theme-light text-dark placeholder:text-light border border-border focus:border-primary dark:border-darkmode-border dark:bg-darkmode-theme-dark dark:text-darkmode-light w-full rounded-lg px-6 py-4 focus:ring-transparent transition-colors;
 }
 
 .form-label {
@@ -23,11 +23,11 @@ main {
 }
 
 .social-icons {
-  @apply space-x-4;
+  @apply space-x-3;
   li {
     @apply inline-block;
     a {
-      @apply bg-primary dark:bg-darkmode-primary dark:text-dark flex h-9 w-9 items-center justify-center rounded text-center leading-9 text-white;
+      @apply bg-primary dark:bg-darkmode-primary text-white dark:text-darkmode-theme-dark flex h-9 w-9 items-center justify-center rounded-lg text-center leading-9 transition-all duration-200 hover:-translate-y-0.5;
       svg {
         @apply h-5 w-5;
       }
@@ -37,11 +37,13 @@ main {
 
 .content {
   @apply prose max-w-none;
-  --tw-prose-body: #23272f;
-  --tw-prose-bullets: #4b5563;
-  --tw-prose-counters: #374151;
-  --tw-prose-quotes: #23272f;
-  --tw-prose-captions: #4b5563;
+  --tw-prose-body: #334155;
+  --tw-prose-headings: #0f172a;
+  --tw-prose-bullets: #64748b;
+  --tw-prose-counters: #475569;
+  --tw-prose-quotes: #334155;
+  --tw-prose-captions: #64748b;
+  --tw-prose-links: #0f172a;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
 
@@ -60,17 +62,14 @@ main {
     margin-top: 0;
   }
 
-  @apply prose-img:max-w-full prose-img:rounded;
+  @apply prose-img:max-w-full prose-img:rounded-lg;
   @apply prose-hr:border-border prose-hr:dark:border-darkmode-border;
-  @apply prose-p:text-base;
+  @apply prose-p:text-base prose-p:leading-[1.75];
 
   blockquote {
     @apply card-surface p-6 not-italic font-primary font-normal text-base;
     color: var(--tw-prose-body);
     border-left: 4px solid var(--color-accent);
-    border-top: none;
-    border-right: none;
-    border-bottom: none;
 
     &::before, &::after {
       content: "" !important;
@@ -84,18 +83,35 @@ main {
     @apply my-3;
   }
 
-  @apply prose-pre:rounded-lg prose-pre:bg-theme-light prose-pre:dark:bg-darkmode-theme-light;
-  @apply prose-code:px-1;
+  :where(code):not(:where(pre *, [class~="not-prose"], [class~="not-prose"] *)) {
+    @apply rounded px-1.5 py-0.5 text-[0.875em] font-medium bg-indigo-50 text-indigo-800 dark:bg-slate-800/80 dark:text-indigo-200;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    @apply rounded-xl border border-slate-800/80 shadow-md;
+    background-color: #0d1117;
+
+    code {
+      color: #e6edf3;
+      background-color: transparent;
+      padding: 0;
+      font-weight: 400;
+    }
+  }
 
   strong {
     color: inherit;
     font-weight: 600;
   }
 
-  @apply prose-a:underline hover:prose-a:text-primary hover:prose-a:dark:text-darkmode-primary;
-
   table {
-    @apply w-full table-auto text-left shadow-md rounded-xl my-8 overflow-hidden;
+    @apply w-full table-auto text-left rounded-xl my-8 overflow-hidden border border-border dark:border-darkmode-border;
+    box-shadow: var(--card-shadow);
     border-collapse: separate;
     border-spacing: 0;
 
@@ -106,7 +122,7 @@ main {
     thead {
       @apply bg-gray-100 dark:bg-darkmode-theme-dark;
       th {
-        @apply px-2 py-4 text-left text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300;
+        @apply px-4 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-gray-700 dark:text-gray-300;
       }
     }
 
@@ -116,27 +132,30 @@ main {
       tr {
         @apply border-b-0;
         &:nth-of-type(even) {
-          @apply bg-gray-50 dark:bg-darkmode-theme-dark/50;
+          @apply bg-gray-50/70 dark:bg-darkmode-theme-dark/50;
         }
       }
 
       td {
-        @apply px-3 py-4 text-sm align-middle;
+        @apply px-4 py-3.5 text-sm align-middle;
         color: var(--tw-prose-body);
       }
     }
   }
 
   .btn {
-    @apply dark:hover:text-dark no-underline hover:text-white #{!important};
+    text-decoration: none !important;
   }
 }
 
 .dark .content {
-  --tw-prose-body: #f9f4fa;
-  --tw-prose-counters: #d1d5db;
-  --tw-prose-quotes: #f9f4fa;
-  --tw-prose-captions: #b4afb6;
+  --tw-prose-body: #e6e8f0;
+  --tw-prose-headings: #ffffff;
+  --tw-prose-bullets: #94a3b8;
+  --tw-prose-counters: #cbd5e1;
+  --tw-prose-quotes: #e6e8f0;
+  --tw-prose-captions: #9ca3af;
+  --tw-prose-links: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

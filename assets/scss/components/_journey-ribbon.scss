@@ -1,5 +1,6 @@
 .journey-ribbon-card {
-  @apply bg-white dark:bg-darkmode-theme-light rounded-xl shadow-lg mb-10 flex flex-col items-center;
+  @apply bg-theme-light dark:bg-darkmode-theme-light border border-border dark:border-darkmode-border rounded-xl mb-10 flex flex-col items-center;
+  box-shadow: var(--card-shadow);
   padding: 1.5rem;
 }
 
@@ -65,7 +66,7 @@
   @apply mb-1;
 }
 .journey-ribbon-links a {
-  @apply font-medium no-underline text-secondary dark:text-darkmode-accent;
+  @apply font-medium no-underline text-primary dark:text-darkmode-primary;
 }
 .journey-ribbon-links a:hover {
   @apply underline;
