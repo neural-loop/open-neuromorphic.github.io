@@ -47,6 +47,7 @@ SCRIPTING_EXTENSIONS = {".py", ".sh"}
 
 LAYOUT_CORE_FILES = {
     "ARCHITECTURE.md",
+    "generate_context.py",
     "hugo.toml",
     "package.json",
     "tailwind.config.js",
@@ -64,12 +65,11 @@ LAYOUT_CORE_FILES = {
 }
 
 # scripts/ files excluded even though "scripts/" is in LAYOUT_CORE_PREFIXES
-# below: personal/manual tooling unrelated to the Hugo build or content
-# validation (currently just the YouTube-transcript curation pair). Add new
-# one-off scripts here if they shouldn't appear whenever someone asks about
-# the site's architecture.
+# below: personal/manual or one-off migration tooling unrelated to the regular
+# Hugo build or content validation.
 LAYOUT_SCRIPTS_EXCLUDE = {
     "scripts/extract_transcripts.py",
+    "scripts/migrate_software_hierarchy.py",
     "scripts/prep_rebuild_contnet.py",
 }
 
@@ -78,9 +78,25 @@ LAYOUT_CORE_PREFIXES = (
     "archetypes/",
     "assets/js/",
     "config/_default/",
-    "data/taxonomies/",
     "scripts/",
+    ".github/ISSUE_TEMPLATE/",
     ".github/workflows/",
+)
+
+DESIGN_CORE_FILES = {
+    "ARCHITECTURE.md",
+    "generate_context.py",
+    "hugo.toml",
+    "postcss.config.js",
+    "tailwind.config.js",
+    "data/theme.json",
+}
+
+DESIGN_CORE_PREFIXES = (
+    "layouts/",
+    "assets/scss/",
+    "assets/js/",
+    "assets/og-template/",
 )
 
 SAMPLING_DIRS = [
@@ -139,7 +155,7 @@ def get_changed_files_since(git_ref: str) -> set:
     return set()
 
 
-def is_in_scope(rel_path: str, scope: str) -> bool:
+def _match_scope(rel_path: str, scope: str) -> bool:
     if scope == "all":
         return True
     parts = rel_path.split("/")
@@ -148,13 +164,19 @@ def is_in_scope(rel_path: str, scope: str) -> bool:
         if rel_path in LAYOUT_SCRIPTS_EXCLUDE:
             return False
         return rel_path in LAYOUT_CORE_FILES or rel_path.startswith(LAYOUT_CORE_PREFIXES)
+    elif scope == "design":
+        return rel_path in DESIGN_CORE_FILES or rel_path.startswith(DESIGN_CORE_PREFIXES)
     elif scope == "content":
         return root_dir == "content"
     elif scope == "assets":
         return root_dir in ("assets", "static")
     elif scope == "config":
-        return root_dir in ("config", "data", "scripts", ".github") or rel_path in ("hugo.toml", "package.json", "tailwind.config.js")
+        return root_dir in ("config", "data", "scripts", ".github") or rel_path in ("hugo.toml", "package.json", "tailwind.config.js", "postcss.config.js", "generate_context.py")
     return True
+
+
+def is_in_scope(rel_path: str, scopes: list[str]) -> bool:
+    return any(_match_scope(rel_path, scope) for scope in scopes)
 
 
 def extract_frontmatter_only(content: str) -> str:
@@ -235,7 +257,7 @@ def build_git_history_section() -> str:
     return "\n".join(lines)
 
 
-def gather_project_data(root_dir: str, scope: str, since: str = None, frontmatter_only: bool = False) -> tuple[str, str, int]:
+def gather_project_data(root_dir: str, scopes: list[str], since: str = None, frontmatter_only: bool = False) -> tuple[str, str, int]:
     changed_files = get_changed_files_since(since) if since else None
     map_paths = []
     collapsed_counts = {}
@@ -277,7 +299,7 @@ def gather_project_data(root_dir: str, scope: str, since: str = None, frontmatte
 
             if changed_files is not None and rel_path not in changed_files:
                 continue
-            if not is_in_scope(rel_path, scope):
+            if not is_in_scope(rel_path, scopes):
                 continue
 
             if rel_path.startswith("content/blog/") and ext in {".json", ".csv", ".ipynb", ".py", ".sh", ".txt"}:
@@ -341,7 +363,12 @@ def gather_project_data(root_dir: str, scope: str, since: str = None, frontmatte
 
 def main():
     parser = argparse.ArgumentParser(description="Generate an economical AI context file for the ONM Hugo project.")
-    parser.add_argument("--scope", choices=["all", "layouts", "content", "assets", "config"], default="all")
+    parser.add_argument(
+        "--scope",
+        nargs="+",
+        choices=["all", "layouts", "design", "content", "assets", "config"],
+        default=["all"],
+    )
     parser.add_argument("--since", help="Only bundle files modified since a commit SHA or 'yesterday'.")
     parser.add_argument("--with-git-history", action="store_true", help="Include the last 10 git commits in the prompt.")
     parser.add_argument("--frontmatter-only", action="store_true", help="For content .md files, include only frontmatter to save tokens.")
@@ -362,10 +389,10 @@ RULES:
    - Use `hugo.Data` (never deprecated `site.Data` / `.Site.Data`).
    - Internal links: `{{ with site.GetPage "path" }}{{ .RelPermalink }}{{ end }}` — never `relLangURL` with hardcoded paths (breaks subdirectory deploys).
    - Keep business logic in `layouts/_partials/logic/` (`partialCached` where site-wide) with strict `dict`/`Page` input contracts.
-5. Always include verification commands (`hugo --gc --minify --cleanDestinationDir`, `node scripts/validateContentTaxonomy.js`, `python3 scripts/audit_content.py --strict`) and end every response with a commit message stating WHY and GOAL.
+5. Always include verification commands (`hugo --gc --minify --cleanDestinationDir --printPathWarnings`, `node scripts/validateContent.js --strict`, `python3 scripts/normalize_content.py`) and end every response with a commit message stating WHY and GOAL.
 """
 
-    print(f"Crawling project directory (Scope: {args.scope})...")
+    print(f"Crawling project directory (Scope: {', '.join(args.scope)})...")
     git_history_str = build_git_history_section() + "\n" if args.with_git_history else ""
 
     dir_map_str, bundle_str, bundled_count = gather_project_data(
