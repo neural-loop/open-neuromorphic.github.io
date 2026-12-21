@@ -75,10 +75,12 @@
         const matchRegion = selectedRegion === "all" || card.dataset.region === selectedRegion;
         const hasHw = card.dataset.hasHardware === "true";
         const hasSw = card.dataset.hasSoftware === "true";
+        const isPartner = card.dataset.isPartner === "true";
         let matchScope = true;
         if (selectedScope === "hardware") matchScope = hasHw;
         else if (selectedScope === "software") matchScope = hasSw;
         else if (selectedScope === "both") matchScope = hasHw && hasSw;
+        else if (selectedScope === "partners") matchScope = isPartner;
 
         const matchQuery = !normalizedQuery || (card.dataset.search || "").includes(normalizedQuery);
         const visible = matchType && matchRegion && matchScope && matchQuery;

@@ -1,6 +1,6 @@
 {{- /* INPUT CONTRACT
-. (any) — site-wide cached index of ecosystem-organization pages automatically cross-linked to Hardware & Software pages by org slug
-OUTPUT: dict — by_slug, organizations, org_types, regions, stats
+. (any) — site-wide cached index of ecosystem-organization pages automatically cross-linked to Hardware & Software pages by org slug, plus ONR Research Collaboration Network partners
+OUTPUT: dict — by_slug, organizations, partners, org_types, regions, stats
 */ -}}
 {{- $typeDefs := slice
   (dict "id" "academic-lab" "label" "Academic Lab")
@@ -8,6 +8,12 @@ OUTPUT: dict — by_slug, organizations, org_types, regions, stats
   (dict "id" "startup" "label" "Startup")
   (dict "id" "enterprise" "label" "Enterprise R&D")
   (dict "id" "consortium" "label" "Open Consortium")
+-}}
+{{- $partnerRoleLabels := dict
+  "consortium" "Partner Consortium"
+  "academic-lab" "Partner Academic Lab"
+  "research-institute" "Partner Research Institute"
+  "open-initiative" "Partner Initiative"
 -}}
 {{- $typeLabelMap := dict -}}
 {{- range $typeDefs -}}
@@ -43,11 +49,14 @@ OUTPUT: dict — by_slug, organizations, org_types, regions, stats
 
 {{- /* Pass 2: build resolved organization records from content/ecosystem/directory/<slug>/ */ -}}
 {{- $resolvedOrgs := slice -}}
+{{- $resolvedPartners := slice -}}
 {{- $bySlug := dict -}}
 {{- $seenRegions := dict -}}
 {{- $seenHw := dict -}}
 {{- $seenSw := dict -}}
 {{- $typeCounts := dict -}}
+{{- $partnerConsortiaCount := 0 -}}
+{{- $partnerLabsCount := 0 -}}
 
 {{- range $orgPage := where site.RegularPages "Type" "ecosystem-organization" -}}
   {{- $slug := partial "helpers/page-slug.html" $orgPage -}}
@@ -94,7 +103,32 @@ OUTPUT: dict — by_slug, organizations, org_types, regions, stats
     {{- with $orgPage.Resources.GetMatch $orgPage.Params.logo -}}{{- $logoRes = . -}}{{- end -}}
   {{- end -}}
 
+  {{- $isPartner := false -}}
+  {{- $partnerRole := "" -}}
+  {{- $partnerRoleLabel := "ONR Research Partner" -}}
+  {{- $partnerSince := "" -}}
+  {{- $reciprocalUrl := "" -}}
+  {{- $commonsContributions := slice -}}
+  {{- $partnerHighlight := "" -}}
+  {{- with $orgPage.Params.collaboration_network -}}
+    {{- if .enabled -}}
+      {{- $isPartner = true -}}
+      {{- $partnerRole = .role | default $orgType -}}
+      {{- $partnerRoleLabel = index $partnerRoleLabels $partnerRole | default "ONR Research Partner" -}}
+      {{- $partnerSince = .since | default "" -}}
+      {{- $reciprocalUrl = .reciprocal_url | default "" -}}
+      {{- $commonsContributions = .commons_contributions | default slice -}}
+      {{- $partnerHighlight = .highlight | default $summary -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $priorityRank := 0 -}}
+  {{- if $isPartner -}}{{- $priorityRank = 1 -}}{{- end -}}
+
   {{- $searchParts := slice $orgPage.Title $group $city $country $region $typeLabel $summary -}}
+  {{- if $isPartner -}}
+    {{- $searchParts = $searchParts | append "onr research collaboration network partner commons" $partnerRoleLabel $partnerHighlight -}}
+    {{- range $commonsContributions -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
+  {{- end -}}
   {{- range $focus -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
   {{- range $hwList -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
   {{- range $swList -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
@@ -119,22 +153,40 @@ OUTPUT: dict — by_slug, organizations, org_types, regions, stats
     "hardware_count" (len $hwList)
     "software_count" (len $swList)
     "total_linked" $totalLinked
+    "is_partner" $isPartner
+    "partner_role" $partnerRole
+    "partner_role_label" $partnerRoleLabel
+    "partner_since" $partnerSince
+    "reciprocal_url" $reciprocalUrl
+    "commons_contributions" $commonsContributions
+    "partner_highlight" $partnerHighlight
+    "priority_rank" $priorityRank
     "search_blob" (lower (delimit $searchParts " "))
   -}}
 
   {{- $bySlug = merge $bySlug (dict $slug $entry) -}}
 
-  {{- /* Phase 1 directory listing gate: only surface orgs with at least one linked hardware or software entry */ -}}
-  {{- if gt $totalLinked 0 -}}
+  {{- /* Directory listing gate: explicit hardware/software attribution OR active ONR Research Collaboration Network partner */ -}}
+  {{- if or (gt $totalLinked 0) $isPartner -}}
     {{- $seenRegions = merge $seenRegions (dict $region true) -}}
     {{- $curTypeCount := index $typeCounts $orgType | default 0 -}}
     {{- $typeCounts = merge $typeCounts (dict $orgType (add $curTypeCount 1)) -}}
     {{- $resolvedOrgs = $resolvedOrgs | append $entry -}}
+    {{- if $isPartner -}}
+      {{- $resolvedPartners = $resolvedPartners | append $entry -}}
+      {{- if eq $partnerRole "consortium" -}}
+        {{- $partnerConsortiaCount = add $partnerConsortiaCount 1 -}}
+      {{- else -}}
+        {{- $partnerLabsCount = add $partnerLabsCount 1 -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 
 {{- $sortedByName := sort $resolvedOrgs "name" "asc" -}}
-{{- $sortedOrgs := sort $sortedByName "total_linked" "desc" -}}
+{{- $sortedByLinked := sort $sortedByName "total_linked" "desc" -}}
+{{- $sortedOrgs := sort $sortedByLinked "priority_rank" "desc" -}}
+{{- $sortedPartners := sort (sort $resolvedPartners "name" "asc") "total_linked" "desc" -}}
 
 {{- $regions := slice -}}
 {{- range $r, $_ := $seenRegions -}}
@@ -153,10 +205,14 @@ OUTPUT: dict — by_slug, organizations, org_types, regions, stats
 {{- return (dict
   "by_slug" $bySlug
   "organizations" $sortedOrgs
+  "partners" $sortedPartners
   "org_types" $orgTypesWithCounts
   "regions" $regions
   "stats" (dict
     "total_orgs" (len $sortedOrgs)
+    "total_partners" (len $sortedPartners)
+    "partner_consortia_count" $partnerConsortiaCount
+    "partner_labs_count" $partnerLabsCount
     "total_hardware_linked" (len $seenHw)
     "total_software_linked" (len $seenSw)
     "region_count" (len $regions)

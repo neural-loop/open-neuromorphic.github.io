@@ -1,7 +1,12 @@
 html {
   @apply text-base;
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: 120px;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {

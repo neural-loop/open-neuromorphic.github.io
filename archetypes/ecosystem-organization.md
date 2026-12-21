@@ -9,8 +9,18 @@ website: "https://example.org"
 logo: ""
 focus:
   - "Digital SNN Hardware"
-description: "Brief 1-2 sentence summary of the organization's neuromorphic hardware or software work."
+description: "Brief 1-2 sentence summary of the organization's neuromorphic hardware, software, or research work."
+# Optional: enable for partnering academic labs and consortia in the ONR Research Collaboration Network
+# collaboration_network:
+#   enabled: true
+#   role: "academic-lab" # academic-lab | consortium | research-institute | open-initiative
+#   since: "2026-10"
+#   reciprocal_url: "https://example.org/partners"
+#   commons_contributions:
+#     - "ONR 2.0 Research Partner"
+#     - "Neuromorphic Taxonomy Alignment"
+#   highlight: "1-2 sentence summary of how this lab or consortium collaborates with ONM to develop the open neuromorphic commons."
 draft: true
 ---
 
-Provide a concise overview of the organization, research group, or company and its documented neuromorphic hardware or software contributions on Open Neuromorphic.
+Provide a concise overview of the organization, research group, consortium, or company and its documented neuromorphic hardware, software, or open-commons contributions with Open Neuromorphic.
