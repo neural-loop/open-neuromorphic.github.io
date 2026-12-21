@@ -1,0 +1,111 @@
+---
+title: "The ONM Collaboration Network"
+linkTitle: "Collaboration Network"
+description: "What Open Neuromorphic offers and asks in return for open-source projects, partnering academic labs, and research consortia developing the open neuromorphic commons."
+---
+
+The **Open Neuromorphic Collaboration Network** connects open-source tools, university research labs, and international consortia through transparent, reciprocal partnerships. There are no membership fees. Instead, partners strengthen the open neuromorphic commons together while cross-linking to make shared infrastructure, tutorials, benchmarks, and research easier to discover.
+
+Because an open-source software package, a university lab, and a multi-institution consortium each operate differently, we separate our partnership offer into three clear tracks.
+
+## At a Glance: Choosing Your Track {#compare-tracks}
+
+| Track | Who It Is For | What ONM Offers | What We Ask in Return |
+| :--- | :--- | :--- | :--- |
+| **Open-Source Projects** | Maintainers of OSI-licensed SNN frameworks, data tools, simulators, and open hardware | Homepage marquee & Supporters listing, citable Software/Hardware Guide page, workshops, optional Discord support channel, maintainer continuity support | OSI-approved open-source license + reciprocal ONM badge or link in your primary `README.md` or docs |
+| **Academic Research Labs** | University labs, PIs, and research institutes partnering with ONR | Featured spotlight & priority listing in the [Ecosystem Directory](/ecosystem/directory/), dedicated org profile page, ONR 2.0 & taxonomy collaboration, workshops/student talks, PhD/Postdoc role sharing, non-financial grant alignment | Reciprocal link/badge on your lab website or lab GitHub organization + active contribution to at least one open-commons effort |
+| **Research Consortia** | National, regional, or international neuromorphic networks and consortia | Fee-free Associated Partnership, featured consortium spotlight in the [Ecosystem Directory](/ecosystem/directory/), roadmap & taxonomy alignment, joint webinars and conference/call cross-promotion | Reciprocal attribution on consortium web pages, press releases, or newsletters + shared openness and metrics guardrails |
+
+---
+
+## Track 1: Open-Source Software & Hardware Projects {#open-source-projects}
+
+Born out of our community panel on ["Open-Source Neuromorphic Research Infrastructure"]({{< ref "/workshops/open-source-neuromorphic-infrastructure/" >}}), the project track helps independent tools gain visibility and survive student and grant transitions.
+
+### What Your Project Receives
+- **Platform Visibility:** Featured logo placement in the homepage marquee and the [Supporters page](/supporters/), routing students, engineers, and researchers directly to your tool.
+- **Dedicated Technical Guide:** A citable entry in our [Software Guide](/neuromorphic-computing/software/) or [Hardware Guide](/neuromorphic-computing/hardware/), cross-linked to your organization's profile in the [Ecosystem Directory](/ecosystem/directory/) when institutionally maintained.
+- **Workshops & Community Support:** Opportunities to host live demos or tutorials on our YouTube channel and, when your team has capacity to field questions, a dedicated support channel on our Discord server (3,300+ members).
+- **Maintainer Continuity ("Carrying the Torch"):** Open Neuromorphic acts as a neutral, OSPO-style community steward to help open-source projects find collaborators, test users, and transition paths across PhD graduation cycles.
+
+### What We Ask in Return
+- **Open-Source Licensing:** Your core code or hardware design is released under an OSI-approved open-source license (or equivalent open hardware license).
+- **Reciprocal Badge or Link:** Add the ONM Collaboration Network badge or text link to your primary repository `README.md`, documentation site, or project homepage. To save your team time, our contributors can submit a direct Pull Request to add it for you.
+
+---
+
+## Track 2: Academic Research Labs (ONR Research Collaboration Network) {#academic-labs}
+
+As we relaunch **Open Neuromorphic Research (ONR 2.0)** and expand our shared research infrastructure, we partner directly with academic labs that want to help shape open standards, benchmarks, and educational resources.
+
+### What Your Lab Receives
+- **Featured Spotlight & Priority Directory Listing:** Your lab is highlighted in the featured **ONR Research Collaboration Network** spotlight on the [Ecosystem Directory](/ecosystem/directory/), prioritized at the top of directory listings, and given a dedicated organization profile page showcasing your focus areas and contributions to the commons.
+- **ONR 2.0 Co-Design & Working Groups:** Direct invitation for PIs and senior researchers to participate in ONR 2.0 architecture discussions, open peer-review rubrics, neuromorphic taxonomy and ontology alignment, and open FPGA/hardware benchmarking initiatives.
+- **Workshops, Student Talks & Educational Visibility:** Priority coordination for hosting hands-on tutorials, tool demonstrations, and Student Talks so your group's open work reaches an international audience of researchers and practitioners.
+- **Talent & Recruitment Reach:** Cross-posting open PhD, Postdoc, and research engineer vacancies across ONM community channels to help you recruit neuromorphic-native candidates.
+- **Grant & Institutional Alignment:** Non-financial collaboration support on open-science grant proposals, plus a formal **Letter of Invitation** endorsed by ONM leadership if your university requires documentation to approve institutional cross-linking.
+
+### What We Ask in Return
+- **Reciprocal Lab Link:** Place an ONM Collaboration Network link or badge on your lab's website. We know university IT approvals can be slow, so linking from your **lab's GitHub organization profile or primary open-source repository README** fully satisfies this step while institutional web updates are pending.
+- **Concrete Commons Participation:** Collaborate with ONM on at least one open-commons activity, such as contributing to the neuromorphic taxonomy, evaluating open toolchains or virtual/FPGA environments, hosting a workshop or student talk, or publishing open tutorials and datasets.
+
+---
+
+## Track 3: Research Consortia & Networks {#consortia}
+
+We establish fee-free **Associated Partnerships** with national, regional, and international neuromorphic consortia to reduce fragmentation across the global research landscape.
+
+### What Your Consortium Receives
+- **Associated Partner Recognition:** Featured spotlight as a **Partner Consortium** in the [Ecosystem Directory](/ecosystem/directory/) and dedicated profile page linking directly to your consortium's initiatives and open resources.
+- **Taxonomy & Roadmap Alignment:** Collaborative alignment between regional neuromorphic roadmaps and Open Neuromorphic's open taxonomy and ontology work.
+- **Joint Outreach & Events:** Mutual promotion of major international conferences, doctoral network calls (such as Marie Skłodowska-Curie or national fellowships), and co-hosted webinars or open panels.
+
+### What We Ask in Return & Shared Guardrails
+- **Reciprocal Attribution:** Include Open Neuromorphic on your partner or associated-networks page, and reference the partnership in relevant joint press releases, event pages, or community newsletters.
+- **Shared Governance Guardrails:**
+  - **Editorial Independence:** Both organizations remain fully independent; neither has editorial veto over the other's programming.
+  - **Open Outputs:** Jointly developed code, documentation, tutorials, and educational media remain openly licensed (OSI licenses for software, CC BY-SA for written/educational material).
+  - **Honest Impact Reporting:** External consortia may not unilaterally cite Open Neuromorphic's membership size or reach metrics in funder reports based solely on a link exchange; any shared metrics or joint reporting must be mutually agreed upon in advance.
+
+---
+
+## How Onboarding Works
+
+1. **Quick Alignment:** Reach out by email or Discord with your project, lab, or consortium details and the areas you want to collaborate on.
+2. **Reciprocal Link or Badge:** Add one of the snippets below to your website, GitHub organization profile, or `README.md` (or ask our team to open a PR for your repository).
+3. **Go Live:** We publish your organization profile in the [Ecosystem Directory](/ecosystem/directory/), enable your partner spotlight and badges, and kick off your collaboration track.
+
+---
+
+## Reciprocal Badges & Link Snippets {#badges}
+
+### For Open-Source Projects (`README.md` or Documentation)
+
+**Shields.io Badge (Markdown):**
+```markdown
+[![Collaboration Network](https://img.shields.io/badge/Collaboration_Network-Open_Neuromorphic-blue)](https://open-neuromorphic.org/neuromorphic-computing/)
+```
+
+**Shields.io Badge (HTML):**
+```html
+<a href="https://open-neuromorphic.org/neuromorphic-computing/" target="_blank" rel="noopener">
+  <img src="https://img.shields.io/badge/Collaboration_Network-Open_Neuromorphic-blue" alt="Open Neuromorphic Collaboration Network">
+</a>
+```
+
+**Simple Text Link (Markdown):**
+```markdown
+Part of the [Open Neuromorphic](https://open-neuromorphic.org/neuromorphic-computing/) Collaboration Network.
+```
+
+### For Academic Labs & Consortia (Lab Website or GitHub Org)
+
+**HTML (Lab Partner or Links Page):**
+```html
+Research partner in the <a href="https://open-neuromorphic.org/ecosystem/directory/" target="_blank" rel="noopener">Open Neuromorphic Research Collaboration Network</a>.
+```
+
+**Markdown (Lab GitHub Organization README):**
+```markdown
+Partner lab in the [Open Neuromorphic Research Collaboration Network](https://open-neuromorphic.org/ecosystem/directory/).
+```

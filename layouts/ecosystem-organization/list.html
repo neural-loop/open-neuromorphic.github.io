@@ -6,6 +6,7 @@
   {{ $hwPage := site.GetPage "/neuromorphic-computing/hardware" }}
   {{ $swPage := site.GetPage "/neuromorphic-computing/software" }}
   {{ $supportersPage := site.GetPage "/supporters" }}
+  {{ $collabPage := site.GetPage "/supporters/collaboration-network" }}
   {{ $hasPartners := gt $dir.stats.total_partners 0 }}
 
   <section class="section pt-8 pb-16">
@@ -74,7 +75,9 @@
             </p>
             <p class="text-xs text-gray-600 dark:text-gray-400 mb-0">
               In return, partners maintain a reciprocal link or badge to Open Neuromorphic on their lab website or GitHub README.
-              {{ if $supportersPage }}
+              {{ if $collabPage }}
+                See what we offer and ask on the <a href="{{ $collabPage.RelPermalink }}">Collaboration Network guide</a>.
+              {{ else if $supportersPage }}
                 Learn how to join on our <a href="{{ $supportersPage.RelPermalink }}">Supporters &amp; Collaboration Network</a> page.
               {{ end }}
             </p>
@@ -98,7 +101,11 @@
                 Academic research groups and consortia collaborating with Open Neuromorphic through reciprocal partnerships to strengthen open research infrastructure, shared standards, and community resources.
               </p>
             </div>
-            {{ if $supportersPage }}
+            {{ if $collabPage }}
+              <a href="{{ $collabPage.RelPermalink }}#academic-labs" class="btn btn-new-outline btn-sm shrink-0 !no-underline self-start md:self-auto">
+                Partner With ONM
+              </a>
+            {{ else if $supportersPage }}
               <a href="{{ $supportersPage.RelPermalink }}" class="btn btn-new-outline btn-sm shrink-0 !no-underline self-start md:self-auto">
                 Partner With ONM
               </a>
@@ -456,7 +463,7 @@
           "icon" "solid share-nodes"
           "title" "Want Your Organization or Lab <span class=\"gradient-text\">Featured Here</span>?"
           "description" "Link your organization by publishing a citable Hardware or Software Guide entry, or partner with the ONR Research Collaboration Network to co-develop the open neuromorphic commons."
-          "link" (cond (ne $supportersPage nil) $supportersPage.RelPermalink $newSoftwareUrl)
+          "link" (cond (ne $collabPage nil) $collabPage.RelPermalink (cond (ne $supportersPage nil) $supportersPage.RelPermalink $newSoftwareUrl))
           "link_text" "Explore Partnership & Contribution Paths"
         ) }}
       </div>

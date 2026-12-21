@@ -5,6 +5,7 @@
   {{ $entry := $resolved.entry }}
   {{ $dirPage := site.GetPage "/ecosystem/directory" }}
   {{ $supportersPage := site.GetPage "/supporters" }}
+  {{ $collabPage := site.GetPage "/supporters/collaboration-network" }}
 
   <section class="section pt-8 pb-16">
     <div class="container max-w-5xl">
@@ -119,7 +120,11 @@
                   {{ partial "icon.html" (dict "style" "solid" "name" "arrow-up-right-from-square" "class" "w-3 h-3") }}
                 </a>
               {{ end }}
-              {{ if $supportersPage }}
+              {{ if $collabPage }}
+                <a href="{{ $collabPage.RelPermalink }}" class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-darkmode-primary hover:underline">
+                  About the ONM Collaboration Network →
+                </a>
+              {{ else if $supportersPage }}
                 <a href="{{ $supportersPage.RelPermalink }}" class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-darkmode-primary hover:underline">
                   About the ONM Collaboration Network →
                 </a>
