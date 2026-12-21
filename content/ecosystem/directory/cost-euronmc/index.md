@@ -14,15 +14,14 @@ description: "European Cooperation in Science and Technology (COST) Action CA251
 collaboration_network:
   enabled: true
   status: "preview"
-  preview_note: "Prospective partner preview prepared for discussion with COST Action EuroNMC (CA25118) representatives prior to formal confirmation and reciprocal attribution."
+  preview_note: "Prospective partner preview prepared strictly as an example for exploratory discussions with COST Action EuroNMC (CA25118) contacts. Does not represent an active agreement or formal integration."
   role: "consortium"
   commons_contributions:
-    - "European Consortium Liaison"
-    - "Community Event & Call Cross-Promotion"
-    - "Shared Taxonomy & Vocabulary Exchange"
-  highlight: "Exploring low-friction reciprocal exchange connecting European COST Action CA25118 research networks with Open Neuromorphic's global open-source community, taxonomy work, and open workshops."
+    - "Public Event & Call Sharing"
+    - "Open Ecosystem Discovery"
+  highlight: "Draft preview illustrating how European neuromorphic networks could cross-share public events, calls, and open community resources with Open Neuromorphic if mutually agreed."
 ---
 
 **COST Action EuroNMC (CA25118, European Network for NeuroMorphic Computing)** is an intergovernmental European research network coordinating cross-border collaboration across neuromorphic hardware, algorithms, applications, and community standardization.
 
-This preview profile illustrates how COST Action EuroNMC would be featured as a Partner Consortium in the Open Neuromorphic Ecosystem Directory and ONR Research Collaboration Network upon mutual confirmation.
+This preview profile is an illustrative draft only and would become active solely upon explicit mutual agreement.

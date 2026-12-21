@@ -53,12 +53,12 @@ As we relaunch **Open Neuromorphic Research (ONR 2.0)** and expand our shared re
 
 ## Track 3: Research Consortia & Networks {#consortia}
 
-We establish fee-free **Associated Partnerships** with national, regional, and international neuromorphic consortia to reduce fragmentation across the global research landscape.
+We establish lightweight, fee-free reciprocal connections with national, regional, and international research consortia and independent open-science communities. Collaborations start simple (public resource and event sharing) and expand only where both sides explicitly agree on scope.
 
 ### What Your Consortium Receives
-- **Associated Partner Recognition:** Priority placement and a highlighted **Partner Consortium** card in the [Ecosystem Directory](/ecosystem/directory/), plus a dedicated profile page linking directly to your consortium's initiatives and open resources.
-- **Taxonomy & Roadmap Alignment:** Collaborative alignment between regional neuromorphic roadmaps and Open Neuromorphic's open taxonomy and ontology work.
-- **Joint Outreach & Events:** Mutual promotion of major international conferences, doctoral network calls (such as Marie Skłodowska-Curie or national fellowships), and co-hosted webinars or open panels.
+- **Directory Recognition:** Priority placement and a highlighted **Partner Consortium** card in the [Ecosystem Directory](/ecosystem/directory/), plus a dedicated profile page linking directly to your public initiatives and open resources.
+- **Public Event & Call Sharing:** Mutual sharing of open conferences, public workshops, and doctoral or fellowship calls across community channels.
+- **Optional Deeper Collaboration (By Mutual Agreement):** Where both groups have shared capacity and explicit alignment, we can explore taxonomy/vocabulary alignment or co-hosted open webinars.
 
 ### What We Ask in Return & Shared Guardrails
 - **Reciprocal Attribution:** Include Open Neuromorphic on your partner or associated-networks page, and reference the partnership in relevant joint press releases, event pages, or community newsletters.
