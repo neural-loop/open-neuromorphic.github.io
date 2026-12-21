@@ -78,3 +78,11 @@ figcaption {
 .dark figcaption {
   color: #fff;
 }
+
+.ecosystem-partner-active {
+  @apply border-2 border-primary dark:border-darkmode-primary;
+}
+
+.ecosystem-partner-preview {
+  @apply border-2 border-dashed border-amber-500 dark:border-amber-400;
+}

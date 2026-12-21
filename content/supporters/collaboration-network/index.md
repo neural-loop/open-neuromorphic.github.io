@@ -39,7 +39,7 @@ Born out of our community panel on ["Open-Source Neuromorphic Research Infrastru
 As we relaunch **Open Neuromorphic Research (ONR 2.0)** and expand our shared research infrastructure, we partner directly with academic labs that want to help shape open standards, benchmarks, and educational resources.
 
 ### What Your Lab Receives
-- **Featured Spotlight & Priority Directory Listing:** Your lab is highlighted in the featured **ONR Research Collaboration Network** spotlight on the [Ecosystem Directory](/ecosystem/directory/), prioritized at the top of directory listings, and given a dedicated organization profile page showcasing your focus areas and contributions to the commons.
+- **Priority Directory Listing & Highlighted Profile:** Your lab is prioritized at the top of the [Ecosystem Directory](/ecosystem/directory/) with a highlighted partner card and a dedicated organization profile page showcasing your focus areas and contributions to the commons.
 - **ONR 2.0 Co-Design & Working Groups:** Direct invitation for PIs and senior researchers to participate in ONR 2.0 architecture discussions, open peer-review rubrics, neuromorphic taxonomy and ontology alignment, and open FPGA/hardware benchmarking initiatives.
 - **Workshops, Student Talks & Educational Visibility:** Priority coordination for hosting hands-on tutorials, tool demonstrations, and Student Talks so your group's open work reaches an international audience of researchers and practitioners.
 - **Talent & Recruitment Reach:** Cross-posting open PhD, Postdoc, and research engineer vacancies across ONM community channels to help you recruit neuromorphic-native candidates.
@@ -56,7 +56,7 @@ As we relaunch **Open Neuromorphic Research (ONR 2.0)** and expand our shared re
 We establish fee-free **Associated Partnerships** with national, regional, and international neuromorphic consortia to reduce fragmentation across the global research landscape.
 
 ### What Your Consortium Receives
-- **Associated Partner Recognition:** Featured spotlight as a **Partner Consortium** in the [Ecosystem Directory](/ecosystem/directory/) and dedicated profile page linking directly to your consortium's initiatives and open resources.
+- **Associated Partner Recognition:** Priority placement and a highlighted **Partner Consortium** card in the [Ecosystem Directory](/ecosystem/directory/), plus a dedicated profile page linking directly to your consortium's initiatives and open resources.
 - **Taxonomy & Roadmap Alignment:** Collaborative alignment between regional neuromorphic roadmaps and Open Neuromorphic's open taxonomy and ontology work.
 - **Joint Outreach & Events:** Mutual promotion of major international conferences, doctoral network calls (such as Marie Skłodowska-Curie or national fellowships), and co-hosted webinars or open panels.
 
