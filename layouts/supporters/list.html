@@ -8,7 +8,6 @@
   {{ $discordInvite := partial "helpers/site-link.html" "discord_invite" }}
   {{ $collabPage := site.GetPage "/supporters/collaboration-network" }}
   {{ $directoryPage := site.GetPage "/ecosystem/directory" }}
-  {{ $missionBoardPage := site.GetPage "/getting-involved/solving-neuromorphic-computings-key-challenges" }}
 
   <section class="section pt-8 pb-16">
     <div class="container">
@@ -227,15 +226,15 @@
               </div>
               <h3 class="text-xl font-bold mb-2">Financial &amp; Program Sponsorship</h3>
               <p class="text-sm text-text dark:text-darkmode-text mb-4">
-                Built for companies, foundations, and institutions supporting operations, live events, or targeted open-source bounties.
+                Built for companies, foundations, and institutions supporting community operations, live infrastructure, or recurring programs.
               </p>
               <div class="space-y-3 text-sm mb-6">
                 <div>
                   <div class="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">Options Available</div>
                   <ul class="list-disc list-inside space-y-1 text-text dark:text-darkmode-text">
                     <li>General tiers: Gold ($1,000-$4,999/yr) and Platinum ($5,000+/yr)</li>
-                    <li>Program sponsorship (Hacking Hours, Workshops, infrastructure)</li>
-                    <li>Targeted Mission Board bounties for open-source milestones</li>
+                    <li>Program sponsorship (Hacking Hours, Workshops, Student Talks)</li>
+                    <li>In-kind infrastructure support (e.g., streaming and hosting)</li>
                   </ul>
                 </div>
                 <div>
@@ -247,24 +246,23 @@
               </div>
             </div>
             <a href="#sponsorship" class="btn btn-new-outline btn-sm w-full text-center !no-underline">
-              See Sponsorship &amp; Bounties ↓
+              See Sponsorship Details ↓
             </a>
           </div>
         </div>
       </div>
 
-      {{/* Financial, Program & Bounty Sponsorship Section */}}
+      {{/* Financial & Program Sponsorship Section */}}
       <div id="sponsorship" class="content-panel p-6 md:p-8 mt-12">
-        <div id="bounties"></div>
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-border dark:border-darkmode-border mb-6">
           <div>
             <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary dark:text-darkmode-primary mb-1.5">
               {{ partial "icon.html" (dict "style" "solid" "name" "bullseye" "class" "w-3.5 h-3.5") }}
               <span>Transparent, Community-First Funding</span>
             </span>
-            <h2 class="text-2xl font-bold mb-1">Sponsoring Open Neuromorphic &amp; Open-Source Development</h2>
+            <h2 class="text-2xl font-bold mb-1">Financial, Infrastructure &amp; Program Sponsorship</h2>
             <p class="text-sm text-text dark:text-darkmode-text max-w-3xl mb-0">
-              Financial and in-kind sponsorships sustain our open infrastructure, educational events, and developer bounties while preserving full community editorial independence.
+              Financial and in-kind sponsorships sustain our open infrastructure and educational events while preserving full community editorial independence.
             </p>
           </div>
           <a href="mailto:{{ $contactEmail }}" class="btn btn-new-primary btn-sm shrink-0 !no-underline inline-flex items-center gap-1.5 self-start md:self-auto">
@@ -275,32 +273,26 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
           <div class="rounded-lg border border-border dark:border-darkmode-border bg-body/60 dark:bg-darkmode-body/50 p-5">
-            <h3 class="text-lg font-bold mb-2">General &amp; Program Sponsorship</h3>
-            <ul class="space-y-2 text-text dark:text-darkmode-text mb-4">
+            <h3 class="text-lg font-bold mb-2">General &amp; Program Tiers</h3>
+            <ul class="space-y-2 text-text dark:text-darkmode-text mb-0">
               <li><strong>Platinum Supporters ($5,000+/yr):</strong> Prominent placement at the top of this page, annual community report recognition, and periodic partnership announcements.</li>
               <li><strong>Gold Supporters ($1,000-$4,999/yr):</strong> Logo and link on this page plus annual community report recognition.</li>
-              <li><strong>Program Sponsorship:</strong> Directly fund recurring programs (such as Hacking Hours, Workshops, or streaming infrastructure) with clear opt-in consent for guest speakers.</li>
+              <li><strong>Program &amp; Infrastructure Sponsorship:</strong> Support recurring programs (such as Hacking Hours, Workshops, or live streaming infrastructure) with transparent attribution.</li>
             </ul>
-            <p class="text-xs text-gray-600 dark:text-gray-400 mb-0">
-              All sponsorships follow our public <a href="https://github.com/open-neuromorphic/communications/blob/main/docs/policies/sponsorship_policy.md" target="_blank" rel="noopener">ONM Sponsorship Policy (v1.0)</a>: sponsors have no editorial veto, and agreements are approved by at least two Executive Committee members.
-            </p>
           </div>
 
           <div class="rounded-lg border border-border dark:border-darkmode-border bg-body/60 dark:bg-darkmode-body/50 p-5">
-            <h3 class="text-lg font-bold mb-2">Sponsoring Open-Source Bounties</h3>
+            <h3 class="text-lg font-bold mb-2">Governance &amp; Direct Project Support</h3>
             <p class="text-text dark:text-darkmode-text mb-3">
-              Want to accelerate a specific open-source capability on our {{ if $missionBoardPage }}<a href="{{ $missionBoardPage.RelPermalink }}">Mission Board</a>{{ else }}Mission Board{{ end }}? You can support projects in two ways:
+              All sponsorships follow our public <a href="https://github.com/open-neuromorphic/communications/blob/main/docs/policies/sponsorship_policy.md" target="_blank" rel="noopener">ONM Sponsorship Policy (v1.0)</a>: sponsors have no editorial influence or veto, guest speakers participate on a strictly opt-in basis, and agreements require formal Executive Committee approval.
             </p>
-            <ol class="list-decimal list-inside space-y-2 text-text dark:text-darkmode-text mb-4">
-              <li><strong>Sponsor Projects Directly:</strong> Support maintainers directly through their repository's funding or GitHub Sponsors links.</li>
-              <li><strong>Coordinate Through ONM:</strong> We work with project maintainers to scope the milestone, define acceptance criteria, and coordinate an open bounty so work remains openly licensed.</li>
-            </ol>
+            <p class="text-text dark:text-darkmode-text mb-4">
+              Looking to financially support a specific open-source library or simulator directly? Visit the project's GitHub repository for its own funding or GitHub Sponsors links.
+            </p>
             <div class="flex flex-wrap items-center gap-3 text-xs">
-              {{ if $missionBoardPage }}
-                <a href="{{ $missionBoardPage.RelPermalink }}" class="font-semibold text-primary dark:text-darkmode-primary hover:underline">
-                  Explore the Mission Board →
-                </a>
-              {{ end }}
+              <a href="https://github.com/open-neuromorphic/communications/blob/main/docs/policies/sponsorship_policy.md" target="_blank" rel="noopener" class="font-semibold text-primary dark:text-darkmode-primary hover:underline">
+                Read Sponsorship Policy →
+              </a>
               <a href="{{ $discordInvite }}" target="_blank" rel="noopener" class="text-gray-600 dark:text-gray-400 hover:text-primary dark:hover:text-darkmode-primary hover:underline">
                 Discuss on Discord
               </a>
