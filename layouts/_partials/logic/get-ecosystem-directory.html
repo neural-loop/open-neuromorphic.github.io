@@ -1,0 +1,122 @@
+{{- /* INPUT CONTRACT
+. (any) — site-wide cached index of Phase 1 Ecosystem Directory organizations cross-linked to published Hardware & Software pages
+OUTPUT: dict — organizations, org_types, regions, stats (total_orgs, total_hardware_linked, total_software_linked, region_count, by_type_counts)
+*/ -}}
+{{- $raw := hugo.Data.ecosystem_directory | default dict -}}
+{{- $tagIndex := partialCached "logic/get-tag-index.html" . -}}
+{{- $hwBySlug := $tagIndex.hardware_by_slug | default dict -}}
+{{- $swBySlug := $tagIndex.software_by_slug | default dict -}}
+
+{{- $s := newScratch -}}
+{{- $typeLabelMap := dict -}}
+{{- range ($raw.org_types | default slice) -}}
+  {{- $typeLabelMap = merge $typeLabelMap (dict .id .label) -}}
+{{- end -}}
+
+{{- $resolvedOrgs := slice -}}
+{{- $seenRegions := dict -}}
+{{- $seenHw := dict -}}
+{{- $seenSw := dict -}}
+{{- $typeCounts := dict -}}
+
+{{- range ($raw.organizations | default slice) -}}
+  {{- $hwPages := slice -}}
+  {{- range (.hardware_slugs | default slice) -}}
+    {{- $slug := string . -}}
+    {{- with index $hwBySlug $slug -}}
+      {{- $hwPages = $hwPages | append (dict
+        "slug" $slug
+        "title" (.Params.product_name | default .Title)
+        "permalink" .RelPermalink
+      ) -}}
+      {{- $seenHw = merge $seenHw (dict $slug true) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $swPages := slice -}}
+  {{- range (.software_slugs | default slice) -}}
+    {{- $slug := string . -}}
+    {{- with index $swBySlug $slug -}}
+      {{- $swPages = $swPages | append (dict
+        "slug" $slug
+        "title" .Title
+        "permalink" .RelPermalink
+      ) -}}
+      {{- $seenSw = merge $seenSw (dict $slug true) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $totalLinked := add (len $hwPages) (len $swPages) -}}
+  {{- /* Phase 1 inclusion gate: only surface organizations backed by at least one published hardware or software entry */ -}}
+  {{- if gt $totalLinked 0 -}}
+    {{- $orgType := .org_type | default "academic-lab" -}}
+    {{- $typeLabel := index $typeLabelMap $orgType | default $orgType -}}
+    {{- $region := .region | default "Global" -}}
+    {{- $seenRegions = merge $seenRegions (dict $region true) -}}
+    {{- $curTypeCount := index $typeCounts $orgType | default 0 -}}
+    {{- $typeCounts = merge $typeCounts (dict $orgType (add $curTypeCount 1)) -}}
+
+    {{- $entryScope := "both" -}}
+    {{- if and (gt (len $hwPages) 0) (eq (len $swPages) 0) -}}
+      {{- $entryScope = "hardware" -}}
+    {{- else if and (eq (len $hwPages) 0) (gt (len $swPages) 0) -}}
+      {{- $entryScope = "software" -}}
+    {{- end -}}
+
+    {{- $searchParts := slice .name (.group | default "") .city .country $region $typeLabel (.summary | default "") -}}
+    {{- range (.focus | default slice) -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
+    {{- range $hwPages -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
+    {{- range $swPages -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
+
+    {{- $resolvedOrgs = $resolvedOrgs | append (dict
+      "slug" .slug
+      "name" .name
+      "group" (.group | default "")
+      "org_type" $orgType
+      "org_type_label" $typeLabel
+      "city" (.city | default "")
+      "country" (.country | default "")
+      "region" $region
+      "website" (.website | default "")
+      "focus" (.focus | default slice)
+      "summary" (.summary | default "")
+      "hardware" $hwPages
+      "software" $swPages
+      "hardware_count" (len $hwPages)
+      "software_count" (len $swPages)
+      "total_linked" $totalLinked
+      "entry_scope" $entryScope
+      "search_blob" (lower (delimit $searchParts " "))
+    ) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $sortedByName := sort $resolvedOrgs "name" "asc" -}}
+{{- $sortedOrgs := sort $sortedByName "total_linked" "desc" -}}
+
+{{- $regions := slice -}}
+{{- range $r, $_ := $seenRegions -}}
+  {{- $regions = $regions | append $r -}}
+{{- end -}}
+{{- $regions = sort $regions -}}
+
+{{- $orgTypesWithCounts := slice -}}
+{{- range ($raw.org_types | default slice) -}}
+  {{- $c := index $typeCounts .id | default 0 -}}
+  {{- if gt $c 0 -}}
+    {{- $orgTypesWithCounts = $orgTypesWithCounts | append (dict "id" .id "label" .label "count" $c) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict
+  "organizations" $sortedOrgs
+  "org_types" $orgTypesWithCounts
+  "regions" $regions
+  "stats" (dict
+    "total_orgs" (len $sortedOrgs)
+    "total_hardware_linked" (len $seenHw)
+    "total_software_linked" (len $seenSw)
+    "region_count" (len $regions)
+    "by_type_counts" $typeCounts
+  )
+) -}}

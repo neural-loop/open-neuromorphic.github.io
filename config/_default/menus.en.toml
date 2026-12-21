@@ -87,6 +87,15 @@ icon = "fas fa-user-group"
 description = "Meet the people building the Open Neuromorphic community."
 
 [[main]]
+parent = "explore-resources"
+name = "Ecosystem Directory"
+url = "/ecosystem/directory/"
+weight = 10
+[main.params]
+icon = "fas fa-share-nodes"
+description = "Explore labs, institutes, startups, and consortia behind documented hardware and software."
+
+[[main]]
 name = "Blog"
 url = "/blog/"
 weight = 2
@@ -163,6 +172,10 @@ weight = 5
 name = "ONM Initiatives"
 url = "/neuromorphic-computing/initiatives/"
 weight = 6
+[[footer_explore]]
+name = "Ecosystem Directory"
+url = "/ecosystem/directory/"
+weight = 7
 
 [[footer_community]]
 name = "Get Involved"
