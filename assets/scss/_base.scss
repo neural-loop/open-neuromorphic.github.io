@@ -80,9 +80,9 @@ figcaption {
 }
 
 .ecosystem-partner-active {
-  @apply border-2 border-primary dark:border-darkmode-primary;
+  @apply border-2 border-primary/80 dark:border-darkmode-primary/80;
 }
 
 .ecosystem-partner-preview {
-  @apply border-2 border-dashed border-amber-500 dark:border-amber-400;
+  @apply border-2 border-dashed border-amber-500/65 dark:border-amber-400/55;
 }
