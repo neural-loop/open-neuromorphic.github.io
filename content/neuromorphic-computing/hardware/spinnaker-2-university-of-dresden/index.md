@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: tu-dresden.png
   org_name: Technische Universität Dresden
+  org_slug: tu-dresden
   org_website: 'https://tu-dresden.de/'
   product_page_link: >-
     https://tu-dresden.de/ing/elektrotechnik/die-fakultaet/aktuelles/news/spinnaker2-tu-dresden-university-of-manchester-und-globalfoundries-gelingt-durchbruch-bei-ki-cloud-systemen?set_language=en

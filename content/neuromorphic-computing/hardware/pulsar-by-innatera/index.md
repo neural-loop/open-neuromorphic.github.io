@@ -11,6 +11,7 @@ organization:
   group_name: null
   org_logo: innatera.png
   org_name: Innatera
+  org_slug: innatera
   org_website: 'https://www.innatera.com/'
   product_page_link: 'https://innatera.com/pulsar'
   social_media_links:

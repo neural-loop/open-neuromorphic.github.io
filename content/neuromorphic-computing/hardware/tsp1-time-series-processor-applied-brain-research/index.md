@@ -12,6 +12,7 @@ organization:
   group_name: null
   org_logo: abr.png
   org_name: Applied Brain Research
+  org_slug: applied-brain-research
   org_website: 'https://www.appliedbrainresearch.com/'
   product_page_link: 'https://www.appliedbrainresearch.com/state-space-accelerator'
   social_media_links:

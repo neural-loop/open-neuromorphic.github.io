@@ -11,6 +11,7 @@ organization:
   group_name: null
   org_logo: neucom.png
   org_name: Neucom
+  org_slug: neucom
   org_website: 'https://www.neucom.ai'
   product_page_link: 'https://www.neucom.ai'
   social_media_links:

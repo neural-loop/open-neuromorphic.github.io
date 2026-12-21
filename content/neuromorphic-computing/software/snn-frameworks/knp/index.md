@@ -15,6 +15,7 @@ version_badge_url_override: 'https://img.shields.io/github/v/tag/KasperskyLab/kn
 supports_NIR: false
 language: 'Python, C++'
 maintainer: Kaspersky
+organization: kaspersky
 draft: false
 ---
 

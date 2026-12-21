@@ -15,6 +15,7 @@ supports_hardware: true
 supports_NIR: true
 language: Python
 maintainer: Intel NC team
+organization: intel
 draft: false
 ---
 

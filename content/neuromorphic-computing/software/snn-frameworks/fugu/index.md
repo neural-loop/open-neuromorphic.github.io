@@ -14,6 +14,7 @@ supports_hardware: true
 supports_NIR: false
 language: Python
 maintainer: Sandia National Laboratories
+organization: sandia-national-laboratories
 draft: false
 ---
 

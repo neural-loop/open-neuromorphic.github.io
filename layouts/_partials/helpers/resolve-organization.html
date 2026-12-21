@@ -1,0 +1,30 @@
+{{- /* INPUT CONTRACT
+. (string) required — organization folder slug under content/ecosystem/directory/
+OUTPUT: dict — found (bool), page (Page|nil), entry (dict|nil), name (string), slug (string), permalink (string)
+*/ -}}
+{{- $input := string (. | default "") -}}
+{{- $idx := partialCached "logic/get-ecosystem-directory.html" . -}}
+{{- $entry := index $idx.by_slug $input -}}
+{{- if not $entry -}}
+  {{- $entry = index $idx.by_slug ($input | urlize) -}}
+{{- end -}}
+
+{{- if $entry -}}
+  {{- return (dict
+    "found" true
+    "page" $entry.page
+    "entry" $entry
+    "name" $entry.name
+    "slug" $entry.slug
+    "permalink" $entry.permalink
+  ) -}}
+{{- else -}}
+  {{- return (dict
+    "found" false
+    "page" nil
+    "entry" nil
+    "name" $input
+    "slug" ($input | urlize)
+    "permalink" ""
+  ) -}}
+{{- end -}}

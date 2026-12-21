@@ -1,93 +1,135 @@
 {{- /* INPUT CONTRACT
-. (any) — site-wide cached index of Phase 1 Ecosystem Directory organizations cross-linked to published Hardware & Software pages
-OUTPUT: dict — organizations, org_types, regions, stats (total_orgs, total_hardware_linked, total_software_linked, region_count, by_type_counts)
+. (any) — site-wide cached index of ecosystem-organization pages automatically cross-linked to Hardware & Software pages by org slug
+OUTPUT: dict — by_slug, organizations, org_types, regions, stats
 */ -}}
-{{- $raw := hugo.Data.ecosystem_directory | default dict -}}
-{{- $tagIndex := partialCached "logic/get-tag-index.html" . -}}
-{{- $hwBySlug := $tagIndex.hardware_by_slug | default dict -}}
-{{- $swBySlug := $tagIndex.software_by_slug | default dict -}}
-
-{{- $s := newScratch -}}
+{{- $typeDefs := slice
+  (dict "id" "academic-lab" "label" "Academic Lab")
+  (dict "id" "research-institute" "label" "Research Institute")
+  (dict "id" "startup" "label" "Startup")
+  (dict "id" "enterprise" "label" "Enterprise R&D")
+  (dict "id" "consortium" "label" "Open Consortium")
+-}}
 {{- $typeLabelMap := dict -}}
-{{- range ($raw.org_types | default slice) -}}
+{{- range $typeDefs -}}
   {{- $typeLabelMap = merge $typeLabelMap (dict .id .label) -}}
 {{- end -}}
 
+{{- $s := newScratch -}}
+
+{{- /* Pass 1: group Hardware & Software pages by their declared org slug */ -}}
+{{- range $page := site.RegularPages -}}
+  {{- if eq $page.Type "neuromorphic-hardware" -}}
+    {{- $orgSlug := "" -}}
+    {{- with $page.Params.organization -}}
+      {{- with .org_slug -}}{{- $orgSlug = string . -}}{{- end -}}
+    {{- end -}}
+    {{- if $orgSlug -}}
+      {{- $cur := index ($s.Get "hwByOrg" | default dict) $orgSlug | default slice -}}
+      {{- $s.SetInMap "hwByOrg" $orgSlug ($cur | append $page) -}}
+    {{- end -}}
+  {{- else if eq $page.Type "neuromorphic-software" -}}
+    {{- range (partial "helpers/to-slice.html" $page.Params.organization) -}}
+      {{- $orgSlug := string . -}}
+      {{- if $orgSlug -}}
+        {{- $cur := index ($s.Get "swByOrg" | default dict) $orgSlug | default slice -}}
+        {{- $s.SetInMap "swByOrg" $orgSlug ($cur | append $page) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $hwByOrg := $s.Get "hwByOrg" | default dict -}}
+{{- $swByOrg := $s.Get "swByOrg" | default dict -}}
+
+{{- /* Pass 2: build resolved organization records from content/ecosystem/directory/<slug>/ */ -}}
 {{- $resolvedOrgs := slice -}}
+{{- $bySlug := dict -}}
 {{- $seenRegions := dict -}}
 {{- $seenHw := dict -}}
 {{- $seenSw := dict -}}
 {{- $typeCounts := dict -}}
 
-{{- range ($raw.organizations | default slice) -}}
-  {{- $hwPages := slice -}}
-  {{- range (.hardware_slugs | default slice) -}}
-    {{- $slug := string . -}}
-    {{- with index $hwBySlug $slug -}}
-      {{- $hwPages = $hwPages | append (dict
-        "slug" $slug
-        "title" (.Params.product_name | default .Title)
-        "permalink" .RelPermalink
-      ) -}}
-      {{- $seenHw = merge $seenHw (dict $slug true) -}}
-    {{- end -}}
+{{- range $orgPage := where site.RegularPages "Type" "ecosystem-organization" -}}
+  {{- $slug := partial "helpers/page-slug.html" $orgPage -}}
+  {{- $hwRaw := index $hwByOrg $slug | default slice -}}
+  {{- $swRaw := index $swByOrg $slug | default slice -}}
+
+  {{- $hwList := slice -}}
+  {{- range (sort $hwRaw "Title" "asc") -}}
+    {{- $hwSlug := partial "helpers/page-slug.html" . -}}
+    {{- $hwList = $hwList | append (dict
+      "page" .
+      "slug" $hwSlug
+      "title" (.Params.product_name | default .Title)
+      "permalink" .RelPermalink
+    ) -}}
+    {{- $seenHw = merge $seenHw (dict $hwSlug true) -}}
   {{- end -}}
 
-  {{- $swPages := slice -}}
-  {{- range (.software_slugs | default slice) -}}
-    {{- $slug := string . -}}
-    {{- with index $swBySlug $slug -}}
-      {{- $swPages = $swPages | append (dict
-        "slug" $slug
-        "title" .Title
-        "permalink" .RelPermalink
-      ) -}}
-      {{- $seenSw = merge $seenSw (dict $slug true) -}}
-    {{- end -}}
+  {{- $swList := slice -}}
+  {{- range (sort $swRaw "Title" "asc") -}}
+    {{- $swSlug := partial "helpers/page-slug.html" . -}}
+    {{- $swList = $swList | append (dict
+      "page" .
+      "slug" $swSlug
+      "title" .Title
+      "permalink" .RelPermalink
+    ) -}}
+    {{- $seenSw = merge $seenSw (dict $swSlug true) -}}
   {{- end -}}
 
-  {{- $totalLinked := add (len $hwPages) (len $swPages) -}}
-  {{- /* Phase 1 inclusion gate: only surface organizations backed by at least one published hardware or software entry */ -}}
+  {{- $totalLinked := add (len $hwList) (len $swList) -}}
+  {{- $orgType := $orgPage.Params.org_type | default "academic-lab" -}}
+  {{- $typeLabel := index $typeLabelMap $orgType | default $orgType -}}
+  {{- $region := $orgPage.Params.region | default "Global" -}}
+  {{- $city := $orgPage.Params.city | default "" -}}
+  {{- $country := $orgPage.Params.country | default "" -}}
+  {{- $group := $orgPage.Params.group | default "" -}}
+  {{- $website := $orgPage.Params.website | default "" -}}
+  {{- $focus := $orgPage.Params.focus | default slice -}}
+  {{- $summary := $orgPage.Params.description | default $orgPage.Summary -}}
+
+  {{- $logoRes := "" -}}
+  {{- if $orgPage.Params.logo -}}
+    {{- with $orgPage.Resources.GetMatch $orgPage.Params.logo -}}{{- $logoRes = . -}}{{- end -}}
+  {{- end -}}
+
+  {{- $searchParts := slice $orgPage.Title $group $city $country $region $typeLabel $summary -}}
+  {{- range $focus -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
+  {{- range $hwList -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
+  {{- range $swList -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
+
+  {{- $entry := dict
+    "page" $orgPage
+    "slug" $slug
+    "name" $orgPage.Title
+    "permalink" $orgPage.RelPermalink
+    "group" $group
+    "org_type" $orgType
+    "org_type_label" $typeLabel
+    "city" $city
+    "country" $country
+    "region" $region
+    "website" $website
+    "logo_resource" $logoRes
+    "focus" $focus
+    "summary" $summary
+    "hardware" $hwList
+    "software" $swList
+    "hardware_count" (len $hwList)
+    "software_count" (len $swList)
+    "total_linked" $totalLinked
+    "search_blob" (lower (delimit $searchParts " "))
+  -}}
+
+  {{- $bySlug = merge $bySlug (dict $slug $entry) -}}
+
+  {{- /* Phase 1 directory listing gate: only surface orgs with at least one linked hardware or software entry */ -}}
   {{- if gt $totalLinked 0 -}}
-    {{- $orgType := .org_type | default "academic-lab" -}}
-    {{- $typeLabel := index $typeLabelMap $orgType | default $orgType -}}
-    {{- $region := .region | default "Global" -}}
     {{- $seenRegions = merge $seenRegions (dict $region true) -}}
     {{- $curTypeCount := index $typeCounts $orgType | default 0 -}}
     {{- $typeCounts = merge $typeCounts (dict $orgType (add $curTypeCount 1)) -}}
-
-    {{- $entryScope := "both" -}}
-    {{- if and (gt (len $hwPages) 0) (eq (len $swPages) 0) -}}
-      {{- $entryScope = "hardware" -}}
-    {{- else if and (eq (len $hwPages) 0) (gt (len $swPages) 0) -}}
-      {{- $entryScope = "software" -}}
-    {{- end -}}
-
-    {{- $searchParts := slice .name (.group | default "") .city .country $region $typeLabel (.summary | default "") -}}
-    {{- range (.focus | default slice) -}}{{- $searchParts = $searchParts | append . -}}{{- end -}}
-    {{- range $hwPages -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
-    {{- range $swPages -}}{{- $searchParts = $searchParts | append .title -}}{{- end -}}
-
-    {{- $resolvedOrgs = $resolvedOrgs | append (dict
-      "slug" .slug
-      "name" .name
-      "group" (.group | default "")
-      "org_type" $orgType
-      "org_type_label" $typeLabel
-      "city" (.city | default "")
-      "country" (.country | default "")
-      "region" $region
-      "website" (.website | default "")
-      "focus" (.focus | default slice)
-      "summary" (.summary | default "")
-      "hardware" $hwPages
-      "software" $swPages
-      "hardware_count" (len $hwPages)
-      "software_count" (len $swPages)
-      "total_linked" $totalLinked
-      "entry_scope" $entryScope
-      "search_blob" (lower (delimit $searchParts " "))
-    ) -}}
+    {{- $resolvedOrgs = $resolvedOrgs | append $entry -}}
   {{- end -}}
 {{- end -}}
 
@@ -101,7 +143,7 @@ OUTPUT: dict — organizations, org_types, regions, stats (total_orgs, total_har
 {{- $regions = sort $regions -}}
 
 {{- $orgTypesWithCounts := slice -}}
-{{- range ($raw.org_types | default slice) -}}
+{{- range $typeDefs -}}
   {{- $c := index $typeCounts .id | default 0 -}}
   {{- if gt $c 0 -}}
     {{- $orgTypesWithCounts = $orgTypesWithCounts | append (dict "id" .id "label" .label "count" $c) -}}
@@ -109,6 +151,7 @@ OUTPUT: dict — organizations, org_types, regions, stats (total_orgs, total_har
 {{- end -}}
 
 {{- return (dict
+  "by_slug" $bySlug
   "organizations" $sortedOrgs
   "org_types" $orgTypesWithCounts
   "regions" $regions

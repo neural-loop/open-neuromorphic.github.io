@@ -7,6 +7,7 @@ organization:
   group_name: Brains in Silicon
   org_logo: stanford.png
   org_name: Stanford
+  org_slug: stanford-university
   org_website: 'https://web.stanford.edu/group/brainsinsilicon/'
   product_page_link: null
   social_media_links:

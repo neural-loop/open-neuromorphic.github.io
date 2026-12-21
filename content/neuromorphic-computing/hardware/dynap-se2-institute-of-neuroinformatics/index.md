@@ -7,6 +7,7 @@ organization:
   group_name: Neuromorphic Cognitive Systems
   org_logo: UZH.jpg
   org_name: Institute of Neuroinformatics
+  org_slug: institute-of-neuroinformatics
   org_website: 'https://www.ini.uzh.ch/en.html'
   product_page_link: 'https://www.synsense.ai/products/neuromorphic-chip-dynap-se2/'
   social_media_links:

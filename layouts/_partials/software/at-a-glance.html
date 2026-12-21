@@ -70,6 +70,29 @@
         {{ end }}
       {{ end }}
 
+      {{ with .organization }}
+        {{ $orgSlugs := partial "helpers/to-slice.html" . }}
+        {{ $resolvedOrgs := slice }}
+        {{ range $orgSlugs }}
+          {{ $o := partial "helpers/resolve-organization.html" . }}
+          {{ if $o.found }}
+            {{ $resolvedOrgs = $resolvedOrgs | append $o }}
+          {{ end }}
+        {{ end }}
+        {{ if gt (len $resolvedOrgs) 0 }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0">{{ cond (gt (len $resolvedOrgs) 1) "Organizations" "Organization" }}:</dt>
+          <dd class="text-right min-w-0">
+            {{ range $resolvedOrgs }}
+              <span class="block">
+                <a href="{{ .permalink }}" class="!no-underline hover:!underline text-primary dark:text-darkmode-primary">{{ .name }}</a>
+              </span>
+            {{ end }}
+          </dd>
+        </div>
+        {{ end }}
+      {{ end }}
+
       {{ with .maintainer }}
       <div class="flex justify-between items-start gap-3">
         <dt class="font-semibold pt-1 shrink-0">Maintainer(s):</dt>

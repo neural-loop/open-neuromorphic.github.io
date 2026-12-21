@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: intel.png
   org_name: Intel
+  org_slug: intel
   org_website: 'https://www.intel.com/content/www/us/en/research/neuromorphic-computing.html'
   product_page_link: 'https://www.intel.com/content/www/us/en/research/neuromorphic-computing.html'
   social_media_links:

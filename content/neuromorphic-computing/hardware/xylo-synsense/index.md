@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: synsense.png
   org_name: SynSense
+  org_slug: synsense
   org_website: 'https://www.synsense.ai/'
   product_page_link: 'https://www.synsense.ai/products/xylo/'
   social_media_links:

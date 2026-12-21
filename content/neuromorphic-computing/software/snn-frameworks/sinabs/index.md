@@ -15,6 +15,7 @@ supports_hardware: true
 supports_NIR: true
 language: Python
 maintainer: Sadique Sheik
+organization: synsense
 draft: false
 ---
 

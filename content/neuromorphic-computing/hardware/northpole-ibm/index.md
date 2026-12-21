@@ -10,6 +10,7 @@ organization:
   group_name: Brain-Inspired Computing Group
   org_logo: ibm.jpg
   org_name: IBM
+  org_slug: ibm
   org_website: 'https://www.ibm.com/'
   product_page_link: 'https://research.ibm.com/blog/northpole-ibm-ai-chip'
   social_media_links:

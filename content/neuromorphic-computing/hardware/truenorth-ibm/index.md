@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: ibm.jpg
   org_name: IBM
+  org_slug: ibm
   org_website: 'https://www.ibm.com/'
   product_page_link: null
   social_media_links:

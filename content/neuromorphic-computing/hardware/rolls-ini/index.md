@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: ../dynap-se2-institute-of-neuroinformatics/UZH.jpg
   org_name: INI
+  org_slug: institute-of-neuroinformatics
   org_website: null
   product_page_link: null
   social_media_links:

@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: brainchip.png
   org_name: BrainChip
+  org_slug: brainchip
   org_website: 'https://brainchip.com/'
   product_page_link: 'https://brainchip.com/akida-generations/'
   social_media_links:

@@ -9,6 +9,7 @@ organization:
   group_name: Bio-Inspired Circuits and Systems Lab / CogniGron
   org_logo: university-of-groningen.png
   org_name: University of Groningen
+  org_slug: university-of-groningen
   org_website: 'https://www.rug.nl/research/zernike/bio-inspired-circuits-and-systems/'
   product_page_link: null
   social_media_links:

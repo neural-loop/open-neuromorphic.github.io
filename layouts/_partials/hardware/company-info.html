@@ -12,18 +12,37 @@
   </div>
   {{ end }}
   <div class="flex-1">
-    {{ if .org_website }}
-    {{ if .group_name }}
-    <p class="text-xl font-bold mb-2"><a href="{{ .org_website }}" target="_blank" rel="noopener">{{ .group_name }} at {{ .org_name }}</a></p>
+    {{- $orgResolved := dict "found" false -}}
+    {{- with .org_slug -}}
+      {{- $orgResolved = partial "helpers/resolve-organization.html" . -}}
+    {{- end -}}
+    {{ if $orgResolved.found }}
+      {{ if .group_name }}
+        <p class="text-xl font-bold mb-1"><a href="{{ $orgResolved.permalink }}">{{ .group_name }} at {{ .org_name }}</a></p>
+      {{ else }}
+        <p class="text-xl font-bold mb-1"><a href="{{ $orgResolved.permalink }}">{{ .org_name }}</a></p>
+      {{ end }}
+      <p class="text-xs text-gray-600 dark:text-gray-400 mb-3 flex flex-wrap items-center gap-3">
+        <a href="{{ $orgResolved.permalink }}" class="font-medium text-primary dark:text-darkmode-primary hover:underline">View Organization Profile →</a>
+        {{ with .org_website }}
+          <a href="{{ . }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 hover:underline">
+            <span>Organization Website</span>
+            {{ partial "icon.html" (dict "style" "solid" "name" "arrow-up-right-from-square" "class" "w-3 h-3") }}
+          </a>
+        {{ end }}
+      </p>
+    {{ else if .org_website }}
+      {{ if .group_name }}
+      <p class="text-xl font-bold mb-2"><a href="{{ .org_website }}" target="_blank" rel="noopener">{{ .group_name }} at {{ .org_name }}</a></p>
+      {{ else }}
+      <p class="text-xl font-bold mb-2"><a href="{{ .org_website }}" target="_blank" rel="noopener">{{ .org_name }}</a></p>
+      {{ end }}
     {{ else }}
-    <p class="text-xl font-bold mb-2"><a href="{{ .org_website }}" target="_blank" rel="noopener">{{ .org_name }}</a></p>
-    {{ end }}
-    {{ else }}
-    {{ if .group_name }}
-    <p class="text-xl font-bold mb-2">{{ .group_name }} at {{ .org_name }}</p>
-    {{ else }}
-    <p class="text-xl font-bold mb-2">{{ .org_name }}</p>
-    {{ end }}
+      {{ if .group_name }}
+      <p class="text-xl font-bold mb-2">{{ .group_name }} at {{ .org_name }}</p>
+      {{ else }}
+      <p class="text-xl font-bold mb-2">{{ .org_name }}</p>
+      {{ end }}
     {{ end }}
     <div class="mb-4">
       {{ with .social_media_links.linkedin }}

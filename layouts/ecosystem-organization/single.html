@@ -1,0 +1,139 @@
+{{ define "main" }}
+  {{ partial "page-header" . }}
+  {{ $slug := partial "helpers/page-slug.html" . }}
+  {{ $resolved := partial "helpers/resolve-organization.html" $slug }}
+  {{ $entry := $resolved.entry }}
+  {{ $dirPage := site.GetPage "/ecosystem/directory" }}
+
+  <section class="section pt-8 pb-16">
+    <div class="container max-w-5xl">
+      {{ if $entry }}
+        {{/* Organization Profile Header Panel */}}
+        <div class="content-panel p-6 md:p-8 shadow-lg mb-8">
+          <div class="flex flex-col md:flex-row md:items-start gap-6">
+            {{ with $entry.logo_resource }}
+              {{ $resized := .Fit "200x100 Lanczos" }}
+              <div class="shrink-0 bg-white rounded-lg p-4 border border-border/60 flex items-center justify-center w-44 h-24">
+                <img src="{{ $resized.RelPermalink }}" alt="{{ $entry.name }} logo" class="max-h-full max-w-full object-contain" />
+              </div>
+            {{ end }}
+
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-3">
+                <span class="inline-flex items-center whitespace-nowrap text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary dark:bg-darkmode-primary/15 dark:text-darkmode-primary">
+                  {{ $entry.org_type_label }}
+                </span>
+                {{ if or $entry.city $entry.country }}
+                  <span class="inline-flex items-center gap-1 text-xs text-gray-600 dark:text-gray-400">
+                    {{ partial "icon.html" (dict "style" "solid" "name" "location-dot" "class" "w-3 h-3 opacity-75") }}
+                    <span>
+                      {{- if and $entry.city $entry.country (ne $entry.city $entry.country) -}}
+                        {{ $entry.city }}, {{ $entry.country }}
+                      {{- else -}}
+                        {{ $entry.country | default $entry.city }}
+                      {{- end -}}
+                    </span>
+                  </span>
+                {{ end }}
+              </div>
+
+              {{ with $entry.group }}
+                <p class="text-base font-semibold text-primary dark:text-darkmode-primary mb-2">{{ . }}</p>
+              {{ end }}
+
+              <div class="prose dark:prose-invert max-w-none text-text dark:text-darkmode-text mb-4">
+                {{ .Content }}
+              </div>
+
+              {{ with $entry.focus }}
+                <div class="flex flex-wrap gap-1.5 mb-5">
+                  {{ range . }}
+                    <span class="text-xs font-medium px-2.5 py-1 rounded bg-theme-light dark:bg-darkmode-body text-gray-700 dark:text-gray-300 border border-border dark:border-darkmode-border">
+                      {{ . }}
+                    </span>
+                  {{ end }}
+                </div>
+              {{ end }}
+
+              <div class="flex flex-wrap items-center gap-3">
+                {{ with $entry.website }}
+                  <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-new-primary btn-sm has-inline-icon inline-flex items-center gap-1.5 !no-underline">
+                    <span>Visit Organization Website</span>
+                    {{ partial "icon.html" (dict "style" "solid" "name" "arrow-up-right-from-square" "class" "w-3 h-3") }}
+                  </a>
+                {{ end }}
+                {{ if $dirPage }}
+                  <a href="{{ $dirPage.RelPermalink }}" class="btn btn-new-outline btn-sm !no-underline">
+                    ← All Ecosystem Organizations
+                  </a>
+                {{ end }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {{/* Documented Hardware */}}
+        {{ if gt $entry.hardware_count 0 }}
+          <div class="mb-10">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+              {{ partial "icon.html" (dict "style" "solid" "name" "microchip" "class" "w-5 h-5 text-primary dark:text-darkmode-primary") }}
+              <span>Documented Hardware ({{ $entry.hardware_count }})</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {{ range $entry.hardware }}
+                {{ $hw := .page }}
+                <a href="{{ .permalink }}" class="content-panel p-5 block hover:shadow-lg hover:border-primary/50 dark:hover:border-darkmode-primary/50 !no-underline transition-all">
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <h3 class="text-lg font-bold text-dark dark:text-darkmode-dark mb-0">{{ .title }}</h3>
+                    {{ with $hw.Params.product.release_year }}
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded bg-theme-light dark:bg-darkmode-body text-gray-600 dark:text-gray-400 shrink-0">{{ . }}</span>
+                    {{ end }}
+                  </div>
+                  {{ with $hw.Params.product.chip_type }}
+                    <p class="text-xs font-medium text-primary dark:text-darkmode-primary mb-2">{{ . }}</p>
+                  {{ end }}
+                  <p class="text-sm text-text dark:text-darkmode-text mb-0 line-clamp-3">
+                    {{ $hw.Params.summary | default $hw.Params.description }}
+                  </p>
+                </a>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+
+        {{/* Documented Software */}}
+        {{ if gt $entry.software_count 0 }}
+          <div class="mb-10">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+              {{ partial "icon.html" (dict "style" "solid" "name" "code" "class" "w-5 h-5 text-primary dark:text-darkmode-primary") }}
+              <span>Documented Software ({{ $entry.software_count }})</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {{ range $entry.software }}
+                {{ $sw := .page }}
+                <a href="{{ .permalink }}" class="content-panel p-5 block hover:shadow-lg hover:border-primary/50 dark:hover:border-darkmode-primary/50 !no-underline transition-all">
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <h3 class="text-lg font-bold text-dark dark:text-darkmode-dark mb-0">{{ .title }}</h3>
+                    {{ with $sw.Params.license }}
+                      <span class="text-xs font-semibold px-2 py-0.5 rounded bg-theme-light dark:bg-darkmode-body text-gray-600 dark:text-gray-400 shrink-0">{{ . }}</span>
+                    {{ end }}
+                  </div>
+                  {{ with $sw.Params.language }}
+                    <p class="text-xs font-medium text-primary dark:text-darkmode-primary mb-2">{{ . }}</p>
+                  {{ end }}
+                  <p class="text-sm text-text dark:text-darkmode-text mb-0 line-clamp-3">
+                    {{ $sw.Params.description }}
+                  </p>
+                </a>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+      {{ else }}
+        <div class="content-panel p-8">
+          <div class="prose dark:prose-invert max-w-none">{{ .Content }}</div>
+        </div>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

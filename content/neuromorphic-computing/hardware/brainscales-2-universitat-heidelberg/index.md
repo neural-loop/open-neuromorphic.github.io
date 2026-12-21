@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: heidelberg.jpg
   org_name: Heidelberg University
+  org_slug: heidelberg-university
   org_website: null
   product_page_link: 'https://wiki.ebrains.eu/bin/view/Collabs/neuromorphic/BrainScaleS/'
   social_media_links:

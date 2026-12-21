@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: tsinghua.png
   org_name: Tsinghua University
+  org_slug: tsinghua-university
   org_website: 'https://www.tsinghua.edu.cn/en/index.htm'
   product_page_link: null
   social_media_links:

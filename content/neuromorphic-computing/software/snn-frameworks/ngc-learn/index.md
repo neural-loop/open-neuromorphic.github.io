@@ -15,6 +15,7 @@ supports_hardware: false
 supports_NIR: false
 language: Python
 maintainer: Neural Adaptive Computing Laboratory (NAC Lab)
+organization: nac-lab
 draft: false
 ---
 

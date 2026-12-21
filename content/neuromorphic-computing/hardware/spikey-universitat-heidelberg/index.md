@@ -7,6 +7,7 @@ organization:
   group_name: null
   org_logo: heidelberg.jpg
   org_name: Heidelberg University
+  org_slug: heidelberg-university
   org_website: null
   social_media_links:
     linkedin: 'https://www.linkedin.com/company/ebrains-eu/'
