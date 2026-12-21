@@ -46,9 +46,3 @@ name = "Neuromorphic Drivers"
 logo = "neuromorphic-drivers.png"
 page_path = "neuromorphic-computing/software/data-tools/neuromorphic-drivers/"
 dark_logo_invert = true
-
-[[foundational]]
-name = "UC Santa Cruz"
-logo = "images/ucsc.png"
-website = "https://www.ucsc.edu/"
-dark_logo_invert = false

@@ -13,6 +13,8 @@ description: "Brief 1-2 sentence summary of the organization's neuromorphic hard
 # Optional: enable for partnering academic labs and consortia in the ONR Research Collaboration Network
 # collaboration_network:
 #   enabled: true
+#   status: "active" # active | preview (use preview for prospective partner mockups before formal confirmation)
+#   preview_note: ""
 #   role: "academic-lab" # academic-lab | consortium | research-institute | open-initiative
 #   since: "2026-10"
 #   reciprocal_url: "https://example.org/partners"
