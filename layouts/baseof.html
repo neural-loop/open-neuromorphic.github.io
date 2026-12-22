@@ -11,6 +11,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly-basic.min.js" integrity="sha512-TiY/d3GpuSKgQYgnqegSfdqlXp6ebBvi6A47mFTMSpZM7BMbvfkkvU/SlDzZHs9lWqF+BteevHlqgauHhLLbIA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   {{ end }}
 
+  {{ if or (.HasShortcode "image") (.HasShortcode "chart") }}
+  {{ $glightboxCss := resources.Get "plugins/glightbox/glightbox.min.css" }}
+  {{ if not $glightboxCss }}{{ $glightboxCss = resources.Get "plugins/glightbox/glightbox.css" }}{{ end }}
+  {{ with $glightboxCss }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" />
+  {{ else }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous" />
+  {{ end }}
+  {{ $glightboxJs := resources.Get "plugins/glightbox/glightbox.min.js" }}
+  {{ if not $glightboxJs }}{{ $glightboxJs = resources.Get "plugins/glightbox/glightbox.js" }}{{ end }}
+  {{ with $glightboxJs }}
+  <script src="{{ .RelPermalink }}" defer></script>
+  {{ else }}
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js" integrity="sha384-MZZbZ6RXJudK43v1qY1zOWKOU2yfeBPatuFoKyHAaAgHTUZhwblRTc9CphTt4IGQ" crossorigin="anonymous" defer></script>
+  {{ end }}
+  {{ end }}
+
   {{ if hugo.IsProduction }}
   {{ partialCached "essentials/style.html" . }}
   {{ else }}

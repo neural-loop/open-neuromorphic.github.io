@@ -4,7 +4,9 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
+import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_FILE = os.path.join(SCRIPT_DIR, "onm_website_hugo_code_bundle.md")
@@ -140,6 +142,76 @@ def get_language(ext: str) -> str:
     }
     cleaned_ext = ext.lower().strip(".")
     return mapping.get(cleaned_ext, cleaned_ext)
+
+
+def copy_to_clipboard(text: str) -> tuple[bool, str]:
+    data = text.encode("utf-8")
+    candidates = []
+
+    if sys.platform.startswith("linux"):
+        has_wayland = bool(os.environ.get("WAYLAND_DISPLAY"))
+        has_x11 = bool(os.environ.get("DISPLAY"))
+        if has_wayland and shutil.which("wl-copy"):
+            candidates.append((["wl-copy"], "wl-copy"))
+        if has_x11:
+            if shutil.which("xclip"):
+                candidates.append((["xclip", "-selection", "clipboard"], "xclip"))
+            if shutil.which("xsel"):
+                candidates.append((["xsel", "--clipboard", "--input"], "xsel"))
+        if not candidates and shutil.which("powershell.exe"):
+            candidates.append((
+                [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-Command",
+                    "[Console]::InputEncoding = [System.Text.Encoding]::UTF8; Set-Clipboard -Value ([Console]::In.ReadToEnd())",
+                ],
+                "powershell.exe",
+            ))
+        if not candidates:
+            if not has_wayland and not has_x11:
+                return False, "no display server (DISPLAY/WAYLAND_DISPLAY) detected"
+            return False, "install 'xclip' or 'wl-clipboard' on Ubuntu"
+    elif sys.platform == "darwin":
+        if shutil.which("pbcopy"):
+            candidates.append((["pbcopy"], "pbcopy"))
+        else:
+            return False, "pbcopy not found"
+    elif sys.platform == "win32":
+        if shutil.which("powershell"):
+            candidates.append((
+                [
+                    "powershell",
+                    "-NoProfile",
+                    "-Command",
+                    "[Console]::InputEncoding = [System.Text.Encoding]::UTF8; Set-Clipboard -Value ([Console]::In.ReadToEnd())",
+                ],
+                "PowerShell Set-Clipboard",
+            ))
+        elif shutil.which("clip"):
+            candidates.append((["clip"], "clip"))
+        else:
+            return False, "no Windows clipboard tool found"
+    else:
+        return False, f"unsupported platform: {sys.platform}"
+
+    last_err = "unknown error"
+    for cmd, label in candidates:
+        try:
+            res = subprocess.run(
+                cmd,
+                input=data,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=10,
+                check=False,
+            )
+            if res.returncode == 0:
+                return True, label
+            last_err = f"{label} exited with code {res.returncode}"
+        except Exception as exc:
+            last_err = f"{label} failed ({exc})"
+    return False, last_err
 
 
 def get_changed_files_since(git_ref: str) -> set:
@@ -403,6 +475,7 @@ def main():
         default=None,
         help="Max leaf .md files per directory in SAMPLING_DIRS (default: 0 when 'content' is in --scope, otherwise 3; 0 disables data sampling too).",
     )
+    parser.add_argument("--no-clipboard", action="store_true", help="Do not copy the generated context to the system clipboard.")
     args = parser.parse_args()
 
     if args.sample_limit is not None:
@@ -453,6 +526,13 @@ RULES:
     size_kb = len(output.encode("utf-8")) / 1024
     est_tokens = len(output) // 4
     print(f"Context generation complete! ({bundled_count} files bundled, {size_kb:.1f} KB, ~{est_tokens:,} est. tokens)")
+
+    if not args.no_clipboard:
+        copied, detail = copy_to_clipboard(output)
+        if copied:
+            print(f"Copied output to clipboard using {detail}.")
+        else:
+            print(f"Note: Could not copy output to clipboard ({detail}).")
 
 
 if __name__ == "__main__":

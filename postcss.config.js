@@ -22,7 +22,7 @@ const purgecssOptions = {
     },
   ],
   safelist: [
-    /^lb-/, /^gl/, /^go/, /^gc/, /^gs/, /^gi/, /^gz/,
+    /^lb-/, /^gl/, /^go/, /^gc/, /^gs/, /^gi/, /^gz/, /^gd/,
     /^gprev/, /^gnext/, /^desc/, /^zoom/, /^search/, /^:is/,
     /dark/, /show/, /dragging/, /fullscreen/, /loaded/, /visible/,
     /^btn-/,
