@@ -8,6 +8,7 @@ let toml = null;
 try { toml = require('@iarna/toml'); } catch {}
 
 const GOOGLE_VERIFY_RE = /^google[0-9a-f]+\.html$/i;
+const ENTITY_ID_RE = /(?:\/organizations\/#[a-z0-9-]+|#(person|software|hardware|initiative|blogposting|scholarlyarticle|event|video|article|organization))$/i;
 const CRITICAL_CSS_CLASSES = [
   'lb-open',
   'contrib-filter-btn',
@@ -99,10 +100,12 @@ function resolveInternalUrl(rawUrl, pageRoute, baseOrigin, basePath) {
   if (!decoded || decoded === '#') return null;
   if (/^(?:mailto:|tel:|data:|javascript:|\/\/)/i.test(decoded)) return null;
   let rel = decoded;
+  const trimmedBase = basePath && basePath !== '/' ? basePath.replace(/\/+$/, '') : '';
   if (/^https?:\/\//i.test(decoded)) {
     try {
       const u = new URL(decoded);
       if (!baseOrigin || u.origin.toLowerCase() !== baseOrigin.toLowerCase()) return null;
+      if (trimmedBase && u.pathname !== trimmedBase && !u.pathname.startsWith(basePath)) return null;
       rel = `${u.pathname}${u.search}${u.hash}`;
     } catch {
       return { malformed: decoded };
@@ -119,8 +122,12 @@ function resolveInternalUrl(rawUrl, pageRoute, baseOrigin, basePath) {
     const baseDir = pageRoute.endsWith('/') ? pageRoute : path.posix.dirname(pageRoute);
     pathPart = path.posix.resolve(baseDir, pathPart);
   }
-  if (basePath && basePath !== '/' && pathPart.startsWith(basePath)) {
-    pathPart = `/${pathPart.slice(basePath.length)}`.replace(/^\/+/, '/');
+  if (trimmedBase) {
+    if (pathPart === trimmedBase) {
+      pathPart = '/';
+    } else if (pathPart.startsWith(basePath)) {
+      pathPart = `/${pathPart.slice(basePath.length)}`.replace(/^\/+/, '/');
+    }
   }
   try { pathPart = decodeURIComponent(pathPart); } catch {}
   return { path: pathPart, fragment };
@@ -138,8 +145,19 @@ function lookupRoute(targetPath, routeSet, redirectMatchers) {
   return null;
 }
 
-async function loadSiteConfig(root, baseUrlOverride = '') {
+async function loadSiteConfig(root, baseUrlOverride = '', pubRoot = '') {
   let baseUrlStr = String(baseUrlOverride || '').trim();
+  if (!baseUrlStr && pubRoot) {
+    const builtGraph = path.join(pubRoot, 'graph.json');
+    if (await pathExists(builtGraph)) {
+      try {
+        const g = JSON.parse(await fs.readFile(builtGraph, 'utf8'));
+        if (g && g.site && typeof g.site.url === 'string' && g.site.url.trim()) {
+          baseUrlStr = g.site.url.trim();
+        }
+      } catch {}
+    }
+  }
   const hugoToml = path.join(root, 'config', '_default', 'hugo.toml');
   let disableKinds = [];
   let taxonomyPlurals = ['tags', 'categories'];
@@ -207,7 +225,7 @@ async function verifyBuild({ root = process.cwd(), publicDir = 'public', baseUrl
   }
 
   const { baseOrigin, basePath, redirects, disableKinds, taxonomyPlurals } =
-    await loadSiteConfig(root, baseUrl);
+    await loadSiteConfig(root, baseUrl, pubRoot);
   const redirectMatchers = compileRedirectMatchers(redirects);
   const disabledKinds = new Set(disableKinds);
   const taxonomiesDisabled = disabledKinds.has('taxonomy') && disabledKinds.has('term');
@@ -288,6 +306,7 @@ async function verifyBuild({ root = process.cwd(), publicDir = 'public', baseUrl
   await checkXml('video-sitemap.xml', 'urlset', null);
   await checkXml('index.xml', 'rss', 'item');
 
+  const kgIds = new Set();
   const graphPath = path.join(pubRoot, 'graph.json');
   if (await pathExists(graphPath)) {
     try {
@@ -298,7 +317,6 @@ async function verifyBuild({ root = process.cwd(), publicDir = 'public', baseUrl
           addErr('graph.json', 'empty-graph-section', `graph.json.${k} is missing or empty`);
         }
       }
-      const kgIds = new Set();
       if (g.site && g.site.id) kgIds.add(g.site.id);
       const kgSecs = ['organizations', 'contributors', 'software', 'hardware', 'events', 'initiatives', 'blog', 'research_papers', 'community_resources', 'volunteer_opportunities'];
       for (const sec of kgSecs) {
@@ -391,10 +409,23 @@ async function verifyBuild({ root = process.cwd(), publicDir = 'public', baseUrl
     }
 
     const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
-    const hasDesc = metaTags.some((tag) => {
+    let hasDesc = false;
+    let isNoindex = false;
+    for (const tag of metaTags) {
       const a = parseTagAttrs(tag);
-      return (a.name || '').toLowerCase() === 'description' && Boolean((a.content || '').trim());
-    });
+      const name = (a.name || '').toLowerCase();
+      const prop = (a.property || '').toLowerCase();
+      const content = (a.content || '').trim();
+      if (name === 'description' && content) hasDesc = true;
+      if (name === 'robots' && /\bnoindex\b/i.test(content)) isNoindex = true;
+      if (!is404 && (prop === 'og:image' || name === 'twitter:image') && content) {
+        const res = resolveInternalUrl(content, route, baseOrigin, basePath);
+        if (res && res.malformed) addErr(rel, 'malformed-url', `Malformed ${prop || name} URL ${JSON.stringify(content)}`);
+        else if (res && !lookupRoute(res.path, routeSet, redirectMatchers)) {
+          addErr(rel, 'broken-og-image', `Missing ${prop || name} asset ${JSON.stringify(content)}`);
+        }
+      }
+    }
     if (!hasDesc) addErr(rel, 'missing-description', 'Missing or empty <meta name="description">');
 
     const linkTags = html.match(/<link\b[^>]*>/gi) || [];
@@ -434,6 +465,18 @@ async function verifyBuild({ root = process.cwd(), publicDir = 'public', baseUrl
           const hasGraph = Array.isArray(parsed['@graph']) && parsed['@graph'].length > 0;
           if (!parsed['@type'] && !hasGraph) {
             addErr(rel, 'invalid-jsonld', 'JSON-LD payload missing @type and @graph');
+          }
+          if (!isNoindex && kgIds.size > 0) {
+            const checkIds = (node) => {
+              if (Array.isArray(node)) { node.forEach(checkIds); return; }
+              if (!node || typeof node !== 'object') return;
+              const nid = typeof node['@id'] === 'string' ? node['@id'] : '';
+              if (nid && ENTITY_ID_RE.test(nid) && !kgIds.has(nid)) {
+                addErr(rel, 'dangling-jsonld-id', `JSON-LD @id ${nid} not found in graph.json`);
+              }
+              for (const v of Object.values(node)) checkIds(v);
+            };
+            checkIds(parsed);
           }
         } catch (e) {
           addErr(rel, 'invalid-jsonld', `Invalid JSON-LD script block: ${e.message}`);
