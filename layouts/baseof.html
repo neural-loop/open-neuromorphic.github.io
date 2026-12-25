@@ -11,10 +11,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly-basic.min.js" integrity="sha512-TiY/d3GpuSKgQYgnqegSfdqlXp6ebBvi6A47mFTMSpZM7BMbvfkkvU/SlDzZHs9lWqF+BteevHlqgauHhLLbIA==" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   {{ end }}
 
-  {{ if hugo.IsProduction }}
-  {{ partialCached "essentials/style.html" . }}
-  {{ else }}
+  {{ with (templates.Defer (dict "key" "global")) }}
   {{ partial "essentials/style.html" . }}
+  {{ end }}
+  {{ if .Store.Get "has_codeblock" }}
+  {{ partialCached "helpers/chroma-styles.html" . }}
   {{ end }}
 </head>
 
@@ -61,9 +62,6 @@
 {{ end }}
 {{ if .HasShortcode "chart" }}
 {{ partialCached "helpers/page-script.html" "js/charts.js" "js/charts.js" }}
-{{ end }}
-{{ if .Params.math }}
-{{ partialCached "helpers/page-script.html" "js/katex-init.js" "js/katex-init.js" }}
 {{ end }}
 {{ block "scripts" . }}{{ end }}
 </body>
