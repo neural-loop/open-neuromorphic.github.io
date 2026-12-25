@@ -42,11 +42,17 @@ jobs:
       - name: Check front-matter normalization
         run: npm run normalize
 
-      - name: Validate Content & Taxonomy
-        run: npm run validate
-
       - name: Build Site Entity Graph
         run: npm run build-graph
 
+      - name: Validate Content & Taxonomy
+        run: npm run validate
+
+      - name: Run Automation Unit Tests
+        run: npm test
+
       - name: Build Hugo Site (Production)
         run: HUGO_ENVIRONMENT=production hugo --noBuildLock --gc --minify --buildFuture --cleanDestinationDir --printPathWarnings
+
+      - name: Verify Built Site Artifacts
+        run: npm run verify:build

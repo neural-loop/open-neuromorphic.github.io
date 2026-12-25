@@ -13,13 +13,13 @@
       @apply text-gray-700 dark:text-darkmode-light px-3 py-2;
       &:hover,
       &.active {
-        color: var(--color-primary);
+        color: var(--color-primary-strong);
       }
     }
   }
 
   .nav-link {
-    @apply text-dark hover:text-primary dark:text-darkmode-dark block p-3 font-semibold transition lg:px-2 lg:py-3;
+    @apply text-dark hover:text-primary-strong dark:text-darkmode-dark dark:hover:text-darkmode-primary block p-3 font-semibold transition lg:px-2 lg:py-3;
   }
 
   .nav-dropdown {
@@ -30,7 +30,7 @@
   }
 
   .nav-dropdown-list {
-    @apply z-10 min-w-[300px] rounded-[10px] p-4 shadow bg-white dark:bg-darkmode-theme-dark hidden lg:invisible lg:absolute lg:block lg:opacity-0;
+    @apply z-10 min-w-[300px] rounded-[10px] p-4 shadow bg-white dark:bg-darkmode-theme-dark hidden lg:invisible lg:absolute lg:block lg:opacity-0 lg:pointer-events-none;
   }
 
   @media (min-width: 1024px) {
@@ -53,7 +53,7 @@
   }
 
   .nav-dropdown-link {
-    @apply text-dark hover:text-primary dark:text-darkmode-text dark:hover:text-darkmode-primary block py-1 font-semibold transition;
+    @apply text-dark hover:text-primary-strong dark:text-darkmode-text dark:hover:text-darkmode-primary block py-1 font-semibold transition;
   }
 
   .navbar .theme-switcher,
@@ -130,11 +130,11 @@
 
     a {
       @apply block py-2 px-4 rounded-md text-text dark:text-darkmode-text;
-      @apply hover:bg-theme-light hover:text-primary dark:hover:bg-darkmode-theme-light dark:hover:text-darkmode-primary;
+      @apply hover:bg-theme-light hover:text-primary-strong dark:hover:bg-darkmode-theme-light dark:hover:text-darkmode-primary;
       @apply transition-colors duration-200;
 
       &.active {
-        @apply bg-primary/10 text-primary dark:bg-darkmode-primary/20 dark:text-darkmode-primary font-semibold;
+        @apply bg-primary/10 text-primary-strong dark:bg-darkmode-primary/20 dark:text-darkmode-primary font-semibold;
       }
     }
   }
