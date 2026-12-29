@@ -5,24 +5,25 @@ description: >-
   Explore SNE, an open-RTL 22 nm FD-SOI energy-proportional digital spiking
   neural network accelerator developed by the PULP Platform at ETH Zurich and
   the University of Bologna for sparse event-based vision.
+org_slug: "pulp-platform"
 organization:
   group_name: PULP Platform (Integrated Systems Laboratory)
-  org_logo: null
-  org_name: ETH Zurich & University of Bologna
-  org_website: 'https://pulp-platform.org/'
   product_page_link: 'https://github.com/pulp-platform/sne'
-  social_media_links:
-    linkedin: null
-    twitter: 'https://twitter.com/pulp_platform'
-    wikipedia: 'https://en.wikipedia.org/wiki/ETH_Zurich'
 product:
   announced_date: '2022-03-14'
   applications: >-
     Event-based vision, DVS gesture recognition, Nano-UAV perception,
     Ultra-low-power edge inference
+  availability: open-rtl
+  availability_note: SystemVerilog RTL under SHL-0.51 (Apache-2.0 option) and Python model under Apache-2.0; academic 22 nm tape-out
   chip_type: Digital
   interfaces: 'AXI/PULP cluster interconnect, AER event streams (inside Kraken SoC)'
+  license: SHL-0.51
   neurons: Configurable event-driven spiking convolutional layers
+  open_hardware: true
+  openness: open-hardware
+  realization: fpga-rtl
+  repo_url: 'https://github.com/pulp-platform/sne'
   synapses: On-chip SRAM weight and state storage
   weight_bits: 4-bit quantized
   activation_bits: 1-bit spikes (sparse spatiotemporal events)
@@ -78,4 +79,4 @@ The [pulp-platform/sne](https://github.com/pulp-platform/sne) repository provide
 
 [^dimauro2022sne]: Di Mauro, A., Prasad, A. S., Huang, Z., Spallanzani, M., Conti, F. & Benini, L. "SNE: an Energy-Proportional Digital Accelerator for Sparse Event-Based Convolutions." *Design, Automation & Test in Europe Conference & Exhibition (DATE)*, 825–830 (2022). [doi:10.23919/DATE54114.2022.9774552](https://doi.org/10.23919/DATE54114.2022.9774552) (open preprint: [arXiv:2204.10687](https://arxiv.org/abs/2204.10687))
 
-[^dimauro2022kraken]: Di Mauro, A., Scherer, M., Rossi, D. & Benini, L. "Kraken: A Direct Event/Frame-Based Multi-sensor Fusion SoC for Ultra-Efficient Visual Processing in Nano-UAVs." *IEEE Hot Chips 34 Symposium (HCS)* (2022). [doi:10.1109/HCS55958.2022.9895621](https://doi.org/10.1109/HCS55958.2022.9895621) (open preprint: [arXiv:2209.01065](https://arxiv.org/abs/2209.01065))
+[^dimauro2022kraken]: Di Mauro, A., Scherer, M., Rossi, D. & Benini, L. "Kraken: A Direct Event/Frame-Based Multi-sensor Fusion SoC for Ultra-Efficient Visual Processing in Nano-UAVs." *IEEE Hot Chips 34 Symposium (HCS)*, 1–19 (2022). [doi:10.1109/HCS55958.2022.9895621](https://doi.org/10.1109/HCS55958.2022.9895621) (open preprint: [arXiv:2209.01065](https://arxiv.org/abs/2209.01065))

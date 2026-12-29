@@ -6,26 +6,28 @@ description: >-
   Integrate-and-Fire neuron PCB developed at Heidelberg University for hands-on
   neuromorphic education and outreach.
 image: lu-i.jpg
+org_slug: "heidelberg-university"
 organization:
   group_name: Electronic Visions / Giant Axon
   org_logo: heidelberg.jpg
-  org_name: Heidelberg University
-  org_website: 'https://www.kip.uni-heidelberg.de/vision/'
   product_page_link: 'https://github.com/giant-axon/lu.i-neuron-pcb'
-  social_media_links:
-    linkedin: null
-    twitter: null
-    wikipedia: 'https://en.wikipedia.org/wiki/Heidelberg_University'
 product:
   announced_date: '2023-04-01'
   applications: >-
     Neuromorphic education, Classroom demonstrations, Hands-on analog SNN
     prototyping, Science outreach
+  availability: open-rtl
+  availability_note: Open KiCad PCB and SPICE files on GitHub (CERN-OHL-S-2.0); ~€3/board to fabricate
   chip_type: Analog (Discrete PCB)
   interfaces: >-
     3 tunable synaptic inputs, 3 spike output terminals, jumper-wire
     interconnect, 5V-tolerant Arduino-compatible I/O
+  license: CERN-OHL-S-2.0
   neurons: '1 per PCB (composable into multi-neuron networks)'
+  open_hardware: true
+  openness: open-hardware
+  realization: discrete-pcb
+  repo_url: 'https://github.com/giant-axon/lu.i-neuron-pcb'
   synapses: '3 per neuron (tunable excitatory or inhibitory)'
   weight_bits: Continuous analog (potentiometer-tunable)
   activation_bits: Continuous analog membrane potential + discrete voltage spikes
@@ -68,7 +70,7 @@ Lu.i faithfully realizes continuous-time LIF dynamics directly in discrete analo
 
 Because the entire design is maintained as open hardware on GitHub ([giant-axon/lu.i-neuron-pcb](https://github.com/giant-axon/lu.i-neuron-pcb)), the repository ships everything needed for both circuit simulation and board manufacturing:
 
-- **KiCad Project Files:** Full schematic (`neuron.kicad_sch`), PCB layout (`neuron.kicad_pcb`), and fabrication-ready release packages (tagged releases through March 2025).
+- **KiCad Project Files:** Full schematic (`neuron.kicad_sch`), PCB layout (`neuron.kicad_pcb`), and fabrication-ready release packages (latest tag `03/2025`, published June 2025).
 - **SPICE Models:** Circuit simulation models (`models/`) enabling students and circuit designers to study the analog neuron dynamics in SPICE before ordering hardware.
 - **Curriculum Examples:** Documented multi-neuron wiring diagrams (including hierarchical XOR) and outreach materials in the repository documentation and accompanying 2025 manuscript.
 
@@ -79,4 +81,4 @@ Because the entire design is maintained as open hardware on GitHub ([giant-axon/
 
 ## Selected References
 
-[^stradmann2025]: Stradmann, Y., Göltz, J., Petrovici, M. A., Schemmel, J. & Billaudelle, S. "Lu. i – A low-cost electronic neuron for education and outreach." *Trends in Neuroscience and Education* 38, 100248 (2025). [doi:10.1016/j.tine.2025.100248](https://doi.org/10.1016/j.tine.2025.100248)
+[^stradmann2025]: Stradmann, Y., Göltz, J., Petrovici, M. A., Schemmel, J. & Billaudelle, S. "Lu.i – A low-cost electronic neuron for education and outreach." *Trends in Neuroscience and Education* 38, 100248 (2025). [doi:10.1016/j.tine.2025.100248](https://doi.org/10.1016/j.tine.2025.100248)
