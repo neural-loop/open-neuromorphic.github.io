@@ -1,7 +1,5 @@
 ---
 title: RANC
-secondary_categories:
-  - fpga-implementations
 description: >-
   Open-source MIT-licensed neuromorphic architecture experimentation ecosystem
   combining a configurable C++ software simulator, Vivado VHDL FPGA IP cores,
