@@ -1,6 +1,7 @@
 "use strict";
 
 const { describe, it } = require('node:test');
+const { spawnSync } = require('node:child_process');
 const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
@@ -166,6 +167,26 @@ describe('assetsAndTemplates validators', () => {
       assert.match(msgs, /BrokenStub.*requires at least one of slug or repo/);
       assert.doesNotMatch(msgs, /ValidCustom/);
       assert.doesNotMatch(msgs, /ExcludedStub/);
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('checks partial targets in assignments, with blocks and nested calls, but not in comments', async () => {
+    const dir = await makeTempTree({
+      'layouts/home.html': [
+        '{{/* Usage: partial "commented.html" . */}}',
+        '{{ $x := partial "assigned.html" . }}',
+        '{{- $y := partialCached "cached.html" . -}}',
+        '{{ with partial "with.html" . }}{{ . }}{{ end }}',
+        '{{ range (partial "nested.html" .) }}{{ . }}{{ end }}',
+        '{{ partial "direct.html" . }}',
+      ].join('\n'),
+    });
+    try {
+      const errs = await auditLayouts(dir, path.join(dir, 'layouts/_partials'), [path.join(dir, 'layouts/home.html')]);
+      const missing = errs.map(([, m]) => m.match(/^missing partial target "(.+)"$/)).filter(Boolean).map((m) => m[1]);
+      assert.deepEqual(missing.sort(), ['assigned.html', 'cached.html', 'direct.html', 'nested.html', 'with.html']);
     } finally {
       await fs.rm(dir, { recursive: true, force: true });
     }
@@ -342,6 +363,33 @@ describe('verifyBuild artifact checks', () => {
       assert.ok(broken.some(
         ([src, link]) => src === 'data/homepage.toml' && link === '/tags/onr/'
       ));
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('validateContent person references', () => {
+  it('reports slug-shaped references without a profile and accepts external full names and drafts', async () => {
+    const dir = await makeTempTree({
+      'content/contributors/jane-doe/index.md': '---\ntitle: "Jane Doe"\n---\n',
+      'content/blog/new-post/index.md': '---\ntitle: "New Post"\ndraft: true\nauthor:\n  - "contributor-slug"\n---\n',
+      'data/governance.toml':
+        '[[voting_members]]\nslug = "jane-doe"\n\n[[voting_members]]\nslug = "jane-deo"\n\n[[voting_members]]\nname = "Anne-Marie External"\n',
+    });
+    try {
+      const run = spawnSync(
+        process.execPath,
+        [path.join(__dirname, '..', 'validateContent.js'), '--strict', '--json'],
+        { cwd: dir, encoding: 'utf8' }
+      );
+      const report = JSON.parse(run.stdout);
+      assert.equal(run.status, 1);
+      assert.equal(report.counts.unknown_people, 2);
+      assert.deepEqual(
+        (report.errors.unknown_slugs || []).map(([src, , ref]) => [src, ref]),
+        [['data/governance.toml', 'jane-deo']]
+      );
     } finally {
       await fs.rm(dir, { recursive: true, force: true });
     }
