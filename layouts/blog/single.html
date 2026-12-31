@@ -27,9 +27,39 @@
         </div>
         {{ end }}
         {{ partial "components/metadata-bar.html" (dict "ctx" . "type" "blog") }}
-        <div class="content mb-10">
+        {{ $glossaryPage := false }}
+        {{ if .Params.glossary_tooltips }}
+          {{ with site.GetPage "/neuromorphic-computing" }}
+            {{ with .Params.glossary }}
+              {{ $glossaryPage = site.GetPage "/neuromorphic-computing" }}
+              {{ $.Store.Set "has_glossary_tooltips" true }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        <div class="content mb-10"{{ if $glossaryPage }} data-glossary-scope{{ end }}>
           {{ .Content }}
         </div>
+        {{ if $glossaryPage }}
+          {{ range $glossaryPage.Params.glossary }}
+            {{ $termSlug := .id | default (.term | anchorize) }}
+            <div
+              id="glossary-tip-{{ $termSlug }}"
+              popover="hint"
+              role="tooltip"
+              class="glossary-tooltip"
+              data-glossary-tip="{{ $termSlug }}"
+              data-glossary-term="{{ .term }}"
+              data-glossary-href="{{ $glossaryPage.RelPermalink }}#term-{{ $termSlug }}"
+              {{- with .aliases }} data-glossary-aliases="{{ delimit . "|" }}"{{ end }}>
+              <div class="glossary-tooltip-header">
+                <span class="glossary-tooltip-title">{{ .term }}</span>
+                {{ with .category }}<span class="glossary-tooltip-cat">{{ . }}</span>{{ end }}
+              </div>
+              <p class="glossary-tooltip-body">{{ .definition }}</p>
+              <p class="glossary-tooltip-hint">Click term to open in Neuromorphic Glossary</p>
+            </div>
+          {{ end }}
+        {{ end }}
         {{ partial "components/share-cta.html" . }}
 
         {{ partial "components/author-bios.html" (dict "ctx" .) }}

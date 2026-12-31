@@ -1,0 +1,60 @@
+{{- $tier := .Get "maturity" | default "proto" -}}
+{{- $cluster := .Get "cluster" | default "" -}}
+{{- $drivers := .Get "drivers" | default "" -}}
+{{- $substratesRaw := .Get "substrates" | default "" -}}
+{{- $guidesRaw := .Get "guides" | default "" -}}
+{{- $labels := dict
+  "deployed" "Deployed / Pilot"
+  "deployed-proto" "Pilots & Prototypes"
+  "proto" "Prototype"
+  "proto-early" "Prototype & Early"
+  "early-proto" "Early & Prototype"
+  "early" "Early / Conceptual"
+-}}
+{{- $groups := dict
+  "deployed" "deployed"
+  "deployed-proto" "deployed proto"
+  "proto" "proto"
+  "proto-early" "proto early"
+  "early-proto" "early proto"
+  "early" "early"
+-}}
+{{- $group := index $groups $tier | default "proto" -}}
+{{- $tierLabel := index $labels $tier | default "Prototype" -}}
+<div class="vertical-meta-card not-prose">
+<div class="vertical-meta__top">
+<span class="maturity-pill maturity-pill--{{ $tier }} maturity-pill--compact" data-maturity-group="{{ $group }}"><span class="maturity-pill__dots" aria-hidden="true">{{- if or (eq $tier "deployed") (eq $tier "deployed-proto") -}}<span class="maturity-dot maturity-dot--deployed"></span>{{- end -}}{{- if or (eq $tier "deployed-proto") (eq $tier "proto") (eq $tier "proto-early") -}}<span class="maturity-dot maturity-dot--proto"></span>{{- end -}}{{- if or (eq $tier "proto-early") (eq $tier "early-proto") (eq $tier "early") -}}<span class="maturity-dot maturity-dot--early"></span>{{- end -}}{{- if eq $tier "early-proto" -}}<span class="maturity-dot maturity-dot--proto"></span>{{- end -}}</span><span>{{ $tierLabel }}</span></span>
+{{- with $cluster -}}
+<span class="vertical-meta__cluster">{{ . }}</span>
+{{- end -}}
+</div>
+{{- with $drivers -}}
+<p class="vertical-meta__drivers"><span class="vertical-meta__label">Key drivers:</span> {{ . }}</p>
+{{- end -}}
+{{- if or $substratesRaw $guidesRaw -}}
+<div class="vertical-meta__chips">
+{{- with $substratesRaw -}}
+{{- range split . ";" -}}
+{{- $item := strings.TrimSpace . -}}
+{{- if $item -}}
+<span class="vertical-meta__chip">{{ $item }}</span>
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- with $guidesRaw -}}
+{{- range split . ";" -}}
+{{- $entry := strings.TrimSpace . -}}
+{{- if $entry -}}
+{{- $parts := split $entry "|" -}}
+{{- if eq (len $parts) 2 -}}
+{{- $gLabel := strings.TrimSpace (index $parts 0) -}}
+{{- $gUrl := strings.TrimSpace (index $parts 1) -}}
+{{- $resolved := partial "helpers/resolve-link.html" (dict "url" $gUrl "ctx" $.Page) -}}
+<a class="vertical-meta__guide-link" href="{{ $resolved.url }}"{{ if $resolved.is_external }} target="_blank" rel="noopener"{{ end }}>{{ $gLabel }}{{ partial "icon.html" (dict "style" "solid" "name" "arrow-right" "class" "w-3 h-3") }}</a>
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- end -}}
+</div>
+{{- end -}}
+</div>

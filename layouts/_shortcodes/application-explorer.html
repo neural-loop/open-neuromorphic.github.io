@@ -1,0 +1,44 @@
+{{- .Page.Store.Set "has_app_explorer" true -}}
+<div class="app-explorer">
+<div class="app-explorer__controls not-prose">
+<div class="app-explorer__search-row">
+<span class="app-explorer__search-icon" aria-hidden="true">{{ partial "icon.html" (dict "style" "solid" "name" "magnifying-glass" "class" "w-4 h-4") }}</span>
+<input id="app-explorer-search" class="app-explorer__search" type="search" placeholder="Search 24 verticals by domain, chip, sensor, or task (e.g. Loihi 2, DVS, epilepsy, LHC, OECT)..." aria-label="Filter application verticals by keyword" autocomplete="off">
+</div>
+
+<div class="app-explorer__filter-row">
+<span class="app-explorer__filter-label">{{ partial "icon.html" (dict "style" "solid" "name" "sliders" "class" "w-3.5 h-3.5") }}<span>Maturity:</span></span>
+<div class="app-explorer__btn-group" role="group" aria-label="Filter by maturity">
+<button type="button" class="app-maturity-btn is-active" data-filter-maturity="all" aria-pressed="true">All</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="deployed" aria-pressed="false"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span>Pilots &amp; Deployed</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="proto" aria-pressed="false"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span>Prototypes</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="early" aria-pressed="false"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span>Early / Conceptual</button>
+</div>
+</div>
+
+<div class="app-explorer__filter-row">
+<span class="app-explorer__filter-label"><span>Cluster:</span></span>
+<div class="app-explorer__btn-group" role="group" aria-label="Filter by domain cluster">
+<button type="button" class="app-cluster-btn is-active" data-filter-cluster="all" aria-pressed="true">All Clusters</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Sensing &amp; Consumer Edge" aria-pressed="false">Sensing &amp; Edge</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Biomedical &amp; Healthcare" aria-pressed="false">Biomedical</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Autonomy &amp; Mobility" aria-pressed="false">Autonomy &amp; Mobility</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Industrial, Grid &amp; Environment" aria-pressed="false">Industrial &amp; Grid</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Security, Hazard &amp; Finance" aria-pressed="false">Security &amp; Finance</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Science, Math &amp; Brain-Scale" aria-pressed="false">Science &amp; Brain-Scale</button>
+</div>
+</div>
+
+<div class="app-explorer__status-row">
+<p id="app-explorer-count" class="app-explorer__count" role="status" aria-live="polite">Showing all 24 application verticals</p>
+<button type="button" id="app-explorer-reset" class="app-explorer__reset hidden">{{ partial "icon.html" (dict "style" "solid" "name" "rotate-left" "class" "w-3.5 h-3.5") }}<span>Reset filters</span></button>
+</div>
+</div>
+
+<div id="app-explorer-table-wrap" class="app-explorer__table-wrap">
+
+{{ .Inner }}
+
+</div>
+<p id="app-explorer-empty" class="app-explorer__empty hidden not-prose">No verticals match the active filters. Try clearing a keyword or switching clusters.</p>
+</div>

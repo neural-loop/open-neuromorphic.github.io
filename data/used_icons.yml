@@ -31,6 +31,12 @@ fontawesome_svgs:
   - { style: solid, name: layer-group }
   - { style: solid, name: circle-question }
   - { style: solid, name: globe }
+  - { style: solid, name: bolt }
+  - { style: solid, name: circle-info }
+  - { style: solid, name: triangle-exclamation }
+  - { style: solid, name: sliders }
+  - { style: solid, name: xmark }
+  - { style: solid, name: rotate-left }
   - { style: brands, name: discord }
   - { style: brands, name: github }
   - { style: brands, name: gitlab }

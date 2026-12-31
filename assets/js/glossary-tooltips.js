@@ -88,6 +88,7 @@ const buildEntries = (tips) => {
           phrase,
           slug,
           tipId: tip.id,
+          href: tip.getAttribute("data-glossary-href") || `#term-${slug}`,
           caseSensitive: isCaseSensitivePhrase(phrase),
         });
       }
@@ -184,7 +185,7 @@ const annotateScope = (scope, matcher) => {
 
       const link = document.createElement("a");
       link.className = "glossary-term";
-      link.href = `#term-${match.entry.slug}`;
+      link.href = match.entry.href;
       link.setAttribute("interestfor", match.entry.tipId);
       link.setAttribute("aria-describedby", match.entry.tipId);
       link.textContent = match.text;
