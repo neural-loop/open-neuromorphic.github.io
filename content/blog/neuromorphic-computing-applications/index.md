@@ -4,7 +4,7 @@ date: 2026-12-28
 lastmod: 2026-12-31
 description: "A field-by-field map of 24 verticals where brain-inspired computing is being researched, piloted, and deployed, with maturity signals, architectural boundaries, and verified open-licensed references."
 tags: ["taxonomy", "applications", "neuromorphic", "research"]
-draft: true
+draft: false
 author:
   - "justin-riddiough"
 showTableOfContents: true
