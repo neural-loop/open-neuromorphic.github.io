@@ -150,6 +150,12 @@ author = 2.0
 maintainer = 2.0
 language = 1.5
 org_slug = 1.5
+group = 3.0
+focus = 2.5
+country = 1.5
+city = 1.0
+region = 1.0
+org_type = 1.5
 content = 1.0
 
 [[search.includes]]
@@ -159,7 +165,7 @@ kind = "page"
 kind = "section"
 
 [[search.excludes]]
-path = "{/privacy,/terms-conditions,/neuromorphic-computing/research/papers/example-paper}"
+path = "{/privacy,/terms-conditions}"
 
 [[cascade]]
 [cascade.params]
@@ -217,6 +223,14 @@ path = "{/neuromorphic-computing/research,/neuromorphic-computing/research/**}"
 
 [[cascade]]
 [cascade.params]
+type = "research"
+showTableOfContents = true
+[cascade.target]
+kind = "page"
+path = "/neuromorphic-computing/research/**"
+
+[[cascade]]
+[cascade.params]
 search_category = "Resources"
 [cascade.target]
 path = "{/neuromorphic-computing,/neuromorphic-computing/community-resources,/neuromorphic-computing/community-resources/**}"
@@ -238,6 +252,12 @@ path = "{/about,/about/**,/supporters,/code-of-conduct}"
 search_category = "Getting Involved"
 [cascade.target]
 path = "{/getting-involved,/getting-involved/**}"
+
+[[cascade]]
+[cascade.params]
+search_category = "Organizations"
+[cascade.target]
+path = "{/neuromorphic-computing/organizations,/neuromorphic-computing/organizations/**}"
 
 [sitemap]
 filename = 'sitemap.xml'

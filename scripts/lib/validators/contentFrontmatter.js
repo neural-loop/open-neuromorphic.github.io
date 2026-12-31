@@ -114,6 +114,10 @@ async function auditContentFiles({
   const validInitiativeStatuses = new Set((schema.enums && schema.enums.initiative_statuses) || []);
   const validGovernanceSources = new Set((schema.enums && schema.enums.governance_sources) || []);
   const validStackLayers = new Set((schema.enums && schema.enums.stack_layers) || []);
+  const validHwAvailability = new Set((schema.enums && schema.enums.hardware_availability) || []);
+  const validHwOpenness = new Set((schema.enums && schema.enums.hardware_openness) || []);
+  const validHwRealization = new Set((schema.enums && schema.enums.hardware_realization) || []);
+  const validEcoOrgTypes = new Set((schema.enums && schema.enums.ecosystem_org_types) || []);
   const deprecatedKeys = (schema.deprecated_keys || []).map((d) => [d.key, d.replacement]);
   const eventTypes = await loadEventTypes(root);
   const indexCache = new Map();
@@ -166,6 +170,7 @@ async function auditContentFiles({
       }
     }
     if (!fm || Object.keys(fm).length === 0) continue;
+    const recordRef = (src, field, person) => recordPersonRef(src, field, person, fm.draft === true);
 
     if ('date-end' in fm) deprecatedParams.push([rel, 'date-end (use date_end)']);
     if (fm.layout === 'community_projects') {
@@ -197,6 +202,26 @@ async function auditContentFiles({
     const rawType = fm.type ? String(fm.type).trim() : null;
     const effectiveType = rawType || (await getCascadedType(mdPath, contentDir, indexCache));
 
+    if (effectiveType === 'ecosystem-organization' && fileName !== '_index.md') {
+      const slug = path.basename(path.dirname(mdPath));
+      if (fileName !== 'index.md') {
+        taxonomyErrors.push([rel, 'ecosystem-organization entries must be leaf bundles (<slug>/index.md)']);
+      } else if (!orgSlugs.has(slug)) {
+        taxonomyErrors.push([rel, `directory organization slug ${JSON.stringify(slug)} missing from data/organizations.toml`]);
+      }
+      if (!fm.org_type || !validEcoOrgTypes.has(String(fm.org_type).trim())) {
+        taxonomyErrors.push([rel, `invalid or missing org_type ${JSON.stringify(fm.org_type)}`]);
+      }
+      if (
+        fm.collaboration_network &&
+        fm.collaboration_network.enabled === true &&
+        String(fm.collaboration_network.status || '').trim() === 'preview' &&
+        !String(fm.collaboration_network.preview_note || '').trim()
+      ) {
+        taxonomyErrors.push([rel, 'collaboration_network preview entries require a non-empty preview_note']);
+      }
+    }
+
     if (effectiveType === 'initiatives' && fileName !== '_index.md') {
       if (fileName !== 'index.md') {
         taxonomyErrors.push([rel, 'initiative entries must be leaf bundles (<slug>/index.md)']);
@@ -226,7 +251,7 @@ async function auditContentFiles({
     }
 
     if ('contributors' in fm && fm.contributors != null) {
-      validateContributorsList(rel, fm.contributors, taxonomyErrors, recordPersonRef);
+      validateContributorsList(rel, fm.contributors, taxonomyErrors, recordRef);
     }
 
     if ('date_end' in fm && fm.date_end != null && String(fm.date_end).trim() !== '') {
@@ -340,10 +365,34 @@ async function auditContentFiles({
           }
         }
       }
+      if (fm.product && typeof fm.product === 'object' && !Array.isArray(fm.product)) {
+        const prod = fm.product;
+        if ('announce_date' in prod) {
+          deprecatedParams.push([rel, 'product.announce_date (use product.announced_date)']);
+        }
+        if (prod.availability != null && String(prod.availability).trim() !== '' && validHwAvailability.size > 0) {
+          if (!validHwAvailability.has(String(prod.availability).trim())) {
+            taxonomyErrors.push([rel, `invalid product.availability ${JSON.stringify(prod.availability)}`]);
+          }
+        }
+        if (prod.openness != null && String(prod.openness).trim() !== '' && validHwOpenness.size > 0) {
+          if (!validHwOpenness.has(String(prod.openness).trim())) {
+            taxonomyErrors.push([rel, `invalid product.openness ${JSON.stringify(prod.openness)}`]);
+          }
+        }
+        if (prod.realization != null && String(prod.realization).trim() !== '' && validHwRealization.size > 0) {
+          if (!validHwRealization.has(String(prod.realization).trim())) {
+            taxonomyErrors.push([rel, `invalid product.realization ${JSON.stringify(prod.realization)}`]);
+          }
+        }
+        if ('open_hardware' in prod && prod.open_hardware != null && typeof prod.open_hardware !== 'boolean') {
+          taxonomyErrors.push([rel, 'product.open_hardware must be a boolean']);
+        }
+      }
     }
 
     for (const [field, person] of extractPersonRefsFromFrontMatter(fm, { includeContributors: false })) {
-      recordPersonRef(rel, field, person);
+      recordRef(rel, field, person);
     }
 
     if (fm.draft !== true) {

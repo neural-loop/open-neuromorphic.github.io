@@ -26,15 +26,20 @@ fontawesome_svgs:
   - { style: solid, name: server }
   - { style: solid, name: database }
   - { style: solid, name: star }
+  - { style: solid, name: share-nodes }
+  - { style: solid, name: envelope }
   - { style: solid, name: book-open }
   - { style: solid, name: compass }
   - { style: solid, name: layer-group }
   - { style: solid, name: circle-question }
   - { style: solid, name: globe }
+  - { style: solid, name: handshake }
+  - { style: solid, name: circle-check }
+  - { style: solid, name: heart }
+  - { style: solid, name: sliders }
   - { style: solid, name: bolt }
   - { style: solid, name: circle-info }
   - { style: solid, name: triangle-exclamation }
-  - { style: solid, name: sliders }
   - { style: solid, name: xmark }
   - { style: solid, name: rotate-left }
   - { style: brands, name: discord }
