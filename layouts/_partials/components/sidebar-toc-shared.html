@@ -12,7 +12,7 @@
       <div class="pb-3">
         <h3 class="text-lg font-bold text-dark dark:text-darkmode-dark pl-3">Table of Contents</h3>
       </div>
-      <div id="tableOfContentContainer" class="{{ if eq .Type "neuromorphic-hardware" }}max-h-[calc(100vh-22rem)]{{ else }}max-h-[calc(100vh-14rem)]{{ end }} overflow-y-auto pr-1">
+      <div id="tableOfContentContainer" class="{{ if eq .Type "neuromorphic-hardware" }}max-h-[calc(100vh-22rem)]{{ else }}max-h-[calc(100vh-14rem)]{{ end }}{{ if eq (int (.Params.toc_depth | default 0)) 2 }} toc-depth-2{{ end }} overflow-y-auto pr-1">
         {{ .TableOfContents }}
       </div>
 

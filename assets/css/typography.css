@@ -46,6 +46,13 @@
     }
   }
 
+  .toc-depth-2 nav#TableOfContents > ol > li > ol > li > ol,
+  .toc-depth-2 nav#TableOfContents > ul > li > ul > li > ul,
+  .toc-depth-2 nav#TableOfContents > ol > li > ol > li > ul,
+  .toc-depth-2 nav#TableOfContents > ul > li > ul > li > ol {
+    display: none;
+  }
+
   .dark {
     nav#TableOfContents,
     nav.sidebar-nav {

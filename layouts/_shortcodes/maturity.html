@@ -1,0 +1,30 @@
+{{- $tier := .Get "tier" | default (.Get 0) | default "proto" -}}
+{{- $compact := eq (printf "%v" (.Get "compact" | default "")) "true" -}}
+{{- $labels := dict
+  "deployed" "Deployed / Pilot"
+  "deployed-proto" "Commercial/Flight Pilots & Prototypes"
+  "proto" "Hardware & Dataset Prototypes"
+  "proto-early" "Prototypes & Early Research"
+  "early-proto" "Early & Emerging Prototypes"
+  "early" "Early / Conceptual"
+-}}
+{{- $compactLabels := dict
+  "deployed" "Deployed / Pilot"
+  "deployed-proto" "Pilot & Prototypes"
+  "proto" "Prototype"
+  "proto-early" "Prototype & Early"
+  "early-proto" "Early & Prototype"
+  "early" "Early / Conceptual"
+-}}
+{{- $groups := dict
+  "deployed" "deployed"
+  "deployed-proto" "deployed proto"
+  "proto" "proto"
+  "proto-early" "proto early"
+  "early-proto" "early proto"
+  "early" "early"
+-}}
+{{- $group := index $groups $tier | default "proto" -}}
+{{- $defaultLabel := cond $compact (index $compactLabels $tier | default "Prototype") (index $labels $tier | default "Hardware & Dataset Prototypes") -}}
+{{- $label := .Get "label" | default $defaultLabel -}}
+<span class="maturity-pill maturity-pill--{{ $tier }}{{ if $compact }} maturity-pill--compact{{ end }} not-prose" data-maturity-group="{{ $group }}"><span class="maturity-pill__dots" aria-hidden="true">{{- if or (eq $tier "deployed") (eq $tier "deployed-proto") -}}<span class="maturity-dot maturity-dot--deployed"></span>{{- end -}}{{- if or (eq $tier "deployed-proto") (eq $tier "proto") (eq $tier "proto-early") -}}<span class="maturity-dot maturity-dot--proto"></span>{{- end -}}{{- if or (eq $tier "proto-early") (eq $tier "early-proto") (eq $tier "early") -}}<span class="maturity-dot maturity-dot--early"></span>{{- end -}}{{- if eq $tier "early-proto" -}}<span class="maturity-dot maturity-dot--proto"></span>{{- end -}}</span><span>{{ $label }}</span></span>{{- "" -}}

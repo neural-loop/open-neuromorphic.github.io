@@ -1,0 +1,14 @@
+{{- $variant := .Get "variant" | default "info" -}}
+{{- $title := .Get "title" | default "" -}}
+{{- $icon := .Get "icon" | default (cond (eq $variant "caveat") "triangle-exclamation" (cond (eq $variant "boundary") "layer-group" (cond (eq $variant "takeaway") "bolt" (cond (eq $variant "taxonomy") "compass" "circle-info")))) -}}
+<aside class="guide-callout guide-callout--{{ $variant }}" aria-label="{{ $title | default "Editorial note" }}">
+<div class="guide-callout__header not-prose">
+<span class="guide-callout__icon">{{ partial "icon.html" (dict "style" "solid" "name" $icon "class" "w-4 h-4") }}</span>
+{{- with $title }}<p class="guide-callout__title">{{ . }}</p>{{ end -}}
+</div>
+<div class="guide-callout__body">
+
+{{ .Inner }}
+
+</div>
+</aside>

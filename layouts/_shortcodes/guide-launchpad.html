@@ -1,0 +1,79 @@
+{{- $hwPage := site.GetPage "/neuromorphic-computing/hardware" -}}
+{{- $swPage := site.GetPage "/neuromorphic-computing/software" -}}
+{{- $ncPage := site.GetPage "/neuromorphic-computing" -}}
+{{- $landscapePage := site.GetPage "/blog/research-landscape-neuromorphic-science" -}}
+<section class="guide-launchpad not-prose" aria-label="Guide overview and investigation tracks">
+<div class="guide-kpi-grid">
+<div class="guide-kpi-card">
+<p class="guide-kpi-card__value">24</p>
+<p class="guide-kpi-card__label">Application Verticals</p>
+<p class="guide-kpi-card__sub">Grouped across 6 domain clusters</p>
+</div>
+<div class="guide-kpi-card">
+<p class="guide-kpi-card__value">3</p>
+<p class="guide-kpi-card__label">Maturity Tiers</p>
+<p class="guide-kpi-card__sub">Pilots, prototypes &amp; early concepts</p>
+</div>
+<div class="guide-kpi-card">
+<p class="guide-kpi-card__value">5</p>
+<p class="guide-kpi-card__label">Hardware Substrates</p>
+<p class="guide-kpi-card__sub">Digital, analog, AIMC, photonic &amp; quantum</p>
+</div>
+<div class="guide-kpi-card">
+<p class="guide-kpi-card__value">129</p>
+<p class="guide-kpi-card__label">Open-Licensed Sources</p>
+<p class="guide-kpi-card__sub">CC BY 4.0, CC0, public domain &amp; records</p>
+</div>
+</div>
+
+<div class="guide-track-grid">
+<div class="guide-track-card">
+<div class="guide-track-card__head">
+<span class="guide-track-card__icon">{{ partial "icon.html" (dict "style" "solid" "name" "graduation-cap" "class" "w-4 h-4") }}</span>
+<p class="guide-track-card__title">New to Neuromorphics</p>
+</div>
+<p class="guide-track-card__desc">Start with the core advantages and system-level caveats, then scan shipping edge applications before diving into research frontiers.</p>
+<div class="guide-track-card__links">
+<a href="#how-to-read">How to read &amp; caveats</a>
+<a href="#part-sensing-edge">Part I: Sensing &amp; Edge</a>
+{{- with $ncPage }}<a href="{{ .RelPermalink }}">Neuromorphic Computing Guide</a>{{ end -}}
+</div>
+</div>
+
+<div class="guide-track-card">
+<div class="guide-track-card__head">
+<span class="guide-track-card__icon">{{ partial "icon.html" (dict "style" "solid" "name" "microchip" "class" "w-4 h-4") }}</span>
+<p class="guide-track-card__title">Hardware &amp; ML Engineers</p>
+</div>
+<p class="guide-track-card__desc">Filter all 24 verticals by chip family, maturity, or keyword, then cross-check specs and open-source toolchains across the ONM stack.</p>
+<div class="guide-track-card__links">
+<a href="#summary-table">Interactive 24-Vertical Matrix</a>
+{{- with $hwPage }}<a href="{{ .RelPermalink }}">Hardware Guide</a>{{ end -}}
+{{- with $swPage }}<a href="{{ .RelPermalink }}">Software Guide</a>{{ end -}}
+</div>
+</div>
+
+<div class="guide-track-card">
+<div class="guide-track-card__head">
+<span class="guide-track-card__icon">{{ partial "icon.html" (dict "style" "solid" "name" "compass" "class" "w-4 h-4") }}</span>
+<p class="guide-track-card__title">Researchers &amp; Auditors</p>
+</div>
+<p class="guide-track-card__desc">Inspect architectural boundaries, simulated vs. silicon power flags, and trace inline footnotes to verified open-licensed papers.</p>
+<div class="guide-track-card__links">
+<a href="#references">129 Selected References</a>
+{{- with $landscapePage }}<a href="{{ .RelPermalink }}">Research Landscape</a>{{ end -}}
+<a href="#biohybrid-sidebar">Biohybrid Wetware Boundary</a>
+</div>
+</div>
+</div>
+
+<details class="details-shortcode content-panel mt-5 lg:hidden">
+<summary class="p-4 cursor-pointer font-semibold text-base flex justify-between items-center list-none transition-colors hover:bg-gray-200/60 dark:hover:bg-darkmode-theme-dark/60">
+<span class="flex items-center gap-2">{{ partial "icon.html" (dict "style" "solid" "name" "layer-group" "class" "w-4 h-4 text-primary-strong dark:text-darkmode-primary") }}<span>Quick-Jump Table of Contents (6 Parts, 24 Verticals)</span></span>
+<span class="details-marker text-primary dark:text-darkmode-primary transition-transform duration-300">{{ partial "icon.html" (dict "style" "solid" "name" "chevron-right" "class" "h-5 w-5") }}</span>
+</summary>
+<div class="p-4 pt-2 border-t border-border dark:border-darkmode-border toc-depth-2">
+{{ .Page.TableOfContents }}
+</div>
+</details>
+</section>
