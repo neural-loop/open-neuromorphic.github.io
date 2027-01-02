@@ -55,6 +55,10 @@ type = "research-papers"
 section = "neuromorphic-computing/organizations"
 type = "ecosystem-organization"
 
+[[section_cascades]]
+section = "neuromorphic-computing/applications"
+type = "neuromorphic-applications"
+
 [[content_types]]
 id = "blog"
 match = "section"
@@ -154,6 +158,14 @@ match = "type"
 singular = "Organization"
 plural = "Organizations"
 section_label = "Organizations"
+deliverable = false
+
+[[content_types]]
+id = "neuromorphic-applications"
+match = "type"
+singular = "Application Vertical"
+plural = "Applications"
+section_label = "Applications Guide"
 deliverable = false
 
 [[deprecated_keys]]

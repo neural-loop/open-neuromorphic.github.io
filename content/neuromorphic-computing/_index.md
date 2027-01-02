@@ -354,7 +354,7 @@ Software usability has historically been one of the sharpest bottlenecks in neur
 
 ### Real-World Applications {#real-world-applications}
 
-Neuromorphic computing is transitioning from isolated laboratory prototypes into targeted edge deployments, scientific accelerators, and specialized physical interfaces where conventional processors hit power, thermal, bandwidth, or latency ceilings:
+Neuromorphic computing is transitioning from isolated laboratory prototypes into targeted edge deployments, scientific accelerators, and specialized physical interfaces where conventional processors hit power, thermal, bandwidth, or latency ceilings (mapped across 24 verticals and 138 open-licensed sources in our [Neuromorphic Computing Applications Guide](/neuromorphic-computing/applications/)):
 
 - **Always-On Edge AI and IoT:** Sub-milliwatt keyword spotting, acoustic scene classification, gesture sensing, radar presence detection, and vibration-based predictive maintenance on battery-powered microcontrollers and wearables.[^christensen2022][^mehonic2024]
 - **Autonomous Robotics and Drones:** Closed-loop vision and motor control coupling DVS event cameras with spiking processors for microsecond obstacle avoidance, optical flow estimation, and tactile manipulation under high-speed motion or harsh lighting.[^gallego2022][^bartolozzi2022]

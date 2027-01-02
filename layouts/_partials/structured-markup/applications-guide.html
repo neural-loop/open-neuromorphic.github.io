@@ -1,0 +1,72 @@
+{{- /* INPUT CONTRACT
+. (Page) required — /neuromorphic-computing/applications/ section Page
+OUTPUT: slice of Schema.org CollectionPage + TechArticle and ItemList JSON-LD nodes
+*/ -}}
+{{- $ctx := . -}}
+{{- $pub := partialCached "structured-markup/publisher.html" $ctx -}}
+{{- $imageUrls := partial "structured-markup/resolve-images.html" $ctx -}}
+{{- $guideId := printf "%s#guide" $ctx.Permalink -}}
+{{- $clustersId := printf "%s#clusters" $ctx.Permalink -}}
+
+{{- $guide := dict
+  "@type" (slice "CollectionPage" "TechArticle")
+  "@id" $guideId
+  "name" $ctx.Title
+  "headline" ($ctx.Params.meta_title | default $ctx.Title)
+  "description" $ctx.Description
+  "url" $ctx.Permalink
+  "inLanguage" (site.Language.Locale | default "en-US")
+  "mainEntityOfPage" (dict "@type" "WebPage" "@id" $ctx.Permalink)
+  "isPartOf" (dict "@id" (printf "%s#website" site.BaseURL))
+  "publisher" $pub.publisher
+  "mainEntity" (dict "@id" $clustersId)
+-}}
+{{- if gt (len $imageUrls) 0 -}}
+  {{- $guide = merge $guide (dict "image" $imageUrls) -}}
+{{- end -}}
+{{- if and $ctx.Date (not $ctx.Date.IsZero) -}}
+  {{- $guide = merge $guide (dict "datePublished" ($ctx.Date.Format "2006-01-02T15:04:05Z07:00")) -}}
+{{- end -}}
+{{- if and $ctx.Lastmod (not $ctx.Lastmod.IsZero) -}}
+  {{- $guide = merge $guide (dict "dateModified" ($ctx.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+{{- end -}}
+{{- $authorSlugs := partial "helpers/to-slice.html" ($ctx.Params.author | default $ctx.Params.maintainers) -}}
+{{- if gt (len $authorSlugs) 0 -}}
+  {{- $authors := partial "structured-markup/person-list.html" $authorSlugs -}}
+  {{- if gt (len $authors) 0 -}}
+    {{- $guide = merge $guide (dict "author" $authors) -}}
+  {{- end -}}
+{{- end -}}
+{{- $mentions := partial "structured-markup/resolve-mentions.html" $ctx -}}
+{{- if gt (len $mentions) 0 -}}
+  {{- $guide = merge $guide (dict "mentions" $mentions) -}}
+{{- end -}}
+
+{{- $clusters := slice
+  (dict "pos" 1 "id" "part-biomedical" "name" "Biomedical & Healthcare Systems" "desc" "Closed-loop epilepsy and Parkinson's neurostimulation, brain-machine interfaces, bionic prosthetics, cochlear/retinal restoration, and wearable cardiac bioelectronics.")
+  (dict "pos" 2 "id" "part-sensing-edge" "name" "Sensing, Audio & Consumer Edge Platforms" "desc" "Event-based vision sensors, wearable eye tracking, electronic noses, sub-milliwatt keyword spotting, hearables, consumer IoT, and neuromorphic photonics.")
+  (dict "pos" 3 "id" "part-autonomy-mobility" "name" "Embodied Autonomy, Mobility & Extreme Environments" "desc" "Robotic manipulation and drones, orbital spacecraft processing and space situational awareness, automotive ADAS/radar, and underwater AUVs.")
+  (dict "pos" 4 "id" "part-science-brain-scale" "name" "Scientific, Mathematical & Brain-Scale Computing" "desc" "Whole-connectome and brain-scale simulation, sparse PDE solvers, combinatorial QUBO optimization, energy-efficient LLM inference, collider triggers, radio astronomy, and quantum control.")
+  (dict "pos" 5 "id" "part-industrial-infrastructure" "name" "Industrial, Infrastructure & Environmental Operations" "desc" "Industry 4.0 predictive maintenance, decentralized smart grids, 5G/6G optical telecom, traffic vision, seismic/structural health monitoring, and precision agriculture.")
+  (dict "pos" 6 "id" "part-security-finance" "name" "Security, Defense, Hazard & Financial Systems" "desc" "Lifelong-learning network intrusion detection, RF-photonic electronic warfare, memristive PUFs/TRNGs, radiological isotope detection, and explainable financial fraud analytics.")
+-}}
+{{- $clusterItems := slice -}}
+{{- range $clusters -}}
+  {{- $clusterItems = $clusterItems | append (dict
+    "@type" "ListItem"
+    "position" .pos
+    "name" .name
+    "description" .desc
+    "url" (printf "%s#%s" $ctx.Permalink .id)
+  ) -}}
+{{- end -}}
+
+{{- $itemList := dict
+  "@type" "ItemList"
+  "@id" $clustersId
+  "name" "Neuromorphic Computing Application Domain Clusters"
+  "numberOfItems" (len $clusterItems)
+  "itemListElement" $clusterItems
+-}}
+
+{{- return (slice $guide $itemList) -}}

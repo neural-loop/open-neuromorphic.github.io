@@ -42,6 +42,10 @@ fontawesome_svgs:
   - { style: solid, name: triangle-exclamation }
   - { style: solid, name: xmark }
   - { style: solid, name: rotate-left }
+  - { style: solid, name: arrow-up }
+  - { style: solid, name: filter }
+  - { style: solid, name: table }
+  - { style: solid, name: table-cells-large }
   - { style: brands, name: discord }
   - { style: brands, name: github }
   - { style: brands, name: gitlab }

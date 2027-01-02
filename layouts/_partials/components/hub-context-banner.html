@@ -6,6 +6,7 @@ section (string) optional — current section key ("hardware" | "software" | "ec
 {{ $hubPage := site.GetPage "/neuromorphic-computing" }}
 {{ $hwPage := site.GetPage "/neuromorphic-computing/hardware" }}
 {{ $swPage := site.GetPage "/neuromorphic-computing/software" }}
+{{ $appsPage := site.GetPage "/neuromorphic-computing/applications" }}
 {{ $ecoPage := site.GetPage "/neuromorphic-computing/organizations" }}
 {{ $involvePage := site.GetPage "/getting-involved" }}
 
@@ -36,6 +37,9 @@ section (string) optional — current section key ("hardware" | "software" | "ec
       {{ end }}
       {{ if and (ne $section "software") $swPage }}
         <a href="{{ $swPage.RelPermalink }}" class="btn btn-sm btn-outline-primary !no-underline">Software</a>
+      {{ end }}
+      {{ if and (ne $section "applications") $appsPage }}
+        <a href="{{ $appsPage.RelPermalink }}" class="btn btn-sm btn-outline-primary !no-underline">Applications</a>
       {{ end }}
       {{ if and (ne $section "ecosystem") (ne $section "organizations") $ecoPage }}
         <a href="{{ $ecoPage.RelPermalink }}" class="btn btn-sm btn-outline-primary !no-underline">Organizations</a>

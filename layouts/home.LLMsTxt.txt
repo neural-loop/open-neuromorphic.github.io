@@ -31,6 +31,7 @@
   "neuromorphic-computing"
   "neuromorphic-computing/hardware"
   "neuromorphic-computing/software"
+  "neuromorphic-computing/applications"
   "neuromorphic-computing/organizations"
   "neuromorphic-computing/research"
   "neuromorphic-computing/initiatives"
