@@ -16,7 +16,7 @@ author:
   - "justin-riddiough"
 maintainers:
   - "justin-riddiough"
-executive_summary: "This living reference maps 24 real-world application verticals across 6 domain clusters, leading with biomedical bioelectronics, event sensors, and micropower edge devices through robotics, space, brain-scale science, industrial infrastructure, and cybersecurity. Every cited academic paper carries a verified open-reuse license (permissive CC BY or CC0, or share-alike CC BY-SA; all 122 academic papers plus 1 science-news summary in this edition are CC BY 4.0), with explicit architectural tags distinguishing event-driven spiking silicon, beyond-CMOS physical substrates (memristive/AIMC, organic bioelectronics, and photonics), and adjacent non-spiking boundaries."
+executive_summary: "This living reference maps 24 real-world application verticals across 6 domain clusters, from biomedical bioelectronics, event sensors, and micropower edge devices to robotics, space, brain-scale science, industrial infrastructure, and cybersecurity. Backed by 139 verified open-reuse and public sources, it tags event-driven spiking silicon, beyond-CMOS physical substrates (memristive/AIMC, organic bioelectronics, and photonics), and adjacent non-spiking boundaries."
 showTableOfContents: false
 hide_header_description: true
 math: false
@@ -26,6 +26,8 @@ glossary_tooltips: true
 ## Interactive Application Matrix: All 24 Verticals at a Glance {#summary-table}
 
 Use keyword search, maturity pills, and domain-cluster filters below to narrow all 24 verticals, compare their most mature pilots against earliest-stage frontiers, and jump straight into any section.
+
+*Note: Several horizontal modality verticals (#2, #3, #6) share shipping sensors or edge silicon with downstream industry verticals (#4, #5, #15), so the 7 Fielded Silicon & Pilots entries reflect cross-cutting hardware reuse rather than 7 separate mature consumer markets.*
 
 <!-- FIGURE BRIEF (Figure 2 - 24-Vertical Neuromorphic Applications Landscape):
 [FIGURE BRIEF — Figure 2: Latency x Power Envelope x Maturity Map (All 24 Verticals)]
@@ -42,11 +44,11 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 | # | Vertical | Cluster | Maturity | Most Mature Sub-Applications | Earliest-Stage Frontiers |
 |---|---|---|---|---|---|
 | 1 | **[Medicine & Healthcare](#medicine-healthcare)** | Biomedical & Healthcare | {{< maturity tier="proto" compact="true" >}} | DYNAP-SE HFO & 7-patient chirp silicon prototypes, Loihi 2 NSS spike sorting, Tiny dLIF & BioSpike-Net benchmarks, cv-OECT cardiac arrays | Implanted neuromorphic CL-DBS/seizure chips, psychiatric forecasting, drug-discovery simulation |
-| 2 | **[Novel & Event Sensing](#event-based-sensing)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Commercial event cameras (IMX636/637, DVXplorer; Aeveon 1,000 fps multi-mode sensor sampling), SpELL eye tracking on Speck, Event2Audio | Antibody-functionalized bio-olfaction |
-| 3 | **[Audio, Speech & NLP](#audio-speech-nlp)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Micropower KWS/VAD silicon (Xylo, Pulsar, Akida; AML100 *analog non-spiking*), N-DNS speech enhancement benchmarks, SATRN audio tagging | General spiking NLP (sentiment, reasoning, generation) |
-| 4 | **[High-Speed Imaging, Hearables & HCI](#imaging-hearables-hci)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping Sony-Prophesee industrial cameras (uEye EVS, Triton2 EVS), Loihi & SpiNNaker ASL | Sub-mW hearable end-products, commercial smart-eyewear eye tracking (Prophesee-Tobii), microexpression HCI |
-| 5 | **[Consumer Electronics & IoT](#consumer-iot)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping edge audio/radar/anomaly silicon (Pulsar, Xylo, Akida, and *analog non-spiking* AML100 via DigiKey; OEM consumer end-products largely undisclosed) | Always-on multi-modal personal edge agents |
-| 6 | **[Ultrafast Optical Signal Processing](#neuromorphic-photonics)** | Sensing & Consumer Edge | {{< maturity tier="proto" compact="true" >}} | 10,080 km fiber nonlinearity compensation, all-optical packet-header RC, 60 ns/layer RF-photonic processors | Commercial all-optical telecom transceivers |
+| 2 | **[Novel & Event Sensing](#event-based-sensing)** | Sensing, Edge & Photonics | {{< maturity tier="deployed-proto" compact="true" >}} | Commercial event cameras (IMX636/637, DVXplorer; Aeveon 1,000 fps multi-mode sensor sampling), SpELL eye tracking on Speck, Event2Audio | Antibody-functionalized bio-olfaction |
+| 3 | **[Audio, Speech & NLP](#audio-speech-nlp)** | Sensing, Edge & Photonics | {{< maturity tier="deployed-proto" compact="true" >}} | Micropower KWS/VAD silicon (Xylo, Pulsar, Akida; AML100 *analog non-spiking*), N-DNS speech enhancement benchmarks, SATRN audio tagging | General spiking NLP (sentiment, reasoning, generation) |
+| 4 | **[High-Speed Imaging, Hearables & HCI](#imaging-hearables-hci)** | Sensing, Edge & Photonics | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping Sony-Prophesee industrial cameras (uEye EVS, Triton2 EVS), Loihi & SpiNNaker ASL | Sub-mW hearable end-products, commercial smart-eyewear eye tracking (Prophesee-Tobii), microexpression HCI |
+| 5 | **[Consumer Electronics & IoT](#consumer-iot)** | Sensing, Edge & Photonics | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping edge audio/radar/anomaly silicon (Pulsar, Xylo, Akida, and *analog non-spiking* AML100 via DigiKey; OEM consumer end-products largely undisclosed) | Always-on multi-modal personal edge agents |
+| 6 | **[Ultrafast Optical Signal Processing](#neuromorphic-photonics)** | Sensing, Edge & Photonics | {{< maturity tier="proto" compact="true" >}} | 10,080 km fiber nonlinearity compensation, all-optical packet-header RC, 60 ns/layer RF-photonic processors (1 ms readout) | Commercial all-optical telecom transceivers |
 | 7 | **[Robotics](#robotics)** | Autonomy & Mobility | {{< maturity tier="proto" compact="true" >}} | Loihi peg-in-hole RL & wheelchair-arm online control, ROLLS DVS mobile navigation | Large-scale autonomous swarm coordination |
 | 8 | **[Space & Aerospace](#space-aerospace)** | Autonomy & Mobility | {{< maturity tier="deployed-proto" compact="true" >}} | Experimental ISS event-camera flight (Falcon Neuro, 2022–2024), ground SSA (EBSSA), Loihi 2 SatCom benchmarking | Operational orbital debris & proximity-navigation payloads (AstrAware), deep-space rad-hard neuromorphic chips |
 | 9 | **[Automotive & AV](#automotive-av)** | Autonomy & Mobility | {{< maturity tier="proto" compact="true" >}} | Event-based DMS (Spiking-DD), spiking FMCW radar (KI-ASIC), POLYN VibroSense TMS engineering TPMS samples (2026, *analog non-spiking*) | ISO 26262-certified primary autonomous driving control stacks |
@@ -57,11 +59,11 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 | 14 | **[Radio Astronomy & Quantum](#radio-astronomy-quantum)** | Science, Math & Brain-Scale | {{< maturity tier="proto-early" compact="true" >}} | SNN RFI flagging on Xylo 2 (100 mW instrument-scaled), SND FRB pipelines, circuit-QED quantum reservoirs, 2D quantum AIMC | Cryogenic superconducting Josephson neuromorphic qubit controllers |
 | 15 | **[Industrial & Manufacturing](#industrial-manufacturing)** | Industrial, Grid & Environment | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping industrial event cameras (uEye EVS, Triton2 EVS), CNI defect inspection, vibration predictive maintenance (DYNAP-SE prototype; Pulsar & *analog non-spiking* AML100 edge silicon) | Fully autonomous closed-loop smart-factory self-tuning |
 | 16 | **[Energy & Smart Grids](#energy-smart-grids)** | Industrial, Grid & Environment | {{< maturity tier="proto" compact="true" >}} | Microgrid neuromorphic semantic communication, spiking immune smart-grid cyber protection | Utility-certified field-deployed neuromorphic protection relays |
-| 17 | **[Logistics & Telecom](#logistics-telecom)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | NeuHH *p*-hub routing, Lead Federated Neuromorphic Learning, SpikeHERO optical-electrical SNNs, event WSNs | Mainstream 6G semantic wireless infrastructure |
-| 18 | **[Smart Cities](#smart-cities)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | 24/7 event-based traffic monitoring (MEVDT, eTraM) | Verified city-scale neuromorphic cognitive deployments |
+| 17 | **[Logistics & Telecom](#logistics-telecom)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | NeuHH *p*-hub routing, Lead Federated Neuromorphic Learning, SpikeHERO optical-electrical SNNs (EU research project), event WSNs | Mainstream 6G semantic wireless infrastructure |
+| 18 | **[Smart Cities](#smart-cities)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | Event-based urban traffic benchmarks (MEVDT daylight multi-modal; eTraM day/night static HD) | Verified city-scale neuromorphic cognitive deployments |
 | 19 | **[Geosciences, SHM & Ecology](#geosciences-ecology)** | Industrial, Grid & Environment | {{< maturity tier="proto" compact="true" >}} | Loihi 2 distributed seismic FWI encoding, Loihi & edge SHM vibration nodes, stereo DVS insect segmentation (DVS-StereoInsect) | Global autonomous geophysical/environmental neuromorphic arrays |
 | 20 | **[Agriculture & Environment](#agriculture-environmental)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | Electronic-nose crop/food-quality assessment | Production smart-farming sensor networks (explicitly early per field reviews) |
-| 21 | **[Defense & Cybersecurity](#defense-cybersecurity)** | Security, Hazard & Finance | {{< maturity tier="proto" compact="true" >}} | Lifelong-learning SNN IDS (UNSW-NB15), EvAn event anomaly detection, 60 ns/layer RF-photonic EW | 10,000+ agent swarm warfare, Neuromorphic Cyber-Twins |
+| 21 | **[Defense & Cybersecurity](#defense-cybersecurity)** | Security, Hazard & Finance | {{< maturity tier="proto" compact="true" >}} | Lifelong-learning SNN IDS (UNSW-NB15), EvAn event anomaly detection, 60 ns/layer RF-photonic EW (1 ms readout) | 10,000+ agent swarm warfare, Neuromorphic Cyber-Twins |
 | 22 | **[Hardware Security](#hardware-security)** | Security, Hazard & Finance | {{< maturity tier="proto-early" compact="true" >}} | Diffusive-memristor TRNGs, photosensing SnTe memristor PUFs, hardware-verified DVS adversarial attacks, SCANN side-channel & fault analysis | Hardened edge defenses against sponge attacks & SNN Trojans |
 | 23 | **[Nuclear & Hazard Detection](#nuclear-radiation)** | Security, Hazard & Finance | {{< maturity tier="proto" compact="true" >}} | ORNL embedded radiation SNN program (PD3Ra), memristor LCA isotope detectors | Wide-area urban/border autonomous radiological sensor grids |
 | 24 | **[Finance & BFSI](#finance-bfsi)** | Security, Hazard & Finance | {{< maturity tier="proto-early" compact="true" >}} | Benchmarked explainable SNN fraud detection (CSNPC/RHOSS on BAF) | Live HFT deployment, spiking graph analytics & neuromorphic consensus concepts |
@@ -76,7 +78,7 @@ This reference informs Open Neuromorphic's [Content Taxonomy Initiative](/blog/c
 
 [Neuromorphic computing](/neuromorphic-computing/)'s advantages recur across nearly every vertical mapped below:[^davies2021][^christensen2022]
 
-- **Energy efficiency (workload-dependent, ~10–1,000x on sparse temporal workloads):** Memory and computation are co-located, bypassing the von Neumann bottleneck, and circuits compute asynchronously only when inputs change rather than on every clock cycle.[^davies2021][^christensen2022]
+- **Energy efficiency (workload-dependent, often ~2–10x on complete edge nodes and up to ~10–100x+ at the core level on sparse temporal workloads):** Memory and computation are co-located, bypassing the von Neumann bottleneck, and circuits compute asynchronously only when inputs change rather than on every clock cycle (higher 100–1,000x projections typically reflect core-only or modeled non-spiking AIMC estimates rather than full sensor-to-readout silicon).[^davies2021][^christensen2022]
 - **Ultra-low latency (µs–ms electronic; sub-ns photonic):** Event-driven electronic pipelines deliver microsecond-to-millisecond response times (and sub-nanosecond propagation in photonic neuromorphics), compared to tens of milliseconds in frame-based, clocked pipelines.[^christensen2022][^elsrouji2022]
 - **Small size, weight, and power (SWaP):** Enables continuous, on-device intelligence and local adaptation inside implants, wearables, micro-drones, satellites, and deeply embedded edge sensors without cloud dependency.[^christensen2022]
 
@@ -103,6 +105,12 @@ Reducing a digital SNN classifier's energy by 100x can yield modest total-system
 
 {{% callout variant="caveat" title="Evidence Caveat: Simulated SOP Counts vs. Silicon-Measured Power" %}}
 Many SNN studies report *estimated* energy based on synaptic-operation (SOP) counts or scaled projections rather than direct on-chip power measurements. Where energy numbers are estimated, modeled, or extrapolated rather than measured directly on physical silicon, this guide flags them explicitly. For hardware-normalized evaluation protocols, see our [standardized neuromorphic benchmarks](/neuromorphic-computing/software/benchmarks/) directory (including [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/)).
+{{% /callout %}}
+
+{{% callout variant="caveat" title="When Not to Choose Neuromorphic Silicon" %}}
+- **Dense, high-throughput frame or batch workloads:** Conventional GPUs and dense NPUs outperform spiking cores when inputs are dense and batched.
+- **Commodity edge tasks already met by low-cost MCUs/tinyML:** If a $1 microcontroller or off-the-shelf tinyML NPU already hits your battery and latency target, proprietary SDK or FPGA bring-up overhead rarely pays off.
+- **Safety-certified primary actuation today:** Asynchronous spiking hardware lacks mature ISO 26262 / SOTIF automotive or FDA Class III active-implant certification pathways.
 {{% /callout %}}
 
 <!-- FIGURE BRIEF (Figure 1 - End-to-End Event-Driven Co-Design vs. Clocked AFE/ADC Power Floor):
@@ -156,10 +164,10 @@ Maturity badges appear in both the interactive matrix and every vertical header 
 - {{< maturity tier="proto" >}} Active applied research with working hardware or standardized dataset prototypes.
 - {{< maturity tier="early" >}} Early-stage, simulated, or conceptual research.
 
-Mixed ratings (such as {{< maturity tier="deployed-proto" compact="true" >}} or {{< maturity tier="proto-early" compact="true" >}}) indicate verticals that span shipping silicon or flight-tested subsystems alongside still-conceptual frontiers. *Note: For consumer and edge verticals, **Commercial Silicon & Pilots** (shown as **Silicon & Pilots** on mixed-tier badges) reflects commercially shipping neuromorphic silicon or evaluation hardware, industrial event cameras, orbital flight tests, or operational shared research facilities targeting the use case; named OEM end-product deployments are noted explicitly where public.*
+Mixed ratings (such as {{< maturity tier="deployed-proto" compact="true" >}} or {{< maturity tier="proto-early" compact="true" >}}) indicate verticals that span shipping silicon or flight-tested subsystems alongside still-conceptual frontiers. *Note: For consumer and edge verticals, **Fielded Silicon & Pilots** (compact badge: **Silicon & Pilots**) reflects commercially shipping neuromorphic silicon or evaluation hardware, industrial event cameras, orbital flight tests, or operational shared research facilities targeting the use case; named OEM consumer end-products are noted explicitly where public.*
 
 {{% callout variant="info" title="Verified Open-Reuse Reference Policy & Coverage Scope" %}}
-Every academic paper cited in [Selected References](#references) carries a verified open-reuse license (permissive `CC BY` or `CC0`, or share-alike `CC BY-SA`; all 122 academic papers plus 1 science-news summary; 123 `CC BY 4.0` citations in total), enabling downstream reuse, adaptation, and knowledge-graph provenance. To ensure anyone worldwide can inspect, verify, and build on every cited result without paywalls or institutional gatekeeping, this guide excludes closed-copyright papers, `arXiv` default non-exclusive preprints, and `NC`/`ND`-restricted works. Readers should note that some widely cited paywalled articles (for example in closed IEEE, Nature, or Science issues) and default-license `arXiv` preprints are intentionally omitted under this open-access standard; vendor announcements and hardware disclosures are tracked separately as explicitly typed commercial-availability records rather than peer-reviewed evidence. Where a journal Version of Record is paywalled, the explicitly licensed `CC BY 4.0` arXiv preprint is linked and labeled accordingly. Federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, government solicitations, and open-licensed science news (`ERCIM News`) are explicitly typed and linked to verifiable public records.
+Every academic paper cited in [Selected References](#references) carries a verified open-reuse license (permissive `CC BY` or `CC0`, or share-alike `CC BY-SA`). Across all 139 sources, this edition compiles 104 peer-reviewed `CC BY 4.0` papers, 18 `CC BY 4.0` arXiv preprints, and 1 `CC BY 4.0` science-news summary (123 open-licensed citations), alongside 11 government, grant, and institutional records and 5 explicitly labeled vendor/commercial disclosures. To ensure anyone worldwide can inspect, verify, and build on every cited result without paywalls or institutional gatekeeping, this guide excludes closed-copyright papers, `arXiv` default non-exclusive preprints, and `NC`/`ND`-restricted works. Readers should note that some widely cited paywalled articles (for example in closed IEEE, Nature, or Science issues) and default-license `arXiv` preprints are intentionally omitted under this open-access standard; vendor announcements and hardware disclosures are tracked separately as explicitly typed commercial-availability records rather than peer-reviewed evidence. Where a journal Version of Record is paywalled, the explicitly licensed `CC BY 4.0` arXiv preprint is linked and labeled accordingly. Federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, government solicitations, and open-licensed science news (`ERCIM News`) are explicitly typed and linked to verifiable public records.
 {{% /callout %}}
 
 {{< applications-wayfinder >}}
@@ -192,8 +200,8 @@ While *conventional* cochlear implants, retinal prostheses, and responsive neuro
 | System / Benchmark | Signal & Task | Key Reported Metric | Platform / Substrate | Verification Scope |
 |---|---|---|---|---|
 | **Tiny dLIF**[^herbozo2025dlif] | Time-domain EEG/iEEG seizure detection | 81.0% & 91.0% AUROC; 75.1% cross-age; <300K params (1.5 MB) | Dendritic LIF SNN | 4 U.S. & European cohorts (adult/pediatric) |
-| **Chirp SNN**[^davidhi2026] | Ictal chirp detection in human iEEG | 90% sensitivity (75%–100%), <1.3 FA/day (5/7 pts), 66 neurons, <65 µW est. (SNN core; offline filter/ADM) | DYNAP-SE1 (mixed-signal) | Retrospective: 7 patients (492 hr / 62 seizures; Python front-end) |
-| **NSS**[^melot2025] | Online unsupervised spike sorting | 77% F1-score (drifting), 8.6 mW, 0.25 ms/inference | Intel Loihi 2 (2-bit graded spikes) | Simulated & real 4-channel tetrode recordings |
+| **Chirp SNN**[^davidhi2026] | Ictal chirp detection in human iEEG | 90% sensitivity (75%–100%), <1.3 FA/day (5/7 pts; >10/day in 2/7), 66 neurons, <65 µW est. (SNN core; offline filter/ADM) | DYNAP-SE1 (mixed-signal) | Retrospective: 7 patients (492 hr / 62 seizures; Python front-end) |
+| **NSS**[^melot2025] | Online unsupervised spike sorting | 77% F1-score (drifting), 8.6 mW (measured Loihi 2), 0.25 ms/inference | Intel Loihi 2 (2-bit graded spikes) | Simulated & real 4-channel tetrode recordings |
 | **AER Neural Telemetry**[^mohan2025] | Wireless implantable neural compression | 15–265x general; 200–50,000x spike-selective (>90% det.) | AER ON/OFF pulse coding | 10K simulated / 384 real neural channels |
 | **QB SoftHand**[^wang2025softhand] | Multimodal tactile, stretch & thermal touch | 97.14% (37 object-pose) / 99.50% (14 objects) | Spiking neural classifier | Physical soft anthropomorphic hand |
 | **BioSpike-Net**[^ding2026] | ECG arrhythmia & PPG AFib classification | 97.6 ± 0.3% acc (MIT-BIH); 0.982 ROC-AUC; 6.4 µJ est. | Event-driven SNN | Estimated energy (~27x below Transformer) |
@@ -209,7 +217,7 @@ One of the most extensively benchmarked biomedical SNN applications.
 - **FPTT liquid-neuron networks:** Biologically plausible liquid-neuron networks trained with forward propagation through time (FPTT) achieve µJ-scale estimated inference energy across multi-continent scalp EEG cohorts.[^herbozo2024apl]
 - **Compact time-domain dendritic SNNs (Tiny dLIF):** Dendritic leaky integrate-and-fire SNNs operating directly on time-domain EEG/iEEG without STFT preprocessing (<300K parameters, 1.5 MB footprint) generalize across four U.S. and European adult and pediatric cohorts (81.0% and 91.0% AUROC; 75.1% cross-age adult-to-child generalization), targeting implantable and wearable edge electroceuticals.[^herbozo2025dlif]
 - **High-frequency oscillation (HFO) detection:** Real-time epileptic HFO detection implemented directly on mixed-signal DYNAP-SE hardware validated on human intracranial EEG as an epileptogenic-zone biomarker.[^sharifshazileh2021]
-- **Chirp-pattern detection:** Real-time detection of ictal "chirp" signatures in human iEEG using a 66-neuron SNN across 3 cores on mixed-signal DYNAP-SE1 silicon (predecessor to [DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/), 75 tunable bias voltages), achieving 90% overall sensitivity (75%–100% per patient) at <65 µW estimated on-chip SNN power (with 6-band frequency filtering and ADM spike encoding performed offline in Python, and detection lagging clinical onset annotation by tens of seconds) across 7 focal-epilepsy patients (492 hours, 62 seizures), with <1.3 false alarms/day in five patients (and >10/day in two) plus cross-board device-mismatch testing.[^davidhi2026]
+- **Chirp-pattern detection:** Real-time detection of ictal "chirp" signatures in human iEEG runs a 66-neuron SNN across 3 cores on mixed-signal DYNAP-SE1 silicon (predecessor to [DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/), 75 tunable bias voltages), achieving 90% overall sensitivity (75%–100% per patient) across 7 focal-epilepsy patients (492 hours, 62 seizures) with <1.3 false alarms/day in five patients (and >10/day in two) plus cross-board device-mismatch testing. On-chip SNN power is estimated at <65 µW, with 6-band frequency filtering and ADM spike encoding performed offline in Python and detection lagging clinical onset annotation by tens of seconds.[^davidhi2026]
 - **Long-term risk forecasting & short-term onset warning:** Germany's DFG-funded NESPreS (*Neuromorphic Epileptic Seizure Prediction System*, BrainLinks-BrainTools / University Medical Center Freiburg) co-develops mixed-signal brain-on-chip hardware and SNN software for continuous wearable/implantable seizure-risk forecasting and onset alerting, targeting clinical validation.[^dfg537857806]
 - **Clinical rationale:** Epilepsy affects roughly 50 million people worldwide, with approximately 30% developing drug-resistant (refractory) epilepsy despite pharmacotherapy, motivating ultra-low-power closed-loop monitoring and neurostimulation outside hospital settings.[^who2024epilepsy][^davidhi2026]
 
@@ -296,7 +304,7 @@ Literature searches in psychiatry frequently return false positives where *"neur
 
 > **Open reproducibility & prototyping:** Start with public clinical datasets (`CHB-MIT`, `MIT-BIH`, and [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/)'s NHP motor-prediction and EEG motor-imagery benchmarks) trained in open PyTorch SNN stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/)). Off-the-shelf FPGAs ([YANA](/neuromorphic-computing/hardware/yana-fzi/), [ModNEF](/neuromorphic-computing/hardware/modnef/); see [EDA/scale limits](#open-prototyping-pathways)) can test compact benchtop SNN classifiers without an NDA, but do not match implantable microwatt thermal envelopes.
 
-## Part II: Sensing, Audio & Consumer Edge Platforms {#part-sensing-edge}
+## Part II: Sensing, Edge & Photonic Platforms {#part-sensing-edge}
 
 Four of these five verticals represent the closest commercial entry points for neuromorphic engineering (with photonics pursuing longer-horizon telecom and RF links): asynchronous sensors eliminate redundant data capture at the physical transducer, while sub-milliwatt edge chips deliver always-on audio, vision, and optical processing directly on device.
 
@@ -312,7 +320,7 @@ Suggested Alt Text: Three-panel diagram illustrating event-based vision spikes, 
 
 ### 2. Novel & Event-Based Sensing (Cross-Cutting Enabling Technology) {#event-based-sensing}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Eliminates redundant frame acquisition and ADC bottlenecks at the sensor; >120 dB dynamic range and microsecond timing" substrates="DVS / DAVIS Event Vision; Silicon Cochlea; Chemosensors / EGOFET" guides="Speck|/neuromorphic-computing/hardware/speck-synsense/;Data Tools|/neuromorphic-computing/software/data-tools/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing, Edge & Photonics" drivers="Eliminates redundant frame acquisition and ADC bottlenecks at the sensor; >120 dB dynamic range and microsecond timing" substrates="DVS / DAVIS Event Vision; Silicon Cochlea; Chemosensors / EGOFET" guides="Speck|/neuromorphic-computing/hardware/speck-synsense/;Data Tools|/neuromorphic-computing/software/data-tools/" >}}
 
 Neuromorphic *sensors* output sparse, asynchronous event streams natively, preventing the ADC/frame-acquisition bottleneck before computing even begins.[^tayarani2021]
 
@@ -343,7 +351,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 
 ### 3. Audio, Speech & Natural Language Processing {#audio-speech-nlp}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Sub-mW always-on wake word, local privacy-preserving voice UI, low-latency denoising" substrates="Digital SNN; Analog Non-Spiking ML; Hybrid SNN + MCU" guides="Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Akida|/neuromorphic-computing/hardware/akida-brainchip/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing, Edge & Photonics" drivers="Sub-mW always-on wake word, local privacy-preserving voice UI, low-latency denoising" substrates="Digital SNN; Analog Non-Spiking ML; Hybrid SNN + MCU" guides="Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Akida|/neuromorphic-computing/hardware/akida-brainchip/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
 
 *(Algorithms and benchmarks are mapped below; consumer device form factors are summarized in [Section 5](#consumer-iot) and assistive hearables in [Section 4.2](#hearables-assistive-audio).)*
 
@@ -377,7 +385,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 
 ### 4. Commercial High-Speed Imaging, Hearables & Assistive HCI {#imaging-hearables-hci}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Blur-free high-speed metrology, all-day earbud power budgets, low-latency assistive HCI" substrates="Stacked Event Sensors; Sub-mW Edge Audio Silicon; Digital SNN" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;SpiNNaker2|/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing, Edge & Photonics" drivers="Blur-free high-speed metrology, all-day earbud power budgets, low-latency assistive HCI" substrates="Stacked Event Sensors; Sub-mW Edge Audio Silicon; Digital SNN" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;SpiNNaker2|/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/" >}}
 
 #### 4.1 Industrial Machine Vision, Sports Analytics & Computational Photography
 
@@ -405,7 +413,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 
 ### 5. Consumer Electronics, Wearables & IoT {#consumer-iot}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="On-device privacy, multi-day battery life, zero cloud round-trip latency" substrates="Hybrid SNN + MCU; Analog Non-Spiking ML; Event Vision; Organic OECT" guides="Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Akida|/neuromorphic-computing/hardware/akida-brainchip/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing, Edge & Photonics" drivers="On-device privacy, multi-day battery life, zero cloud round-trip latency" substrates="Hybrid SNN + MCU; Analog Non-Spiking ML; Event Vision; Organic OECT" guides="Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Akida|/neuromorphic-computing/hardware/akida-brainchip/" >}}
 
 Consumer and IoT deployments pull directly from the enabling silicon and benchmarks detailed in Sections 1–4:
 
@@ -418,7 +426,7 @@ Consumer and IoT deployments pull directly from the enabling silicon and benchma
 
 ### 6. Ultrafast Optical Signal Processing {#neuromorphic-photonics}
 
-{{< vertical-meta maturity="proto" cluster="Sensing & Consumer Edge" drivers="Sub-nanosecond optical latency, multi-tens-of-GHz bandwidth, avoiding O-E-O bottlenecks" substrates="Silicon Photonics; Photonic Reservoir Computing; RF-Photonic DNN" >}}
+{{< vertical-meta maturity="proto" cluster="Sensing, Edge & Photonics" drivers="Sub-nanosecond optical latency, multi-tens-of-GHz bandwidth, avoiding O-E-O bottlenecks" substrates="Silicon Photonics; Photonic Reservoir Computing; RF-Photonic DNN" >}}
 
 Like Event-Based Sensing ([Section 2](#event-based-sensing)), **neuromorphic photonics** acts as a cross-cutting physical substrate enabling ultrafast wave-domain signal processing, with downstream workloads connecting directly to 5G/6G optical telecom ([Section 17.2](#telecommunications)) and wideband RF spectrum processing ([Section 21.2](#defense-cybersecurity)).
 
@@ -713,7 +721,7 @@ Layout: Horizontal sensor-to-edge-node schematic (16:9).
 Five connected infrastructure lanes showing sparse wake-on-anomaly pipelines:
   1. Factory & Rotating Assets: Vibration/acoustic anomaly wake-up (DYNAP-SE, Pulsar, AML100) + CNI high-speed defect inspection.
   2. Power & Microgrids: Converter-level semantic SNN coordination and spiking immune cyber-physical protection.
-  3. Telecom & Urban Corridors: Event WSNs, SpikeHERO 6G optical-electrical SNNs, and 24/7 glare-resilient event traffic monitoring (MEVDT / eTraM).
+  3. Telecom & Urban Corridors: Event WSNs, SpikeHERO 6G optical-electrical SNNs, and day/night event traffic benchmarks (MEVDT / eTraM).
   4. Civil & Geophysical Infrastructure: Loihi / near-sensor SHM bridge vibration nodes and Loihi 2 distributed seismic FWI encoding.
   5. Ecology & Agriculture: Stereo DVS insect biodiversity traps (DVS-StereoInsect) and electronic-nose environmental/crop quality nodes.
 Suggested Caption: Distributed infrastructure relies on event-driven nodes that sleep through routine telemetry and wake only when physical, electrical, or ecological anomalies emerge.
@@ -787,9 +795,9 @@ Suggested Alt Text: Five-lane horizontal diagram depicting always-on neuromorphi
 
 ### 18. Smart Cities & Infrastructure {#smart-cities}
 
-{{< vertical-meta maturity="proto-early" cluster="Industrial, Grid & Environment" drivers="24/7 glare- and rain-resilient traffic perception, municipal power/cooling constraints" substrates="Event Vision (DAVIS/HD); Edge AI Clusters" >}}
+{{< vertical-meta maturity="proto-early" cluster="Industrial, Grid & Environment" drivers="Glare-, low-light-, and rain-resilient traffic perception, municipal power/cooling constraints" substrates="Event Vision (DAVIS/HD); Edge AI Clusters" >}}
 
-- **24/7 event-based urban traffic monitoring:** Multimodal synchronized event-plus-frame traffic datasets (MEVDT: 63 DAVIS 240C traffic sequences, 5M events, 10k labeled vehicle/tracking trajectories)[^elshair2025mevdt] and static HD event-camera traffic benchmarks (such as eTraM, reviewed in end-to-end event-perception surveys)[^smagulova2025ad] demonstrate continuous vehicle, cyclist, and pedestrian monitoring under nighttime darkness, headlight glare, and rain.
+- **Event-based urban traffic benchmarks:** Multimodal synchronized event-plus-frame traffic datasets (MEVDT: 63 DAVIS 240C daylight sequences, ~13k grayscale images, 5M events, 10k object labels across 85 unique vehicle tracking trajectories)[^elshair2025mevdt] and static HD event-camera traffic benchmarks (such as eTraM, covering daytime, nighttime, and challenging illumination/weather conditions as reviewed in end-to-end event-perception surveys)[^smagulova2025ad] evaluate vehicle, cyclist, and pedestrian tracking under glare and low light, though neither dataset demonstrates continuous 24/7 city deployment.
 
 {{% callout variant="caveat" title="Evidence Caveat: City-Scale Deployments" %}}
 While smart-city infrastructure is frequently cited as a long-term target for event-based vision and edge AI, publicly verifiable, peer-reviewed city-scale deployment outcomes remain sparse.

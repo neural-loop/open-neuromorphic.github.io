@@ -586,7 +586,7 @@ const initQuickMatrixDialog = (rowData, verticalMap) => {
   const filterBtns = Array.from(dialog.querySelectorAll('[data-quick-maturity]'));
   const clusterOrder = [
     { key: 'Biomedical & Healthcare', roman: 'I', label: 'Biomedical & Healthcare' },
-    { key: 'Sensing & Consumer Edge', roman: 'II', label: 'Sensing, Audio & Consumer Edge' },
+    { key: 'Sensing, Edge & Photonics', roman: 'II', label: 'Sensing, Edge & Photonic Platforms' },
     { key: 'Autonomy & Mobility', roman: 'III', label: 'Robotics, Space & Autonomous Mobility' },
     { key: 'Science, Math & Brain-Scale', roman: 'IV', label: 'Science, Brain-Scale & Next-Gen AI' },
     { key: 'Industrial, Grid & Environment', roman: 'V', label: 'Industrial, Energy Grids & Environment' },
