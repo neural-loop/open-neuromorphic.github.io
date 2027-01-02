@@ -1003,8 +1003,7 @@ const initApplicationExplorer = () => {
   let activeSubstrate = params.get('substrate') || 'all';
   let searchQuery = params.get('q') || '';
   const explicitViewParam = params.get('view');
-  let userPinnedView = Boolean(explicitViewParam);
-  let activeView = explicitViewParam || (window.innerWidth < 768 ? 'cards' : 'table');
+  let activeView = explicitViewParam === 'table' ? 'table' : 'cards';
 
   const rowData = rows.map((row) => {
     const numCell = row.cells[0];
@@ -1116,7 +1115,7 @@ const initApplicationExplorer = () => {
     if (activeCluster !== 'all') next.set('cluster', activeCluster);
     if (activeSubstrate !== 'all') next.set('substrate', activeSubstrate);
     if (searchQuery.trim()) next.set('q', searchQuery.trim());
-    if (activeView === 'cards') next.set('view', 'cards');
+    if (activeView === 'table') next.set('view', 'table');
     const qs = next.toString();
     const targetUrl = `${window.location.pathname}${qs ? `?${qs}` : ''}${window.location.hash}`;
     history.replaceState(null, null, targetUrl);
@@ -1201,21 +1200,11 @@ const initApplicationExplorer = () => {
 
   viewBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      userPinnedView = true;
-      activeView = btn.getAttribute('data-view-mode') || 'table';
+      activeView = btn.getAttribute('data-view-mode') || 'cards';
       applyView();
       syncUrl();
     });
   });
-
-  window.addEventListener('resize', () => {
-    if (userPinnedView) return;
-    const preferred = window.innerWidth < 768 ? 'cards' : 'table';
-    if (preferred !== activeView) {
-      activeView = preferred;
-      applyView();
-    }
-  }, { passive: true });
 
   kpiBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
