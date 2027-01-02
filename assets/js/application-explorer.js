@@ -28,7 +28,12 @@ const smoothScrollTo = (target, hash) => {
   const firstPart = document.querySelector('.part-banner');
   const firstPartDocTop = firstPart ? firstPart.getBoundingClientRect().top + window.scrollY : Infinity;
   const barH = clusterBar && targetDocTop >= firstPartDocTop - 10 ? clusterBar.getBoundingClientRect().height : 0;
-  const offset = Math.round(headerH + barH + 16);
+  let subnavH = 0;
+  if (window.innerWidth >= 1024 && target.tagName === 'H4') {
+    const subnav = target.closest('.vertical-panel')?.querySelector('.vertical-subnav');
+    if (subnav) subnavH = subnav.getBoundingClientRect().height;
+  }
+  const offset = Math.round(headerH + barH + subnavH + 16);
   const top = targetDocTop - offset;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
@@ -436,6 +441,91 @@ const initClusterBar = () => {
     ticking = false;
   };
 
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
+};
+
+const initSubnavStickyAndSpy = () => {
+  const subnavs = Array.from(document.querySelectorAll('.vertical-subnav'));
+  if (!subnavs.length) return;
+
+  const getStickyTop = () => {
+    const headerEl = document.querySelector('header');
+    const clusterBar = document.getElementById('apps-cluster-bar');
+    const headerH = headerEl ? headerEl.getBoundingClientRect().height : 72;
+    const barH = clusterBar ? clusterBar.getBoundingClientRect().height : 0;
+    return Math.round(headerH + barH - 1);
+  };
+
+  const syncOffsetVar = () => {
+    document.documentElement.style.setProperty('--apps-subnav-top', `${getStickyTop()}px`);
+  };
+
+  const navEntries = subnavs
+    .map((nav) => {
+      const panel = nav.closest('.vertical-panel');
+      const pills = Array.from(nav.querySelectorAll('.vertical-subnav__pill'));
+      const targets = pills
+        .map((pill) => {
+          const href = pill.getAttribute('href') || '';
+          const el = href.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+          return el ? { pill, el } : null;
+        })
+        .filter(Boolean);
+      return panel && targets.length ? { nav, panel, pills, targets, activeEl: null } : null;
+    })
+    .filter(Boolean);
+
+  if (!navEntries.length) return;
+
+  let ticking = false;
+  const update = () => {
+    const isDesktop = window.innerWidth >= 1024;
+    const stickyTop = getStickyTop();
+    const spyLine = window.scrollY + stickyTop + 88;
+
+    navEntries.forEach((entry) => {
+      const navRect = entry.nav.getBoundingClientRect();
+      const panelRect = entry.panel.getBoundingClientRect();
+      const stuck = isDesktop && navRect.top <= stickyTop + 2 && panelRect.bottom > stickyTop + navRect.height + 24;
+      entry.nav.classList.toggle('is-stuck', stuck);
+
+      let active = entry.targets[0];
+      if (isDesktop) {
+        entry.targets.forEach((t) => {
+          const top = t.el.getBoundingClientRect().top + window.scrollY;
+          if (top <= spyLine) active = t;
+        });
+      }
+      if (active && entry.activeEl !== active.el) {
+        entry.activeEl = active.el;
+        entry.targets.forEach((t) => {
+          const match = t.el === active.el && panelRect.top <= spyLine - window.scrollY && panelRect.bottom >= stickyTop + 40;
+          t.pill.classList.toggle('is-active', match);
+          t.pill.setAttribute('aria-current', match ? 'true' : 'false');
+          if (match && isDesktop && entry.nav.scrollWidth > entry.nav.clientWidth + 4) {
+            const targetLeft = t.pill.offsetLeft - entry.nav.clientWidth / 2 + t.pill.offsetWidth / 2;
+            entry.nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
+        });
+      }
+    });
+    ticking = false;
+  };
+
+  syncOffsetVar();
+  window.addEventListener('resize', () => {
+    syncOffsetVar();
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
   window.addEventListener('scroll', () => {
     if (!ticking) {
       ticking = true;
@@ -877,6 +967,7 @@ const initApplicationExplorer = () => {
   const framingApi = initFramingTabs(article);
   const verticalMap = initVerticalPanels(article);
   initClusterBar();
+  initSubnavStickyAndSpy();
   initFootnotePopovers(article);
 
   const tableWrap = document.getElementById('app-explorer-table-wrap');
