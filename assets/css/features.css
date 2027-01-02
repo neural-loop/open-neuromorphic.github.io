@@ -1909,7 +1909,7 @@ dialog.shorts-lightbox::backdrop {
   }
 
   .vertical-subnav__pill {
-    @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-border bg-theme-light/70 px-3 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:border-primary/60 hover:text-primary-strong dark:border-white/15 dark:bg-darkmode-theme-dark dark:text-gray-200 dark:hover:border-darkmode-primary/60 dark:hover:text-darkmode-primary !no-underline;
+    @apply inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-border bg-theme-light/70 px-2.5 py-1 text-xs font-semibold text-gray-700 transition-colors hover:border-primary/60 hover:text-primary-strong dark:border-white/15 dark:bg-darkmode-theme-dark dark:text-gray-300 dark:hover:border-darkmode-primary/60 dark:hover:text-darkmode-primary !no-underline;
 
     &.is-active {
       background-color: var(--color-primary-strong);
