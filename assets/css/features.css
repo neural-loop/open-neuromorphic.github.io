@@ -1891,15 +1891,10 @@ dialog.shorts-lightbox::backdrop {
 
   @media (min-width: 1024px) {
     .vertical-subnav {
-      @apply sticky z-20 flex-nowrap overflow-x-auto -mx-5 md:-mx-7 px-5 md:px-7 py-2.5 my-3;
+      @apply sticky z-20 flex-wrap -mx-5 md:-mx-7 px-5 md:px-7 py-2.5 my-3;
       top: var(--apps-subnav-top, 8.15rem);
-      scrollbar-width: none;
       background-color: transparent;
       border-bottom-color: rgba(148, 163, 184, 0.25);
-
-      &::-webkit-scrollbar {
-        display: none;
-      }
 
       &.is-stuck {
         @apply bg-white/95 backdrop-blur-md shadow-sm py-2 border-border dark:bg-darkmode-theme-light/95 dark:border-white/15;
