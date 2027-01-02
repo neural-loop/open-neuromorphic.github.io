@@ -29,6 +29,8 @@ const initHardwareDirectory = () => {
   const tableBody = document.getElementById('hardware-table-body');
   const rows = tableBody ? Array.from(tableBody.querySelectorAll('[data-hardware-row]')) : [];
   const viewButtons = Array.from(root.querySelectorAll('[data-hardware-view]'));
+  const classButtons = Array.from(root.querySelectorAll('[data-hardware-class]'));
+  const modalityButtons = Array.from(root.querySelectorAll('[data-hardware-modality]'));
   const statusButtons = Array.from(root.querySelectorAll('[data-hardware-status]'));
   const featureButtons = Array.from(root.querySelectorAll('[data-hardware-feature]'));
   const searchInput = document.getElementById('hardware-search');
@@ -40,10 +42,14 @@ const initHardwareDirectory = () => {
   const emptyState = document.getElementById('hardware-empty-state');
   const emptyResetBtn = document.getElementById('hardware-empty-reset');
   const statusCount = document.getElementById('hardware-status-count');
+  const unitSingular = root.dataset.unitSingular || 'hardware system';
+  const unitPlural = root.dataset.unitPlural || 'hardware systems';
 
   const toRecord = (el) => ({
     el,
     order: parseInt(el.dataset.order || '0', 10) || 0,
+    hwClass: (el.dataset.class || 'compute').toLowerCase(),
+    modality: (el.dataset.modality || '').toLowerCase(),
     status: (el.dataset.status || '').toLowerCase(),
     availability: (el.dataset.availability || '').toLowerCase(),
     arch: (el.dataset.arch || '').toLowerCase(),
@@ -58,6 +64,8 @@ const initHardwareDirectory = () => {
   const rowRecords = rows.map(toRecord);
 
   let activeView = 'cards';
+  let activeClass = 'all';
+  let activeModality = 'all';
   let activeStatus = 'all';
   let activeAvail = 'all';
   let activeArch = 'all';
@@ -75,6 +83,16 @@ const initHardwareDirectory = () => {
     const paramView = (params.get('view') || '').trim().toLowerCase();
     if (paramView === 'table' && tableWrap) {
       activeView = 'table';
+    }
+
+    const paramClass = (params.get('class') || '').trim().toLowerCase();
+    if (paramClass && classButtons.some((btn) => btn.dataset.hardwareClass === paramClass)) {
+      activeClass = paramClass;
+    }
+
+    const paramModality = (params.get('modality') || '').trim().toLowerCase();
+    if (paramModality && modalityButtons.some((btn) => btn.dataset.hardwareModality === paramModality)) {
+      activeModality = paramModality;
     }
 
     const paramStatus = (params.get('status') || '').trim().toLowerCase();
@@ -131,6 +149,10 @@ const initHardwareDirectory = () => {
     const params = new URLSearchParams(window.location.search);
     if (activeView !== 'cards') params.set('view', activeView);
     else params.delete('view');
+    if (activeClass !== 'all') params.set('class', activeClass);
+    else params.delete('class');
+    if (activeModality !== 'all') params.set('modality', activeModality);
+    else params.delete('modality');
     if (activeStatus !== 'all') params.set('status', activeStatus);
     else params.delete('status');
     if (activeAvail !== 'all') params.set('availability', activeAvail);
@@ -168,6 +190,16 @@ const initHardwareDirectory = () => {
   };
 
   const updateButtonStates = () => {
+    classButtons.forEach((btn) => {
+      const isActive = btn.dataset.hardwareClass === activeClass;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+    modalityButtons.forEach((btn) => {
+      const isActive = btn.dataset.hardwareModality === activeModality;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
     statusButtons.forEach((btn) => {
       const isActive = btn.dataset.hardwareStatus === activeStatus;
       btn.classList.toggle('is-active', isActive);
@@ -216,6 +248,11 @@ const initHardwareDirectory = () => {
     let visibleCount = 0;
 
     const matches = (rec) => {
+      const matchClass =
+        activeClass === 'all' ||
+        (activeClass === 'sensor' && (rec.hwClass === 'sensor' || rec.hwClass === 'sensor-compute')) ||
+        (activeClass === 'compute' && (rec.hwClass === 'compute' || rec.hwClass === 'sensor-compute'));
+      const matchModality = activeModality === 'all' || rec.modality === activeModality;
       const matchStatus = activeStatus === 'all' || rec.status === activeStatus;
       const matchAvail = activeAvail === 'all' || rec.availability === activeAvail;
       const matchArch = activeArch === 'all' || rec.arch === activeArch;
@@ -228,7 +265,7 @@ const initHardwareDirectory = () => {
         }
       }
       const matchSearch = tokens.length === 0 || tokens.every((tok) => rec.search.includes(tok));
-      return matchStatus && matchAvail && matchArch && matchOrg && matchFeatures && matchSearch;
+      return matchClass && matchModality && matchStatus && matchAvail && matchArch && matchOrg && matchFeatures && matchSearch;
     };
 
     cardRecords.forEach((rec) => {
@@ -242,6 +279,8 @@ const initHardwareDirectory = () => {
     });
 
     const hasFilters =
+      activeClass !== 'all' ||
+      activeModality !== 'all' ||
       activeStatus !== 'all' ||
       activeAvail !== 'all' ||
       activeArch !== 'all' ||
@@ -258,12 +297,14 @@ const initHardwareDirectory = () => {
     }
     updateView(visibleCount);
     if (statusCount) {
-      const unit = cardRecords.length === 1 ? 'hardware system' : 'hardware systems';
+      const unit = cardRecords.length === 1 ? unitSingular : unitPlural;
       statusCount.textContent = `Showing ${visibleCount} of ${cardRecords.length} ${unit}`;
     }
   };
 
   const resetAll = () => {
+    activeClass = 'all';
+    activeModality = 'all';
     activeStatus = 'all';
     activeAvail = 'all';
     activeArch = 'all';
@@ -290,6 +331,28 @@ const initHardwareDirectory = () => {
       applyFilters();
       syncUrl();
       trackEvent('hardware_view_toggle', { view: activeView });
+    });
+  });
+
+  classButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextClass = btn.dataset.hardwareClass || 'all';
+      activeClass = activeClass === nextClass && nextClass !== 'all' ? 'all' : nextClass;
+      updateButtonStates();
+      applyFilters();
+      syncUrl();
+      trackFilter('class', activeClass);
+    });
+  });
+
+  modalityButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextMod = btn.dataset.hardwareModality || 'all';
+      activeModality = activeModality === nextMod && nextMod !== 'all' ? 'all' : nextMod;
+      updateButtonStates();
+      applyFilters();
+      syncUrl();
+      trackFilter('modality', activeModality);
     });
   });
 

@@ -91,9 +91,20 @@ description = "Compare specs, architectures, and papers across digital, mixed-si
 
 [[main]]
 parent = "directory"
+name = "Sensors & Event Cameras"
+pageRef = "/neuromorphic-computing/hardware/sensors"
+weight = 2
+[main.params]
+slot = "primary"
+badge_key = "sensors"
+icon = "fas fa-camera"
+description = "Compare event cameras (DVS), silicon cochleas, tactile, and emerging neuromorphic sensors."
+
+[[main]]
+parent = "directory"
 name = "Software Guide"
 pageRef = "/neuromorphic-computing/software"
-weight = 2
+weight = 3
 [main.params]
 slot = "primary"
 badge_key = "software"
@@ -104,7 +115,7 @@ description = "Browse SNN frameworks, GPU simulators, compilers, benchmarks, and
 parent = "directory"
 name = "Organizations & Labs"
 pageRef = "/neuromorphic-computing/organizations"
-weight = 3
+weight = 4
 [main.params]
 slot = "primary"
 badge_key = "organizations"
@@ -115,7 +126,7 @@ description = "Explore neuromorphic chip companies, startups, university labs, i
 parent = "directory"
 name = "Key Challenges Mission Board"
 pageRef = "/getting-involved/solving-neuromorphic-computings-key-challenges"
-weight = 4
+weight = 5
 [main.params]
 slot = "primary"
 badge_key = "issues"

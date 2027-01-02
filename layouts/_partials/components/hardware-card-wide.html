@@ -4,7 +4,7 @@ item (dict) required — normalized hardware entry dict from logic/get-sorted-ha
 {{ $item := .item }}
 {{ $page := $item.page }}
 {{ $orgName := $item.org_name }}
-{{ $hasSpecs := or (ne $item.neurons "") (ne $item.synapses "") (ne $item.power "") (ne $item.software "") }}
+{{ $hasSpecs := or (ne $item.neurons "") (ne $item.synapses "") (ne $item.resolution "") (ne $item.channels "") (ne $item.dynamic_range "") (ne $item.latency "") (ne $item.power "") (ne $item.software "") }}
 
 <article class="content-panel hardware-card{{ if $item.open_hardware }} hardware-card--open{{ end }} p-5 sm:p-6 hover:shadow-md{{ if not $item.open_hardware }} hover:border-primary/40 dark:hover:border-darkmode-primary/40{{ end }} transition-all duration-200">
   <div class="flex flex-col sm:flex-row items-start gap-5">
@@ -68,6 +68,9 @@ item (dict) required — normalized hardware entry dict from logic/get-sorted-ha
             <span>Open HW · {{ $item.license | default "Verified" }}</span>
           </span>
         {{ end }}
+        {{ if $item.sensor_modality_label }}
+          {{ partial "components/badge-pill.html" (dict "label" $item.sensor_modality_label "tone" $item.sensor_modality_tone) }}
+        {{ end }}
         {{ if $item.chip_type_raw }}
           {{ partial "components/badge-pill.html" (dict "label" $item.chip_type_raw "tone" "indigo") }}
         {{ end }}
@@ -87,29 +90,81 @@ item (dict) required — normalized hardware entry dict from logic/get-sorted-ha
 
       {{ if $hasSpecs }}
         <dl class="flex flex-wrap gap-x-6 gap-y-2 py-2.5 px-3.5 rounded-lg bg-slate-50/90 dark:bg-darkmode-theme-dark/70 border border-slate-200/90 dark:border-white/10 mb-3 text-xs">
-          {{ with $item.neurons }}
-            <div class="min-w-[5.5rem] flex-1">
-              <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Neurons</dt>
-              <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
-            </div>
-          {{ end }}
-          {{ with $item.synapses }}
-            <div class="min-w-[5.5rem] flex-1">
-              <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Synapses</dt>
-              <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
-            </div>
-          {{ end }}
-          {{ with $item.power }}
-            <div class="min-w-[6.5rem] flex-1">
-              <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Power</dt>
-              <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
-            </div>
-          {{ end }}
-          {{ with $item.software }}
-            <div class="min-w-[6.5rem] flex-1">
-              <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Software</dt>
-              <dd class="font-semibold text-dark dark:text-darkmode-dark truncate">{{ . }}</dd>
-            </div>
+          {{ if eq $item.hardware_class "sensor" }}
+            {{ with ($item.resolution | default $item.channels) }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">{{ if $item.resolution }}Resolution{{ else }}Channels{{ end }}</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with ($item.dynamic_range | default $item.bandwidth) }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">{{ if $item.dynamic_range }}Dynamic Range{{ else }}Bandwidth{{ end }}</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.latency }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Latency</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.power }}
+              <div class="min-w-[6.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Power</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+          {{ else if eq $item.hardware_class "sensor-compute" }}
+            {{ with $item.neurons }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Neurons</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.resolution }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Resolution</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.latency }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Latency</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.power }}
+              <div class="min-w-[6.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Power</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+          {{ else }}
+            {{ with $item.neurons }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Neurons</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.synapses }}
+              <div class="min-w-[5.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Synapses</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.power }}
+              <div class="min-w-[6.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Power</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate tabular-nums">{{ . }}</dd>
+              </div>
+            {{ end }}
+            {{ with $item.software }}
+              <div class="min-w-[6.5rem] flex-1">
+                <dt class="text-[11px] font-medium text-gray-500 dark:text-gray-400">Software</dt>
+                <dd class="font-semibold text-dark dark:text-darkmode-dark truncate">{{ . }}</dd>
+              </div>
+            {{ end }}
           {{ end }}
         </dl>
       {{ end }}

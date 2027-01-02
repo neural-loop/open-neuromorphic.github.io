@@ -1,6 +1,6 @@
 {{- /* INPUT CONTRACT
 . (any) — site-wide cached hardware index grouped by release year plus normalized filter facets
-OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), next_by_permalink (RelPermalink -> next Page), items (slice of normalized dicts), counts (dict), architectures (slice), availabilities (slice), organizations (slice)
+OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), next_by_permalink (RelPermalink -> next Page), items (slice of normalized dicts), sensor_items (slice), compute_items (slice), counts (dict), architectures (slice), availabilities (slice), modalities (slice), organizations (slice)
 */ -}}
 {{- $all_hardware := where site.RegularPages "Type" "neuromorphic-hardware" -}}
 {{- $s := newScratch -}}
@@ -52,10 +52,15 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
 {{- $oclCount := 0 -}}
 {{- $fpgaCount := 0 -}}
 {{- $openHwCount := 0 -}}
+{{- $sensorCount := 0 -}}
+{{- $computeCount := 0 -}}
+{{- $visionSensorCount := 0 -}}
 {{- $archLabels := dict "digital" "Digital" "mixed-signal" "Mixed-Signal" "analog" "Analog" "other" "Other" -}}
 {{- $availLabels := dict "commercial" "Commercial" "research-access" "Research Access" "open-rtl" "Open RTL / FPGA" "academic-prototype" "Prototype" "discontinued" "Discontinued" -}}
 {{- $availTones := dict "commercial" "emerald" "research-access" "indigo" "open-rtl" "purple" "academic-prototype" "slate" "discontinued" "red" -}}
-{{- $realLabels := dict "fabricated-asic" "Fabricated ASIC" "multi-chip-system" "Multi-Chip System" "fpga-rtl" "FPGA / RTL" "discrete-pcb" "Discrete PCB" "pre-silicon" "Pre-Silicon" -}}
+{{- $realLabels := dict "fabricated-asic" "Fabricated ASIC" "multi-chip-system" "Multi-Chip System" "fpga-rtl" "FPGA / RTL" "discrete-pcb" "Discrete PCB" "pre-silicon" "Pre-Silicon" "sensor-module" "Sensor Module" "sensor-asic" "Sensor ASIC" -}}
+{{- $modalityLabels := dict "vision" "Event Camera" "audio" "Audio / Cochlea" "tactile" "Tactile" "radar" "Radar" "olfactory" "Olfactory" "multimodal" "Multimodal" -}}
+{{- $modalityTones := dict "vision" "amber" "audio" "indigo" "tactile" "emerald" "radar" "purple" "olfactory" "slate" "multimodal" "sky" -}}
 
 {{- range $page := $all_hardware -}}
   {{- $prod := $page.Params.product | default dict -}}
@@ -113,6 +118,24 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
   {{- $realKey := lower (strings.TrimSpace (printf "%v" ($prod.realization | default ""))) -}}
   {{- if eq $realKey "<nil>" -}}{{- $realKey = "" -}}{{- end -}}
   {{- $realLabel := index $realLabels $realKey | default "" -}}
+  {{- $defaultHwClass := cond (strings.Contains $page.RelPermalink "/hardware/sensors/") "sensor" "compute" -}}
+  {{- $hwClass := lower (strings.TrimSpace (printf "%v" ($prod.hardware_class | default $defaultHwClass))) -}}
+  {{- if or (eq $hwClass "") (eq $hwClass "<nil>") -}}{{- $hwClass = $defaultHwClass -}}{{- end -}}
+  {{- $isSensor := or (eq $hwClass "sensor") (eq $hwClass "sensor-compute") -}}
+  {{- $isCompute := or (eq $hwClass "compute") (eq $hwClass "sensor-compute") -}}
+  {{- if $isSensor -}}{{- $sensorCount = add $sensorCount 1 -}}{{- end -}}
+  {{- if $isCompute -}}{{- $computeCount = add $computeCount 1 -}}{{- end -}}
+  {{- $sensorModality := lower (strings.TrimSpace (printf "%v" ($prod.sensor_modality | default ""))) -}}
+  {{- if eq $sensorModality "<nil>" -}}{{- $sensorModality = "" -}}{{- end -}}
+  {{- $sensorModalityLabel := index $modalityLabels $sensorModality | default "" -}}
+  {{- $sensorModalityTone := index $modalityTones $sensorModality | default "slate" -}}
+  {{- if and $isSensor (eq $sensorModality "vision") -}}{{- $visionSensorCount = add $visionSensorCount 1 -}}{{- end -}}
+  {{- if and $isSensor $sensorModality -}}
+    {{- $curMod := $s.Get "modalityCounts" | default dict -}}
+    {{- $s.SetInMap "modalityCounts" $sensorModality (add (int (index $curMod $sensorModality | default 0)) 1) -}}
+  {{- end -}}
+  {{- $sensorType := strings.TrimSpace (printf "%v" ($prod.sensor_type | default "")) -}}
+  {{- if eq $sensorType "<nil>" -}}{{- $sensorType = "" -}}{{- end -}}
   {{- $repoUrl := strings.TrimSpace (printf "%v" ($prod.repo_url | default "")) -}}
   {{- if eq $repoUrl "<nil>" -}}{{- $repoUrl = "" -}}{{- end -}}
   {{- $repo := dict "repo_path" "" "repo_url" "" "is_github" false "is_gitlab" false "stars" 0 "has_stars" false -}}
@@ -218,6 +241,51 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
     {{- $v := strings.TrimSpace (printf "%v" .) -}}
     {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $activationBits = $v -}}{{- end -}}
   {{- end -}}
+  {{- $resolution := "" -}}
+  {{- with $prod.resolution -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $resolution = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $pixelSize := "" -}}
+  {{- with $prod.pixel_size -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $pixelSize = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $dynamicRange := "" -}}
+  {{- with $prod.dynamic_range -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $dynamicRange = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $latency := "" -}}
+  {{- with $prod.latency -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $latency = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $maxEventRate := "" -}}
+  {{- with $prod.max_event_rate -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $maxEventRate = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $minIllumination := "" -}}
+  {{- with $prod.min_illumination -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $minIllumination = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $channels := "" -}}
+  {{- with $prod.channels -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $channels = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $bandwidth := "" -}}
+  {{- with $prod.bandwidth -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $bandwidth = $v -}}{{- end -}}
+  {{- end -}}
+  {{- $outputFormat := "" -}}
+  {{- with $prod.output_format -}}
+    {{- $v := strings.TrimSpace (printf "%v" .) -}}
+    {{- if and (ne $v "") (ne (lower $v) "n/a") (ne $v "<nil>") -}}{{- $outputFormat = $v -}}{{- end -}}
+  {{- end -}}
 
   {{- $fpgaBlob := printf "%s %s %s %s" $software $summary $desc $page.Title -}}
   {{- $fpgaMentioned := or (eq $realKey "fpga-rtl") (gt (len (findRE `(?i)\b(fpga|verilog|vhdl|chisel|rtl)\b` $fpgaBlob)) 0) -}}
@@ -227,11 +295,14 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
   {{- if $openHw -}}{{- $features = $features | append "open" -}}{{- end -}}
   {{- if $ocl -}}{{- $features = $features | append "ocl" -}}{{- end -}}
   {{- if $fpgaMentioned -}}{{- $features = $features | append "fpga" -}}{{- end -}}
+  {{- if $isSensor -}}{{- $features = $features | append "sensor" -}}{{- end -}}
 
-  {{- $searchParts := slice $page.Title $productName $orgName $chipTypeRaw $archLabel $statusLabel $availLabel $availNote $license $realLabel $software $applications $interfaces $summary $desc $releaseYearLabel -}}
+  {{- $searchParts := slice $page.Title $productName $orgName $chipTypeRaw $archLabel $statusLabel $availLabel $availNote $license $realLabel $hwClass $sensorModality $sensorModalityLabel $sensorType $resolution $dynamicRange $latency $channels $bandwidth $outputFormat $software $applications $interfaces $summary $desc $releaseYearLabel -}}
   {{- range (partial "helpers/to-slice.html" $page.Params.software_tags) -}}
     {{- $searchParts = $searchParts | append (string .) -}}
   {{- end -}}
+  {{- if $isSensor -}}{{- $searchParts = $searchParts | append "sensor" "neuromorphic sensor" -}}{{- end -}}
+  {{- if eq $sensorModality "vision" -}}{{- $searchParts = $searchParts | append "event camera" "event-based vision" "dvs" "dynamic vision sensor" -}}{{- end -}}
   {{- if $openHw -}}{{- $searchParts = $searchParts | append "open hardware" "open-hardware" "open source" -}}{{- end -}}
   {{- if $ocl -}}{{- $searchParts = $searchParts | append "on-chip learning" "plasticity" -}}{{- end -}}
   {{- if $fpgaMentioned -}}{{- $searchParts = $searchParts | append "fpga" "verilog" "rtl" -}}{{- end -}}
@@ -280,6 +351,13 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
     "license" $license
     "realization" $realKey
     "realization_label" $realLabel
+    "hardware_class" $hwClass
+    "is_sensor" $isSensor
+    "is_compute" $isCompute
+    "sensor_modality" $sensorModality
+    "sensor_modality_label" $sensorModalityLabel
+    "sensor_modality_tone" $sensorModalityTone
+    "sensor_type" $sensorType
     "repo_url" $repoUrl
     "repo_path" $repo.repo_path
     "is_github" $repo.is_github
@@ -301,11 +379,26 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
     "applications" $applications
     "weight_bits" $weightBits
     "activation_bits" $activationBits
+    "resolution" $resolution
+    "pixel_size" $pixelSize
+    "dynamic_range" $dynamicRange
+    "latency" $latency
+    "max_event_rate" $maxEventRate
+    "min_illumination" $minIllumination
+    "channels" $channels
+    "bandwidth" $bandwidth
+    "output_format" $outputFormat
     "search_text" (lower (delimit $searchParts " "))
   ) -}}
 {{- end -}}
 
 {{- $sortedItems := sort (sort (sort $items "title_lower" "asc") "release_year" "desc") "access_priority" "asc" -}}
+{{- $sensorItems := slice -}}
+{{- $computeItems := slice -}}
+{{- range $sortedItems -}}
+  {{- if .is_sensor -}}{{- $sensorItems = $sensorItems | append . -}}{{- end -}}
+  {{- if .is_compute -}}{{- $computeItems = $computeItems | append . -}}{{- end -}}
+{{- end -}}
 
 {{- $archCounts := $s.Get "archCounts" | default dict -}}
 {{- $architectures := slice -}}
@@ -325,6 +418,15 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
   {{- end -}}
 {{- end -}}
 
+{{- $modCounts := $s.Get "modalityCounts" | default dict -}}
+{{- $modalities := slice -}}
+{{- range $k := slice "vision" "audio" "tactile" "radar" "olfactory" "multimodal" -}}
+  {{- $cnt := int (index $modCounts $k | default 0) -}}
+  {{- if gt $cnt 0 -}}
+    {{- $modalities = $modalities | append (dict "key" $k "label" (index $modalityLabels $k) "count" $cnt) -}}
+  {{- end -}}
+{{- end -}}
+
 {{- $orgMap := $s.Get "orgMap" | default dict -}}
 {{- $organizations := slice -}}
 {{- range $_, $o := $orgMap -}}
@@ -340,6 +442,9 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
   "open_hardware" $openHwCount
   "on_chip_learning" $oclCount
   "fpga" $fpgaCount
+  "sensors" $sensorCount
+  "compute" $computeCount
+  "vision_sensors" $visionSensorCount
   "organizations" (len $organizations)
 -}}
 
@@ -349,8 +454,11 @@ OUTPUT: dict — years (slice), groups (dict of year -> Pages), flat (Pages), ne
   "flat" $flat
   "next_by_permalink" ($s.Get "nextByPermalink" | default dict)
   "items" $sortedItems
+  "sensor_items" $sensorItems
+  "compute_items" $computeItems
   "counts" $counts
   "architectures" $architectures
   "availabilities" $availabilities
+  "modalities" $modalities
   "organizations" $organizations
 ) -}}

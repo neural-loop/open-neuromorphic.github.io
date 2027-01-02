@@ -37,6 +37,9 @@ fontawesome_svgs:
   - { style: solid, name: circle-check }
   - { style: solid, name: heart }
   - { style: solid, name: sliders }
+  - { style: solid, name: camera }
+  - { style: solid, name: eye }
+  - { style: solid, name: wave-square }
   - { style: brands, name: discord }
   - { style: brands, name: github }
   - { style: brands, name: gitlab }

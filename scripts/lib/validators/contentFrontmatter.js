@@ -117,6 +117,8 @@ async function auditContentFiles({
   const validHwAvailability = new Set((schema.enums && schema.enums.hardware_availability) || []);
   const validHwOpenness = new Set((schema.enums && schema.enums.hardware_openness) || []);
   const validHwRealization = new Set((schema.enums && schema.enums.hardware_realization) || []);
+  const validHwClasses = new Set((schema.enums && schema.enums.hardware_classes) || []);
+  const validSensorModalities = new Set((schema.enums && schema.enums.sensor_modalities) || []);
   const validEcoOrgTypes = new Set((schema.enums && schema.enums.ecosystem_org_types) || []);
   const deprecatedKeys = (schema.deprecated_keys || []).map((d) => [d.key, d.replacement]);
   const eventTypes = await loadEventTypes(root);
@@ -384,6 +386,17 @@ async function auditContentFiles({
           if (!validHwRealization.has(String(prod.realization).trim())) {
             taxonomyErrors.push([rel, `invalid product.realization ${JSON.stringify(prod.realization)}`]);
           }
+        }
+        const hwClass = prod.hardware_class != null ? String(prod.hardware_class).trim() : '';
+        if (hwClass !== '' && validHwClasses.size > 0 && !validHwClasses.has(hwClass)) {
+          taxonomyErrors.push([rel, `invalid product.hardware_class ${JSON.stringify(prod.hardware_class)}`]);
+        }
+        const sensorMod = prod.sensor_modality != null ? String(prod.sensor_modality).trim() : '';
+        if (sensorMod !== '' && validSensorModalities.size > 0 && !validSensorModalities.has(sensorMod)) {
+          taxonomyErrors.push([rel, `invalid product.sensor_modality ${JSON.stringify(prod.sensor_modality)}`]);
+        }
+        if ((hwClass === 'sensor' || hwClass === 'sensor-compute') && sensorMod === '') {
+          taxonomyErrors.push([rel, `product.hardware_class ${JSON.stringify(hwClass)} requires product.sensor_modality`]);
         }
         if ('open_hardware' in prod && prod.open_hardware != null && typeof prod.open_hardware !== 'boolean') {
           taxonomyErrors.push([rel, 'product.open_hardware must be a boolean']);

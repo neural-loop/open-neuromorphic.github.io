@@ -30,6 +30,21 @@ OUTPUT: dict — Schema.org TechArticle JSON-LD node linked to canonical hardwar
 {{- if eq $prod.open_hardware true -}}
   {{- $props = $props | append (dict "@type" "PropertyValue" "name" "Open Hardware" "value" true) -}}
 {{- end -}}
+{{- with $prod.hardware_class -}}
+  {{- $props = $props | append (dict "@type" "PropertyValue" "name" "Hardware Class" "value" (printf "%v" .)) -}}
+{{- end -}}
+{{- with $prod.sensor_modality -}}
+  {{- $props = $props | append (dict "@type" "PropertyValue" "name" "Sensor Modality" "value" (printf "%v" .)) -}}
+{{- end -}}
+{{- with $prod.resolution -}}
+  {{- $props = $props | append (dict "@type" "PropertyValue" "name" "Resolution" "value" (printf "%v" .)) -}}
+{{- end -}}
+{{- with $prod.dynamic_range -}}
+  {{- $props = $props | append (dict "@type" "PropertyValue" "name" "Dynamic Range" "value" (printf "%v" .)) -}}
+{{- end -}}
+{{- with $prod.latency -}}
+  {{- $props = $props | append (dict "@type" "PropertyValue" "name" "Latency" "value" (printf "%v" .)) -}}
+{{- end -}}
 
 {{- $about := dict
   "@type" "Thing"

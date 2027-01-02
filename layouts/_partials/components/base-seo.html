@@ -6,7 +6,21 @@
   {{ $title = .Params.meta_title }}
 {{ else if and (eq .Type "neuromorphic-hardware") .Params.product }}
   {{- $hwKind := "Neuromorphic Chip" -}}
-  {{- if eq .Params.product.realization "fpga-rtl" -}}
+  {{- $hwClass := .Params.product.hardware_class | default "" -}}
+  {{- $sensorMod := .Params.product.sensor_modality | default "" -}}
+  {{- if eq $hwClass "sensor" -}}
+    {{- $modLabels := dict
+      "vision" "Event Camera"
+      "audio" "Neuromorphic Audio Sensor"
+      "tactile" "Neuromorphic Tactile Sensor"
+      "radar" "Neuromorphic Radar Sensor"
+      "olfactory" "Neuromorphic Olfactory Sensor"
+      "multimodal" "Multimodal Neuromorphic Sensor"
+    -}}
+    {{- $hwKind = index $modLabels $sensorMod | default "Neuromorphic Sensor" -}}
+  {{- else if eq $hwClass "sensor-compute" -}}
+    {{- $hwKind = cond (eq $sensorMod "vision") "Neuromorphic Vision SoC" "Neuromorphic Sensor-Compute" -}}
+  {{- else if eq .Params.product.realization "fpga-rtl" -}}
     {{- $hwKind = "Neuromorphic FPGA & RTL" -}}
   {{- else if eq .Params.product.realization "discrete-pcb" -}}
     {{- $hwKind = "Open Neuromorphic Hardware" -}}

@@ -20,6 +20,7 @@ const {
   auditSupportersAndProjectsData,
 } = require('../lib/validators/configAndData');
 const { auditContentFiles } = require('../lib/validators/contentFrontmatter');
+const { collectHardwareLayout } = require('../lib/validators/softwareLayout');
 const { verifyBuild, parseTagAttrs, resolveInternalUrl } = require('../verifyBuild');
 
 async function makeTempTree(files) {
@@ -390,6 +391,47 @@ describe('validateContent person references', () => {
         (report.errors.unknown_slugs || []).map(([src, , ref]) => [src, ref]),
         [['data/governance.toml', 'jane-deo']]
       );
+    } finally {
+      await fs.rm(dir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('hardware sensors layout and frontmatter', () => {
+  it('collects nested sensor slugs, flags duplicates, and validates hardware_class/sensor_modality', async () => {
+    const dir = await makeTempTree({
+      'data/schema.toml': [
+        '[enums]',
+        'hardware_classes = ["compute", "sensor", "sensor-compute"]',
+        'sensor_modalities = ["vision", "audio", "tactile", "radar", "olfactory", "multimodal"]',
+        'hardware_realization = ["fabricated-asic", "sensor-module"]',
+      ].join('\n'),
+      'content/neuromorphic-computing/hardware/_index.md': '---\ntitle: Hardware\ntype: neuromorphic-hardware\n---\n',
+      'content/neuromorphic-computing/hardware/sensors/_index.md': '---\ntitle: Sensors\ntype: neuromorphic-hardware\n---\n',
+      'content/neuromorphic-computing/hardware/sensors/event-cameras/_index.md': '---\ntitle: Event Cameras\ntype: neuromorphic-hardware\n---\n',
+      'content/neuromorphic-computing/hardware/chip-a/index.md': '---\ntitle: Chip A\nproduct:\n  hardware_class: sensor-compute\n  sensor_modality: vision\n---\n',
+      'content/neuromorphic-computing/hardware/sensors/cam-a/index.md': '---\ntitle: Cam A\nproduct:\n  hardware_class: sensor\n  sensor_modality: vision\n  realization: sensor-module\n---\n',
+      'content/neuromorphic-computing/hardware/sensors/bad-sensor/index.md': '---\ntitle: Bad Sensor\nproduct:\n  hardware_class: sensor\n---\n',
+      'content/neuromorphic-computing/hardware/sensors/chip-a/index.md': '---\ntitle: Dup Chip A\nproduct:\n  hardware_class: sensor\n  sensor_modality: audio\n---\n',
+    });
+    try {
+      const layout = await collectHardwareLayout(dir, path.join(dir, 'content/neuromorphic-computing/hardware'));
+      assert.ok(layout.hardwareSlugs.has('chip-a'));
+      assert.ok(layout.hardwareSlugs.has('cam-a'));
+      assert.ok(layout.errors.some(([rel, msg]) => rel.includes('sensors/chip-a') && /duplicate hardware slug/.test(msg)));
+
+      const res = await auditContentFiles({
+        root: dir,
+        contentDir: path.join(dir, 'content'),
+        validSwCats: new Set(),
+        softwareSlugs: new Set(),
+        hardwareSlugs: layout.hardwareSlugs,
+        initiativeSlugs: new Set(),
+        recordPersonRef: () => {},
+      });
+      const txt = res.taxonomyErrors.map(([f, m]) => `${f}: ${m}`).join('\n');
+      assert.doesNotMatch(txt, /cam-a\/index/);
+      assert.match(txt, /bad-sensor\/index.*requires product\.sensor_modality/);
     } finally {
       await fs.rm(dir, { recursive: true, force: true });
     }

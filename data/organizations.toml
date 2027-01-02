@@ -134,6 +134,15 @@ aliases = ["ORNL"]
 website = "https://www.ornl.gov/"
 
 [[organizations]]
+slug = "prophesee"
+name = "Prophesee"
+kind = "company"
+aliases = ["Chronocam"]
+website = "https://www.prophesee.ai/"
+linkedin = "https://www.linkedin.com/company/chronocam"
+twitter = "https://x.com/Prophesee_ai"
+
+[[organizations]]
 slug = "pulp-platform"
 name = "PULP Platform (ETH Zurich & University of Bologna)"
 kind = "research-lab"
