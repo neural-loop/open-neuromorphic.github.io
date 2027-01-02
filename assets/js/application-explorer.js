@@ -108,7 +108,7 @@ const initFramingTabs = (article) => {
 
   const shortLabels = {
     'Core Value Proposition': 'Core Value',
-    'Architectural Boundaries & System-Level Caveats': 'Architectural Boundaries',
+    'Architectural Families, Substrates & Boundaries': 'Substrates & Boundaries',
     'Hardware & Open-Ecosystem Landscape (as of January 2027)': 'Hardware Landscape (Jan 2027)',
     'Maturity Signals & Open-License Reference Policy': 'Maturity & Open Licenses',
   };

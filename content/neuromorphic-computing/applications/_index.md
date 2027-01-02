@@ -2,7 +2,7 @@
 title: "Neuromorphic Computing Applications Guide"
 meta_title: "Neuromorphic Computing Applications: 24 Use Cases, Pilots & Verticals"
 date: 2026-12-28
-lastmod: 2027-01-01
+lastmod: 2027-01-02
 description: "Explore 24 real-world neuromorphic computing applications and use cases across biomedical implants, event vision, edge audio and IoT, robotics, space, brain simulation, scientific computing, and cybersecurity, with maturity signals and 138 verified open-licensed and public sources."
 type: "neuromorphic-applications"
 cascade:
@@ -16,7 +16,7 @@ author:
   - "justin-riddiough"
 maintainers:
   - "justin-riddiough"
-executive_summary: "This living reference maps 24 real-world application verticals across 6 domain clusters, leading with biomedical bioelectronics, event sensors, and micropower edge devices through robotics, space, brain-scale science, industrial infrastructure, and cybersecurity. Every cited academic paper carries a verified permissive open license (CC BY, CC BY-SA, or CC0), with explicit flags separating core spiking hardware from adjacent analog, AIMC, and photonic boundaries."
+executive_summary: "This living reference maps 24 real-world application verticals across 6 domain clusters, leading with biomedical bioelectronics, event sensors, and micropower edge devices through robotics, space, brain-scale science, industrial infrastructure, and cybersecurity. Every cited academic paper carries a verified permissive open license (CC BY, CC BY-SA, or CC0), with explicit architectural tags distinguishing event-driven spiking silicon, beyond-CMOS physical substrates (memristive/AIMC, organic bioelectronics, and photonics), and adjacent non-spiking boundaries."
 showTableOfContents: false
 math: false
 glossary_tooltips: true
@@ -45,7 +45,7 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 | 3 | **[Audio, Speech & NLP](#audio-speech-nlp)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Micropower KWS/VAD silicon (Xylo, Pulsar, Akida, AML100), N-DNS speech enhancement benchmarks, SATRN audio tagging | General spiking NLP (sentiment, reasoning, generation) |
 | 4 | **[High-Speed Imaging, Hearables & HCI](#imaging-hearables-hci)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping Sony-Prophesee industrial cameras (uEye EVS, Triton2 EVS), Loihi & SpiNNaker ASL | Sub-mW hearable end-products, commercial smart-eyewear eye tracking (Prophesee-Tobii), microexpression HCI |
 | 5 | **[Consumer Electronics & IoT](#consumer-iot)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping edge audio/radar/anomaly silicon (Pulsar, Xylo, Akida, AML100 via DigiKey; OEM consumer end-products largely undisclosed) | Always-on multi-modal personal edge agents |
-| 6 | **[Neuromorphic Photonics](#neuromorphic-photonics)** | Sensing & Consumer Edge | {{< maturity tier="proto" compact="true" >}} | 10,080 km fiber nonlinearity compensation, all-optical packet-header RC, 60 ns/layer RF-photonic processors | Commercial all-optical telecom transceivers |
+| 6 | **[Ultrafast Optical Signal Processing](#neuromorphic-photonics)** | Sensing & Consumer Edge | {{< maturity tier="proto" compact="true" >}} | 10,080 km fiber nonlinearity compensation, all-optical packet-header RC, 60 ns/layer RF-photonic processors | Commercial all-optical telecom transceivers |
 | 7 | **[Robotics](#robotics)** | Autonomy & Mobility | {{< maturity tier="proto" compact="true" >}} | Loihi peg-in-hole RL & wheelchair-arm online control, ROLLS DVS mobile navigation | Large-scale autonomous swarm coordination |
 | 8 | **[Space & Aerospace](#space-aerospace)** | Autonomy & Mobility | {{< maturity tier="deployed-proto" compact="true" >}} | Experimental ISS event-camera flight (Falcon Neuro, 2022–2024), ground SSA (EBSSA), Loihi 2 SatCom benchmarking | Operational orbital debris & proximity-navigation payloads (AstrAware), deep-space rad-hard neuromorphic chips |
 | 9 | **[Automotive & AV](#automotive-av)** | Autonomy & Mobility | {{< maturity tier="proto" compact="true" >}} | Event-based DMS (Spiking-DD), spiking FMCW radar (KI-ASIC), POLYN VibroSense engineering TPMS samples (2026) | ISO 26262-certified primary autonomous driving control stacks |
@@ -67,7 +67,7 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 
 {{% /application-explorer %}}
 
-## How to Read This Guide: Advantages, Boundaries & Hardware Landscape {#how-to-read}
+## How to Read This Guide: Advantages, Substrates & Hardware Landscape {#how-to-read}
 
 This reference informs Open Neuromorphic's [Content Taxonomy Initiative](/blog/charting-the-path-forward/) alongside our companion [Research Landscape of Neuromorphic Science](/blog/research-landscape-neuromorphic-science/).
 
@@ -79,18 +79,22 @@ This reference informs Open Neuromorphic's [Content Taxonomy Initiative](/blog/c
 - **Ultra-low latency (µs–ms electronic; sub-ns photonic):** Event-driven electronic pipelines deliver microsecond-to-millisecond response times (and sub-nanosecond propagation in photonic neuromorphics), compared to tens of milliseconds in frame-based, clocked pipelines.[^christensen2022][^elsrouji2022]
 - **Small size, weight, and power (SWaP):** Enables continuous, on-device intelligence and local adaptation inside implants, wearables, micro-drones, satellites, and deeply embedded edge sensors without cloud dependency.[^christensen2022]
 
-### Architectural Boundaries & System-Level Caveats
+### Architectural Families, Substrates & Boundaries
 
-Because "neuromorphic" is used loosely across industry and academia, this guide flags four boundary categories relative to the two core spiking families:[^christensen2022][^chakrabartty2026]
+Following the Three Dimensions (*Computational Principle*, *Physical Substrate*, and *Biological Relationship*) in our [Research Landscape of Neuromorphic Science](/blog/research-landscape-neuromorphic-science/), "neuromorphic" spans multiple physical substrates and computational principles.[^christensen2022][^chakrabartty2026] To keep energy, latency, and maturity comparisons apples-to-apples, this guide tags six hardware families across three tiers:
 
-| Architectural Family | Compute Mechanism | Representative Hardware | How Flagged in Guide |
+| Architectural Family | Compute Mechanism | Representative Hardware | Tier & Guide Tag |
 |---|---|---|---|
-| **Digital Spiking & Event-Driven Processors** | Event-driven discrete spikes (or sparse event-based activations) in digital logic; co-located memory | [Intel Loihi](/neuromorphic-computing/hardware/loihi-intel/) / [Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/), [SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/), [IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/), [BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/) *(also runs quantized event-based CNNs)*, [SynSense Speck](/neuromorphic-computing/hardware/speck-synsense/) / [Xylo](/neuromorphic-computing/hardware/xylo-synsense/), [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/) | Core digital spiking baseline |
-| **Mixed-Signal & Analog Spiking** | Continuous-time subthreshold transistor physics & analog spiking neurons | [DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/), [BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/), [ROLLS](/neuromorphic-computing/hardware/rolls-ini/) | Core analog/mixed-signal spiking baseline |
-| **Analog (Non-Spiking) Signal-Domain ML** | Continuous-time analog neural/ML signal processing without discrete spikes | POLYN NASP, Aspinity AML100 | Flagged as *analog non-spiking boundary* |
-| **Analog In-Memory Computing (AIMC)** | Non-volatile or electrochemical crossbars (RRAM, PCM, ferroelectric, OECTs) | OxRAM/memristor crossbars, cv-OECT arrays, FeFET compute-in-memory | Flagged as *AIMC / memristive / reservoir boundary* |
-| **Neuromorphic Photonics** | Optical waveguides, lasers, and nonlinear photonic reservoirs | WDM silicon photonics, MAFT-ONN, SpikeHERO optical-electrical chips | Flagged as *photonic boundary* |
-| **Non-Spiking Near-Memory Chips** | Clocked or frame-based brain-inspired near-memory inference | [IBM NorthPole](/neuromorphic-computing/hardware/northpole-ibm/) | Flagged as *non-spiking brain-inspired boundary* |
+| **Digital Spiking & Event-Driven Processors** | Event-driven discrete spikes (or sparse event-based activations) in digital logic; co-located memory | [Intel Loihi](/neuromorphic-computing/hardware/loihi-intel/) / [Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/), [SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/), [IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/), [BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/) *(also runs quantized event-based CNNs)*, [SynSense Speck](/neuromorphic-computing/hardware/speck-synsense/) / [Xylo](/neuromorphic-computing/hardware/xylo-synsense/), [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/) | **Tier 1:** Spiking & event-driven silicon |
+| **Mixed-Signal & Analog Spiking** | Continuous-time subthreshold transistor physics & analog spiking neurons | [DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/), [BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/), [ROLLS](/neuromorphic-computing/hardware/rolls-ini/) | **Tier 1:** Analog/mixed-signal spiking silicon |
+| **In-Memory, Memristive & Organic Substrates (AIMC / OECT)** | Non-volatile or electrochemical crossbars and reservoirs (RRAM, PCM, FeFET, OECTs) | OxRAM/memristor crossbars, cv-OECT arrays, FeFET compute-in-memory | **Tier 2:** Beyond-CMOS physical substrate *(flagged as AIMC ANN boundary when executing standard dense non-spiking ANNs)* |
+| **Neuromorphic Photonics** | Optical waveguides, lasers, and nonlinear photonic reservoirs | WDM silicon photonics, MAFT-ONN, SpikeHERO optical-electrical chips | **Tier 2:** Beyond-CMOS optical substrate *(flagged where executing non-spiking analog optical DNNs)* |
+| **Analog (Non-Spiking) Signal-Domain ML** | Continuous-time analog neural/ML signal processing without discrete spikes | POLYN NASP, Aspinity AML100 | **Tier 3:** *Analog non-spiking boundary* |
+| **Non-Spiking Near-Memory Chips** | Clocked or frame-based brain-inspired near-memory inference | [IBM NorthPole](/neuromorphic-computing/hardware/northpole-ibm/) | **Tier 3:** *Non-spiking brain-inspired boundary* |
+
+{{% callout variant="taxonomy" title="From Research Landscape to Field Pilots: The Deployment Funnel" %}}
+Our companion [Research Landscape of Neuromorphic Science](/blog/research-landscape-neuromorphic-science/) maps seven foundational disciplines across theoretical paradigms (including predictive coding, active inference, vector symbolic architectures / HDC, oscillatory networks, and neural cellular automata) and emerging materials (spintronics, nanowire meshes, and mechanical metamaterials). Because this guide tracks concrete vertical benchmarks, hardware prototypes, and field pilots, coverage concentrates where physical systems have crossed into domain testing today: event-driven spiking CMOS, asynchronous event sensors, memristive and organic bioelectronic substrates, and photonics. Upstream cognitive algorithms and early material platforms remain active research frontiers primarily evaluated on foundational tasks rather than vertical deployments.
+{{% /callout %}}
 
 {{% callout variant="caveat" title="System-Level Caveat: The Analog Front-End (AFE) & ADC Energy Floor" %}}
 Reducing a digital SNN classifier's energy by 100x can yield modest total-system gains if conventional front-end amplification, analog-to-digital conversion (ADC), and wireless telemetry dominate the power budget. The largest real-world efficiency wins come from *in-sensor* or *near-sensor* co-design: event cameras, delta/Send-on-Delta encoding, and analog spiking front-ends.
@@ -128,6 +132,7 @@ Compare specifications across documented commercial and academic chips in the [N
   - **[SpiNNaker / SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/) clusters:** Commercialized by Sparxity (formerly SpiNNcloud), with multi-board systems deployed at Sandia National Laboratories (NERL Braunfels, ~175M neurons), UTSA (THOR, >393M neurons), and Jülich Supercomputing Centre (JUBIS / ESAB, 656,640 cores, Oct 2026).
   - **[BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/):** Heidelberg/EBRAINS mixed-signal analog platform running at ~1,000x biological real time.
   - **[IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/) / [NorthPole](/neuromorphic-computing/hardware/northpole-ibm/):** Foundational digital spiking and non-spiking near-memory inference architectures.
+- **Open-source RTL & FPGA neuromorphic platforms:** Openly licensed designs including [ODIN](/neuromorphic-computing/hardware/odin-frenkel/), [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/), [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/), and [ModNEF](/neuromorphic-computing/hardware/modnef/) enable inspectable prototyping and RISC-V-coupled experimentation without proprietary barriers or ASIC tape-out costs.[^christensen2022]
 
 ### Maturity Signals & Open-License Reference Policy
 
@@ -150,7 +155,7 @@ Every academic paper cited in [Selected References](#references) carries a verif
 Biological neural, cardiac, and tactile signals are inherently sparse, temporal, noisy, and constrained by extreme thermal and battery budgets inside wearables and implants, making bioelectronics a particularly well-matched applied frontier for neuromorphic engineering.
 
 <!-- FIGURE BRIEF (Figure 4 - Closed-Loop Neuromorphic Bioelectronics & Sensory Restoration):
-[FIGURE BRIEF — Figure 4: Part II — Closed-Loop Neuromorphic Bioelectronics & Prosthetics]
+[FIGURE BRIEF — Figure 4: Part I — Closed-Loop Neuromorphic Bioelectronics & Prosthetics]
 Layout: Circular closed-loop schematic centered on human biosignals (16:9).
 Left (Sparse Biosensing): Scalp EEG / iEEG, STN LFP (13-35 Hz beta), ECG/PPG waveforms, multi-electrode neural spikes, and tactile/thermal e-skin receptors.
 Top (Low-Power Edge Processing): Time-domain dLIF / DYNAP-SE silicon, Loihi 2 NSS & OxRAM spike sorters, AER pulse compression (200-50,000x spike-selective), and flexible cv-OECT cardiac reservoir arrays.
@@ -246,7 +251,7 @@ One of the most extensively benchmarked biomedical SNN applications.
 {{< maturity tier="proto" compact="true" >}}
 
 - **BioSpike-Net (ECG + PPG event-driven SNN):** Combines a mechanoreceptor-inspired Sensory-Adaptive Spike Encoder (SASE), adaptive-threshold LIF neurons, lateral-inhibition spiking convolutions, and novelty-gated temporal attention. Achieved 97.6 ± 0.3% accuracy (95.8 ± 0.4% macro-F1) on MIT-BIH 5-class arrhythmia classification and 0.982 ROC-AUC on PPG atrial-fibrillation detection, requiring an *estimated* 6.4 µJ per inference (~27x below a Transformer baseline, mean activation density <0.10 spikes/neuron/step).[^ding2026]
-- **Multimodal cv-OECT cardiac reservoir computing *(non-spiking organic reservoir-computing boundary)*:** Reconfigurable crystalline-amorphous vertical organic electrochemical transistors (cv-OECTs) operate either as volatile physiological receptors or as 10-bit non-volatile synapses; a calibrated 156×5 cv-OECT reservoir computing array demonstrated real-time cardiac arrhythmia diagnosis in flexible, bio-compatible hardware.[^wang2023]
+- **Multimodal cv-OECT cardiac reservoir computing *(organic OECT reservoir-computing substrate; non-spiking)*:** Reconfigurable crystalline-amorphous vertical organic electrochemical transistors (cv-OECTs) operate either as volatile physiological receptors or as 10-bit non-volatile synapses; a calibrated 156×5 cv-OECT reservoir computing array demonstrated real-time cardiac arrhythmia diagnosis in flexible, bio-compatible hardware.[^wang2023]
 - **Stretchable OECT wearables:** Topical reviews of stretchable neuromorphic electronics highlight skin-conformable OECT arrays for wearable bioelectronic sensing and cardiac activation wavefront monitoring.[^fu2026]
 - **Drift & AFE/ADC caveats:** Wearable cardiac SNN reviews highlight accuracy degradation on MIT-BIH under resistive-memory drift and the AFE/ADC power floor.[^mdpi2026cardiac]
 
@@ -279,7 +284,7 @@ Literature searches in psychiatry frequently return false positives where *"neur
 Four of these five verticals represent the closest commercial entry points for neuromorphic engineering (with photonics pursuing longer-horizon telecom and RF links): asynchronous sensors eliminate redundant data capture at the physical transducer, while sub-milliwatt edge chips deliver always-on audio, vision, and optical processing directly on device.
 
 <!-- FIGURE BRIEF (Figure 3 - Event Vision, Micropower Cochleas & Photonic Equalization):
-[FIGURE BRIEF — Figure 3: Part I — Sensing, Audio & Ultrafast Optical Signal Processing]
+[FIGURE BRIEF — Figure 3: Part II — Sensing, Audio & Ultrafast Optical Signal Processing]
 Layout: Three-panel technical strip (16:9).
 Panel A (Event Vision / DVS): Asynchronous polarity spikes (+1/-1) tracking fast motion with >120 dB HDR and zero motion blur, feeding SpELL eye-tracking & Event2Audio laser-vibration recovery.
 Panel B (Micropower Audio): Streamable Mel-to-spike encoder feeding 64K-68K parameter SNN / Xylo / Pulsar / AML100 core (<500 µW) for always-on KWS and VAD without cloud streaming.
@@ -386,11 +391,13 @@ Consumer and IoT deployments pull directly from the enabling silicon and benchma
 - **AR/VR smart glasses:** Event-based eye tracking on Speck ([Section 2.2](#eye-pupil-tracking))[^simpsi2026spell] and the Prophesee-Tobii eyewear collaboration ([Section 4.3](#smart-eyewear-hci)).[^visionvendors2026]
 - **Smart home & IoT presence sensing:** Always-on local event-based anomaly and radar presence detection (including vendor-reported 600 µW radar-based presence detection on Pulsar) without continuous video streaming.[^edgechips2026]
 
-### 6. Neuromorphic Photonics & Ultrafast Optical Signal Processing {#neuromorphic-photonics}
+### 6. Ultrafast Optical Signal Processing {#neuromorphic-photonics}
 
 {{< vertical-meta maturity="proto" cluster="Sensing & Consumer Edge" drivers="Sub-nanosecond optical latency, multi-tens-of-GHz bandwidth, avoiding O-E-O bottlenecks" substrates="Silicon Photonics; Photonic Reservoir Computing; RF-Photonic DNN" >}}
 
-{{% callout variant="boundary" title="Architectural Boundary: Optical Neuromorphic Hardware" %}}
+Like Event-Based Sensing ([Section 2](#event-based-sensing)), **neuromorphic photonics** acts as a cross-cutting physical substrate enabling ultrafast wave-domain signal processing, with downstream workloads connecting directly to 5G/6G optical telecom ([Section 17.2](#telecommunications)) and wideband RF spectrum processing ([Section 21.2](#defense-cybersecurity)).
+
+{{% callout variant="boundary" title="Physical Substrate Note: Optical vs. Electronic Neuromorphic Hardware" %}}
 Photonic neuromorphic architectures use light rather than electrons to achieve **sub-nanosecond latency**, **multi-tens-of-GHz modulation bandwidth**, and ultrafast parallel linear/nonlinear operations, making them architecturally distinct from electronic spiking neural networks.[^elsrouji2022]
 {{% /callout %}}
 
@@ -551,7 +558,7 @@ Subsea and littoral environments impose severe battery, acoustic-clutter, and op
 A major post-2022 shift expanded neuromorphic engineering far beyond sensory perception into whole-connectome neuroscience, sparse PDE solving, combinatorial optimization, collider triggers, radio astronomy, and quantum/cryogenic control.
 
 <!-- FIGURE BRIEF (Figure 8 - Non-Cognitive Science, Collider Triggers & Brain-Scale Systems):
-[FIGURE BRIEF — Figure 8: Part VI — Scientific, Mathematical & Brain-Scale Computing]
+[FIGURE BRIEF — Figure 8: Part IV — Scientific, Mathematical & Brain-Scale Computing]
 Layout: Three-panel scientific visualization (16:9).
 Panel A (PDEs & Optimization): Sparse Finite Element Method (FEM) mesh mapped onto cortical-inspired Loihi 2 spiking populations solving the Poisson PDE, paired with physical QUBO/Ising annealing.
 Panel B (Extreme-Rate Physics): CERN HL-LHC trigger filtering reducing 40 MHz raw rate to <75 kHz (MP-AIMC + smart-pixel SNNs) alongside Xylo 2 100 mW instrument-scaled radio-telescope RFI flagging.
@@ -605,7 +612,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 - **Digital spiking QUBO solvers:** Quadratic Unconstrained Binary Optimization (QUBO) on Intel Loihi 2 yields feasible solutions in ~1 ms, up to 37x energy efficiency vs. CPU baselines.[^pierro2024]
 - **Constraint satisfaction:** Explored via stochastic spiking networks on SpiNNaker.[^fonsecaguerra2017]
-- **Thermodynamic & device-intrinsic annealers *(non-spiking analog/CIM boundary)*:** Weight annealing in memristive Hopfield networks,[^fahimi2021] quantum-inspired parallel annealing in analog memristor crossbars,[^jiang2023mem] and ferroelectric compute-in-memory annealers[^yin2024fe] execute stochastic combinatorial optimization directly in physical device dynamics.
+- **Thermodynamic & device-intrinsic annealers *(memristive & FeFET compute-in-memory physical annealing substrate; non-spiking)*:** Weight annealing in memristive Hopfield networks,[^fahimi2021] quantum-inspired parallel annealing in analog memristor crossbars,[^jiang2023mem] and ferroelectric compute-in-memory annealers[^yin2024fe] execute stochastic combinatorial optimization directly in physical device dynamics.
 - **Neuromorphic Quadratic Programming for MPC:** Solving convex quadratic programs on neuromorphic hardware for fast, low-power Model Predictive Control (MPC) in robotics.[^mangalore2024]
 
 #### 12.3 Graph Analytics & Random Walks
@@ -616,7 +623,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 ### 13. Large-Scale AI, Data Centers & Scientific Computing {#large-scale-ai-hpc}
 
-{{< vertical-meta maturity="proto-early" cluster="Science, Math & Brain-Scale" drivers="AI electricity/water footprint, MatMul-free sparsity, 40 MHz collider trigger rates" substrates="Digital SNN; Mixed-Precision AIMC (boundary); Heterogeneous HPC" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
+{{< vertical-meta maturity="proto-early" cluster="Science, Math & Brain-Scale" drivers="AI electricity/water footprint, MatMul-free sparsity, 40 MHz collider trigger rates" substrates="Digital SNN; Mixed-Precision AIMC (non-spiking ANN boundary); Heterogeneous HPC" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
 
 #### 13.1 Energy-Efficient LLM Inference {#llm-inference}
 
@@ -636,7 +643,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 {{< maturity tier="proto-early" compact="true" >}}
 
 - **U.S. DOE ASCR Science Roadmap:** The *2024 ASCR Workshop on Neuromorphic Computing for Science* report (Sept 2024)[^doe2024ascr] outlines a national strategy targeting beyond-exascale scientific simulation, sparse numerical algorithms, and intelligent laboratory agents.
-- **High-Energy Physics: MP-AIMC trigger benchmark *(AIMC boundary)*:** Mixed-precision Analog In-Memory Computing (MP-AIMC) running anomaly-detection ANNs reduced the simulated LHC trigger rate from 40 MHz down to <75 kHz at *modeled/estimated* performance up to 10x lower latency and 1,000x lower energy compared to measured CPU/GPU baselines.[^aplml2023]
+- **High-Energy Physics: MP-AIMC trigger benchmark *(AIMC non-spiking ANN boundary)*:** Mixed-precision Analog In-Memory Computing (MP-AIMC) running anomaly-detection ANNs reduced the simulated LHC trigger rate from 40 MHz down to <75 kHz at *modeled/estimated* performance up to 10x lower latency and 1,000x lower energy compared to measured CPU/GPU baselines.[^aplml2023]
 - **High-Energy Physics: True spiking collider filters:** Evolutionary spiking neural networks designed for HL-LHC smart-pixel on-sensor filtering achieve ~91% signal efficiency with roughly half the parameters of a comparable deep neural network for transverse-momentum particle track rejection.[^kulkarni2023hep]
 - **Climate & weather modeling:** Exploratory SNN research investigates low-energy climate-pattern emulation *(distinct from standard deep-learning weather models such as NeuralGCM and Aurora)*.
 
@@ -655,7 +662,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 {{< maturity tier="proto-early" compact="true" >}}
 
-- **Quantum many-body physics *(AIMC boundary)*:** Analog in-memory computing architectures benchmarked for evaluating 2D quantum many-body ground states via neural-network wavefunctions.[^aplml2023]
+- **Quantum many-body physics *(AIMC non-spiking ANN boundary)*:** Analog in-memory computing architectures benchmarked for evaluating 2D quantum many-body ground states via neural-network wavefunctions.[^aplml2023]
 - **Quantum neuromorphic & reservoir computing:** Coherently coupled quantum oscillators,[^dudas2023qrc] experimental circuit-QED superconducting-resonator quantum reservoirs (read out via an ancilla qubit),[^carles2026qrc] and noisy/memory-augmented quantum reservoir architectures[^burgess2025qrc][^ercim2026] harness quantum Hilbert-space dynamics for temporal signal processing.
 - **Cryogenic & superconducting spiking hardware:** Josephson-junction Single Flux Quantum (SFQ) synaptic weighting circuits[^schneider2020sfq] and bio-inspired superconducting spiking neurons operating at picosecond, attojoule energy scales[^schegolev2023jj] are researched for ultra-low-dissipation control and readout directly inside cryogenic dilution refrigerators.
 
@@ -664,7 +671,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 Continuous monitoring across factories, power grids, telecom networks, urban corridors, bridges, seismic arrays, and ecosystems generates relentless time-series streams that are overwhelmingly idle between rare anomalies.
 
 <!-- FIGURE BRIEF (Figure 6 - Distributed Always-On Physical Infrastructure & Environmental Sensing):
-[FIGURE BRIEF — Figure 6: Part IV — Always-On Industrial, Grid & Environmental Monitoring]
+[FIGURE BRIEF — Figure 6: Part V — Always-On Industrial, Grid & Environmental Monitoring]
 Layout: Horizontal sensor-to-edge-node schematic (16:9).
 Five connected infrastructure lanes showing sparse wake-on-anomaly pipelines:
   1. Factory & Rotating Assets: Vibration/acoustic anomaly wake-up (DYNAP-SE, Pulsar, AML100) + CNI high-speed defect inspection.
@@ -796,7 +803,7 @@ While smart-city infrastructure is frequently cited as a long-term target for ev
 High-stakes threat detection, physical-layer cryptography, radiological monitoring, and streaming fraud detection share a common constraint: spotting rare, adversarial anomalies in real time under strict power, privacy, or explainability budgets.
 
 <!-- FIGURE BRIEF (Figure 7 - Neuromorphic Threat Detection, Hardware Trust & Hazard Sensing):
-[FIGURE BRIEF — Figure 7: Part V — Defense, Hardware Security, Radiological & Financial Anomaly Detection]
+[FIGURE BRIEF — Figure 7: Part VI — Defense, Hardware Security, Radiological & Financial Anomaly Detection]
 Layout: Two-by-two quadrant schematic (16:9).
 Q1 (Defense & Cyber): Lifelong-learning SNN IDS (UNSW-NB15), EvAn event surveillance, and 60 ns/layer RF-photonic modulation classification.
 Q2 (Hardware Roots of Trust vs. Threats): Left — Photosensing SnTe memristor PUFs & diffusive-memristor TRNGs; Right — Hardware-verified DVS adversarial perturbations, voltage fault injection, and SCANN analog side-channel extraction.
@@ -840,7 +847,7 @@ Suggested Alt Text: Four-quadrant diagram showing neuromorphic cybersecurity and
 {{< maturity tier="proto" compact="true" >}}
 
 - **Diffusive-memristor TRNGs:** Intrinsic nanoscale conductance stochasticity in diffusive memristors acts as a low-power physical true random number generator (TRNG) for edge cryptographic roots of trust.[^jiang2017]
-- **Optoelectronic photosensing memristor PUFs *(AIMC / memristive boundary)*:** Intrinsically random SnTe memristor arrays unify optical physical unclonable function (PUF) key generation for image encryption with neuromorphic visual recognition in a single device substrate.[^xu2026puf]
+- **Optoelectronic photosensing memristor PUFs *(optoelectronic memristive AIMC substrate)*:** Intrinsically random SnTe memristor arrays unify optical physical unclonable function (PUF) key generation for image encryption with neuromorphic visual recognition in a single device substrate.[^xu2026puf]
 
 #### 22.2 Neuromorphic-Specific Adversarial, Fault-Injection & Side-Channel Threats
 
@@ -860,7 +867,7 @@ As neuromorphic silicon enters edge and safety-critical deployment, dedicated ha
 
 {{< maturity tier="proto" compact="true" >}}
 
-- **Memristor crossbars + Locally Competitive Algorithm (LCA) *(AIMC/memristive boundary)*:** Comparative architectural evaluations identify memristor cross-point arrays running sparse-coding LCA models as a leading hardware candidate for low-power portable radionuclide identification at ports, airports, and borders.[^pmcrad2024]
+- **Memristor crossbars + Locally Competitive Algorithm (LCA) *(memristive AIMC crossbar + sparse-coding LCA substrate)*:** Comparative architectural evaluations identify memristor cross-point arrays running sparse-coding LCA models as a leading hardware candidate for low-power portable radionuclide identification at ports, airports, and borders.[^pmcrad2024]
 - **ORNL embedded neuromorphic radiation detectors:** Oak Ridge National Laboratory's DOE-funded neuromorphic radiation detector program (PD3Ra) developed ultra-low-power, compact spiking neural networks for real-time gamma-ray anomaly detection on embedded edge hardware while idling between photon events.[^ghawaly2024osti]
 
 #### 23.2 Critical Infrastructure & Nuclear Physics Crossovers
@@ -896,7 +903,7 @@ Commercial deployments in BFSI remain largely proposed or proprietary; however, 
 {{% callout variant="boundary" title="Adjacent Paradigm Outside the 24 Engineered Verticals: Living Biohybrid Wetware" %}}
 Commercial platforms interfacing living biological neurons with silicon microelectrode arrays—spanning **planar living neuronal cultures** (such as Cortical Labs' CL1, launched March 2025 with ~800,000 planar cultured neurons evolving from *DishBrain*)[^corticallabs2026] and **3D human brain organoids / neurospheres** (such as FinalSpark's Neuroplatform, hosting 16 forebrain organoids across four MEAs)[^jordan2024neuroplatform]—represent an adjacent **biohybrid / wetware** paradigm explored for pharmaceutical screening, neurotoxicity assays, and closed-loop learning.
 
-While frequently grouped with neuromorphics in popular media, biohybrid wetware relies on living biological cells rather than engineered silicon, memristive, organic, or photonic substrates, and is intentionally tracked outside the core 24 engineered neuromorphic verticals above.
+While frequently grouped with neuromorphics in popular media, biohybrid wetware relies on living biological cells rather than engineered silicon, memristive, organic, or photonic substrates (corresponding to the *biologically integrated* dimension in [The Research Landscape of Neuromorphic Science](/blog/research-landscape-neuromorphic-science/)), and is intentionally tracked outside the core 24 engineered neuromorphic verticals above.
 {{% /callout %}}
 
 ## Explore Open Neuromorphic Resources {#explore-resources}
