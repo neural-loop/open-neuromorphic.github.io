@@ -40,7 +40,7 @@ software_tags:
 - rockpool
 ---
 
-The DYNAP-SE2 is a mixed-signal neuromorphic processor chip manufactured using 180nm CMOS technology. It occupies a 98mm² silicon area and contains 1,024 leaky integrate-and-fire spiking neuron circuits (four 256-neuron cores), along with 64k reconfigurable synapses ([Richter et al., 2024](https://doi.org/10.1088/2634-4386/ad1cd7)). The chip's architecture supports real-time emulation of neural and synaptic dynamics for processing event-based sensory data.
+The DYNAP-SE2 is a mixed-signal neuromorphic processor chip manufactured using 180nm CMOS technology. It occupies a 98mm² silicon area and contains 1,024 leaky integrate-and-fire spiking neuron circuits (four 256-neuron cores), along with 64k reconfigurable synapses ([Richter et al., 2024](https://doi.org/10.1088/2634-4386/ad1cd7)). The chip's architecture supports real-time emulation of neural and synaptic dynamics for processing event-based sensory data. It succeeds INI's earlier DYNAP-SE (DYNAP-SE1) mixed-signal processor used in clinical intracranial EEG biomarker ([Medicine & Healthcare](/neuromorphic-computing/applications/#medicine-healthcare)) and online vibration anomaly ([Industrial & Manufacturing](/neuromorphic-computing/applications/#industrial-manufacturing)) hardware prototypes.
 
 ### Recurrent Network Primitives
 
