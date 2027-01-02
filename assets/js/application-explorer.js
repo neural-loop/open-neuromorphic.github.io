@@ -325,6 +325,29 @@ const initVerticalPanels = (article) => {
       }
     }
 
+    Array.from(body.querySelectorAll('h4, h5')).forEach((subH) => {
+      const next = subH.nextElementSibling;
+      if (!next) return;
+      let pillEl = null;
+      let removeHost = null;
+      if (next.classList.contains('maturity-pill')) {
+        pillEl = next;
+      } else if (next.tagName === 'P') {
+        const onlyChild = next.children.length === 1 ? next.firstElementChild : null;
+        if (onlyChild && onlyChild.classList.contains('maturity-pill') && next.textContent.trim() === onlyChild.textContent.trim()) {
+          pillEl = onlyChild;
+          removeHost = next;
+        }
+      }
+      if (!pillEl) return;
+      const row = document.createElement('div');
+      row.className = 'vertical-subheading-row';
+      subH.before(row);
+      row.appendChild(subH);
+      row.appendChild(pillEl);
+      if (removeHost) removeHost.remove();
+    });
+
     panel.appendChild(body);
 
     const metaText = metaCard ? metaCard.textContent.toLowerCase() : '';

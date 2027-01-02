@@ -1907,6 +1907,19 @@ dialog.shorts-lightbox::backdrop {
     }
   }
 
+  .vertical-subheading-row {
+    @apply flex flex-wrap items-center gap-x-2.5 gap-y-1.5 mt-6 mb-2.5;
+
+    > h4,
+    > h5 {
+      @apply m-0;
+    }
+
+    > .maturity-pill {
+      @apply shrink-0;
+    }
+  }
+
   .refs-filter-bar {
     @apply flex flex-col sm:flex-row sm:items-center gap-2 my-4;
   }
