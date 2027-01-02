@@ -18,6 +18,12 @@ const getHeaderOffset = () => {
 
 const smoothScrollTo = (target, hash) => {
   if (!target) return;
+  const hiddenPanel = target.closest('.apps-framing-tabs__panel[hidden]');
+  if (hiddenPanel) {
+    const tabId = hiddenPanel.getAttribute('aria-labelledby');
+    const tabBtn = tabId ? document.getElementById(tabId) : null;
+    if (tabBtn) tabBtn.click();
+  }
   const scrollTarget = (target.matches('h2.part-banner__title, h3.vertical-panel__title')
     ? target.closest('.part-banner, .vertical-panel')
     : null) || target;
