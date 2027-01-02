@@ -59,16 +59,27 @@ const findById = (root, id) => {
 
 const formatSubnavLabel = (rawText) => {
   const clean = rawText.trim();
-  if (clean.length <= 40) return clean;
-  const colonIdx = clean.indexOf(':');
-  if (colonIdx > 4 && colonIdx <= 44) {
-    return clean.slice(0, colonIdx).trim();
+  const numMatch = clean.match(/^(\d+\.\d+)\s+(.*)$/);
+  const prefix = numMatch ? `${numMatch[1]} ` : '';
+  const body = numMatch ? numMatch[2] : clean;
+  if (clean.length <= 44) return clean;
+  const colonIdx = body.indexOf(':');
+  if (colonIdx > 4 && colonIdx <= 40) {
+    return `${prefix}${body.slice(0, colonIdx).trim()}`;
   }
-  const parenIdx = clean.indexOf('(');
-  if (parenIdx > 8 && parenIdx <= 40) {
-    return clean.slice(0, parenIdx).trim();
+  const parenIdx = body.indexOf('(');
+  if (parenIdx > 8 && parenIdx <= 38) {
+    return `${prefix}${body.slice(0, parenIdx).trim()}`;
   }
-  return `${clean.slice(0, 38).trimEnd()}…`;
+  const ampIdx = body.indexOf(' & ');
+  if (ampIdx > 8 && ampIdx <= 36) {
+    return `${prefix}${body.slice(0, ampIdx).trim()}`;
+  }
+  const maxBody = 36;
+  const sliced = body.slice(0, maxBody);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = lastSpace > 12 ? sliced.slice(0, lastSpace) : sliced;
+  return `${prefix}${trimmed.replace(/[,;:\s]+$/, '')}…`;
 };
 
 const initFramingTabs = (article) => {
