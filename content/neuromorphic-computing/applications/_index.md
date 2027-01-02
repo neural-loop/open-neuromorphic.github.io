@@ -86,8 +86,8 @@ Following the Three Dimensions (*Computational Principle*, *Physical Substrate*,
 
 | Architectural Family | Compute Mechanism | Representative Hardware | Tier & Guide Tag |
 |---|---|---|---|
-| **Digital Spiking & Event-Driven Processors** | Event-driven discrete spikes (or sparse event-based activations) in digital logic; co-located memory | [Intel Loihi](/neuromorphic-computing/hardware/loihi-intel/) / [Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/), [SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/), [IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/), [BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/) *(also runs quantized event-based CNNs)*, [SynSense Speck](/neuromorphic-computing/hardware/speck-synsense/) / [Xylo](/neuromorphic-computing/hardware/xylo-synsense/), [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/) | **Tier 1:** Spiking & event-driven silicon |
-| **Mixed-Signal & Analog Spiking** | Continuous-time subthreshold transistor physics & analog spiking neurons | [DYNAP-SE / DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/), [BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/), [ROLLS](/neuromorphic-computing/hardware/rolls-ini/) | **Tier 1:** Analog/mixed-signal spiking silicon |
+| **Digital Spiking & Event-Driven Processors** | Event-driven discrete spikes (or sparse event-based activations) in digital logic; co-located memory | [Intel Loihi](/neuromorphic-computing/hardware/loihi-intel/) / [Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/), [SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/), [IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/), [BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/) *(also runs quantized event-based CNNs)*, [SynSense Speck](/neuromorphic-computing/hardware/speck-synsense/) / [Xylo](/neuromorphic-computing/hardware/xylo-synsense/), [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/); open-RTL/FPGA designs ([ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/), [SNE](/neuromorphic-computing/hardware/sne-pulp/), [YANA](/neuromorphic-computing/hardware/yana-fzi/), [ModNEF](/neuromorphic-computing/hardware/modnef/), [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/)) | **Tier 1:** Spiking & event-driven silicon |
+| **Mixed-Signal & Analog Spiking** | Continuous-time subthreshold transistor physics & analog spiking neurons | [DYNAP-SE / DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/), [BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/), [ROLLS](/neuromorphic-computing/hardware/rolls-ini/) *(plus [Lu.i](/neuromorphic-computing/hardware/lu-i-universitat-heidelberg/) open discrete analog PCB for teaching)* | **Tier 1:** Analog/mixed-signal spiking silicon |
 | **Asynchronous Event Sensors (Vision, Audio, Tactile & Olfactory)** | Pixel-, frequency-, or threshold-driven transducers emitting sparse events (`(x, y, t, p)` or spike trains) only on signal change | DVS / DAVIS, Prophesee-Sony IMX636/IMX637, silicon cochleas, tactile skins, EGOFET olfactory arrays *(plus multi-mode adaptive sensors such as SynSense Aeveon)* | **Tier 1:** Event-driven sensory transducers |
 | **In-Memory, Memristive & Organic Substrates (AIMC / OECT)** | Non-volatile or electrochemical crossbars and reservoirs (RRAM, PCM, FeFET, OECTs) | OxRAM/memristor crossbars, cv-OECT arrays, FeFET compute-in-memory | **Tier 2:** Beyond-CMOS physical substrate *(flagged as AIMC ANN boundary when executing standard dense non-spiking ANNs)* |
 | **Neuromorphic Photonics** | Optical waveguides, lasers, and nonlinear photonic reservoirs | WDM silicon photonics, MAFT-ONN, SpikeHERO optical-electrical chips | **Tier 2:** Beyond-CMOS optical substrate *(flagged where executing non-spiking analog optical DNNs)* |
@@ -133,7 +133,14 @@ Compare specifications across documented commercial and academic chips in the [N
   - **[SpiNNaker / SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/) clusters:** Commercialized by Sparxity (formerly SpiNNcloud), with multi-board systems deployed at Sandia National Laboratories (NERL Braunfels, ~175M neurons), UTSA (THOR, >393M neurons), and Jülich Supercomputing Centre (JUBIS / ESAB, 656,640 cores, Oct 2026).
   - **[BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/):** Heidelberg/EBRAINS mixed-signal analog platform running at ~1,000x biological real time.
   - **[IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/) / [NorthPole](/neuromorphic-computing/hardware/northpole-ibm/):** Foundational digital spiking and non-spiking near-memory inference architectures.
-- **Open-source RTL & FPGA neuromorphic platforms:** Openly licensed designs including [ODIN](/neuromorphic-computing/hardware/odin-frenkel/), [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/), [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/), and [ModNEF](/neuromorphic-computing/hardware/modnef/) enable inspectable prototyping and RISC-V-coupled experimentation without proprietary barriers or ASIC tape-out costs.[^christensen2022]
+- **Open-source hardware, FPGA & open-silicon pathways (NDA-free lab access):**[^christensen2022]
+  - **Off-the-shelf FPGA emulators & accelerators (ready to synthesize today):** [ModNEF](/neuromorphic-computing/hardware/modnef/) (`CERN-OHL-S-2.0` VHDL / `GPL-3.0+` Python; Digilent Arty-Z7 20, `snnTorch`/`Tonic`), [YANA](/neuromorphic-computing/hardware/yana-fzi/) (`CERN-OHL-W-2.0` RTL / `EUPL-1.2` software; AMD Kria KR260/KV260, `Norse`/`NIR`), [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) (`CERN-OHL-W-2.0` RTL / `MPL-2.0` Python; Basys3 and Cyclone V static RISP bitstreams), and ORNL's [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/) (`BSD-3-Clause`; Artix-7 FPGA with on-chip STDP and UART observability).
+  - **Open-RTL chips & open-PDK silicon references (no commercial silicon sold; small-FPGA portable or tape-out blueprints):** [ODIN](/neuromorphic-computing/hardware/odin-frenkel/) / [tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/) (`SHL-2.0`/`2.1`), [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (`SHL-2.1`, on-chip `e-prop`), PULP's [SNE](/neuromorphic-computing/hardware/sne-pulp/) (`SHL-0.51`, 22 nm FD-SOI Kraken event-convolution reference), and [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) (`GPL-3.0`, SkyWater 130 nm OpenLane/OpenRAM), alongside open Caravel/ReRAM SoC workflows demonstrated in our [ReRAM Open-Source SoC Hacking Hours](/neuromorphic-computing/hacking-hours/architecting-neuromorphic-soc-reram-open-source-tools/).
+  - **Open-PCB teaching & benchtop neuroscience hardware:** [Spikeling](/neuromorphic-computing/hardware/spikeling-baden-lab/) (`MIT` V1 / `GPL-3.0` continuation; ~£25 microcontroller neuron PCB) and Heidelberg's [Lu.i](/neuromorphic-computing/hardware/lu-i-universitat-heidelberg/) (`CERN-OHL-S-2.0`; ~€3 coin-cell discrete analog LIF PCB).
+
+{{% callout variant="info" title="Lab Access Note: Choosing Between Commercial Kits, Research Clouds & Open Hardware" %}}
+Research groups frequently face NDA gates, allocation queues, or vendor SDK lock-in when evaluating neuromorphic platforms. Open FPGA and RTL designs provide an immediate, inspectable guidepost for NDA-free bring-up, white-box RTL modification, and bit-accurate hardware/software co-design. At the same time, weigh their real experimental boundaries: FPGA prototypes incur higher static power than custom ASICs, most open inference cores train offline (`NeuroCoreX`, `ODIN`, and `ReckOn` are notable on-chip learning exceptions at smaller neuron counts), and several open-RTL tape-outs are architectural references rather than off-the-shelf dev kits.
+{{% /callout %}}
 
 ### Maturity Signals & Open-License Reference Policy
 
@@ -168,7 +175,7 @@ Suggested Alt Text: Circular diagram showing EEG, LFP, ECG, neural spike, and ta
 
 ### 1. Medicine & Healthcare {#medicine-healthcare}
 
-{{< vertical-meta maturity="proto" cluster="Biomedical & Healthcare" drivers="Implantable thermal limits, µJ inference, massive wireless neural-telemetry compression" substrates="Mixed-Signal Analog SNN; Digital SNN; OxRAM/RRAM; Organic OECT" guides="DYNAP-SE / SE2|/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
+{{< vertical-meta maturity="proto" cluster="Biomedical & Healthcare" drivers="Implantable thermal limits, µJ inference, massive wireless neural-telemetry compression" substrates="Mixed-Signal Analog SNN; Digital SNN; OxRAM/RRAM; Organic OECT" guides="DYNAP-SE / SE2|/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/;ModNEF|/neuromorphic-computing/hardware/modnef/;ODIN|/neuromorphic-computing/hardware/odin-frenkel/" >}}
 
 Biomedical engineering spans the deepest catalog of applied neuromorphic prototypes—from intracranial seizure biomarkers to wearable cardiac monitoring and bionic touch.
 
@@ -247,6 +254,8 @@ One of the most extensively benchmarked biomedical SNN applications.
 
 - **Biomimetic retinal spike encoding:** Retinal prostheses incorporate neural computation models to translate visual scenes into artificial spike trains aimed at restoring functional visual perception.[^fncel2022retina]
 
+> **Open-hardware lab prototyping path:** Labs building benchtop biosignal, prosthetic-touch, or sensory-encoding pipelines without access to custom mixed-signal ASICs (`DYNAP-SE`) can prototype modular LIF/SNN back-ends on off-the-shelf FPGAs via [ModNEF](/neuromorphic-computing/hardware/modnef/) (Arty-Z7, `snnTorch`) or small-FPGA crossbars like [ODIN](/neuromorphic-computing/hardware/odin-frenkel/) (keeping in mind that FPGA prototypes validate functional encoding and latency rather than implantable microwatt power budgets).
+
 #### 1.5 Cardiac Monitoring (ECG/PPG) {#cardiac-monitoring}
 
 {{< maturity tier="proto" compact="true" >}}
@@ -297,7 +306,7 @@ Suggested Alt Text: Three-panel diagram illustrating event-based vision spikes, 
 
 ### 2. Novel & Event-Based Sensing (Cross-Cutting Enabling Technology) {#event-based-sensing}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Eliminates redundant frame acquisition and ADC bottlenecks at the sensor; >120 dB dynamic range and microsecond timing" substrates="DVS / DAVIS Event Vision; Silicon Cochlea; Chemosensors / EGOFET" guides="Speck|/neuromorphic-computing/hardware/speck-synsense/;Data Tools|/neuromorphic-computing/software/data-tools/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Eliminates redundant frame acquisition and ADC bottlenecks at the sensor; >120 dB dynamic range and microsecond timing" substrates="DVS / DAVIS Event Vision; Silicon Cochlea; Chemosensors / EGOFET" guides="Speck|/neuromorphic-computing/hardware/speck-synsense/;Data Tools|/neuromorphic-computing/software/data-tools/;SNE (Open RTL)|/neuromorphic-computing/hardware/sne-pulp/;ModNEF|/neuromorphic-computing/hardware/modnef/" >}}
 
 Neuromorphic *sensors* output sparse, asynchronous event streams natively, preventing the ADC/frame-acquisition bottleneck before computing even begins.[^tayarani2021]
 
@@ -309,6 +318,8 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Commercial silicon:** Beyond early iniVation DVXplorer units, stacked Prophesee-Sony IMX636/IMX637 sensors ship in mainstream industrial cameras ([Section 4.1](#imaging-hearables-hci)), while SynSense Aeveon (announced June 2026) is sampling native 1,000 fps multi-mode neuromorphic imaging silicon.[^visionvendors2026]
 - **Optical vibration audio & speech recovery (Event2Audio):** Event cameras capturing laser-illuminated surface micro-vibrations recover intelligible multi-source audio and speech near real time without microphones, eliminating acoustic echo and enabling noisy or underwater sensing.[^cai2025event2audio]
 - **Human-centered analysis & 3D reconstruction:** Dedicated open-access reviews cover event-based face, gaze, gesture, and body analysis,[^adra2025] while neural 3D rendering pipelines combine event streams with Neural Radiance Fields (NeRF) and Event-Enhanced 3D Gaussian Splatting (E2GS) for blur-free novel view synthesis.[^deguchi2024e2gs]
+
+> **Open-RTL event-vision back-ends:** Alongside commercial event-vision silicon (`Speck`, IMX636/637), labs prototyping DVS pipelines without NDAs can examine open-RTL sparse convolutional references such as PULP's [SNE](/neuromorphic-computing/hardware/sne-pulp/) (`SHL-0.51`, 22 nm FD-SOI reference achieving 0.221 pJ/SOP on IBM DVS-Gesture; note ModelSim testbench and no public repo commits since Nov 2022), open-PDK vision silicon like [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) (SkyWater 130 nm / OpenRAM), or deployable FPGA inference stacks like [ModNEF](/neuromorphic-computing/hardware/modnef/) and [YANA](/neuromorphic-computing/hardware/yana-fzi/) (N-MNIST).
 
 #### 2.2 Integrated Wearable Eye & Pupil Tracking {#eye-pupil-tracking}
 
@@ -326,7 +337,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 
 ### 3. Audio, Speech & Natural Language Processing {#audio-speech-nlp}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Sub-mW always-on wake word, local privacy-preserving voice UI, low-latency denoising" substrates="Digital SNN; Analog Non-Spiking ML; Hybrid SNN + MCU" guides="Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Akida|/neuromorphic-computing/hardware/akida-brainchip/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Sub-mW always-on wake word, local privacy-preserving voice UI, low-latency denoising" substrates="Digital SNN; Analog Non-Spiking ML; Hybrid SNN + MCU" guides="Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Akida|/neuromorphic-computing/hardware/akida-brainchip/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/;YANA (FPGA)|/neuromorphic-computing/hardware/yana-fzi/;ReckOn|/neuromorphic-computing/hardware/reckon-frenkel/" >}}
 
 *(Algorithms and benchmarks are mapped below; consumer device form factors are summarized in [Section 5](#consumer-iot) and assistive hearables in [Section 4.2](#hearables-assistive-audio).)*
 
@@ -337,6 +348,8 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Lightweight delay-learned spiking KWS:** Convolutional SNNs combining streamable Mel-to-Spike encoding with learnable synaptic delays achieve 94.37% (GSC-V1), 92.87% (GSC-V2), and 99.10% (Heidelberg Digits) using only 64K–68K parameters.[^li2026kws]
 - **Sub-microwatt clock- and power-gated KWS:** Spike-driven clock- and power-gated SNN classifiers target always-on sub-microwatt IoT keyword spotting and wake-up.[^chundi2021kws]
 - **Commercial edge audio silicon:** Shipping ultra-low-power chips—[SynSense Xylo Audio 2](/neuromorphic-computing/hardware/xylo-synsense/), [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/) (0.5 mW typical; vendor-reported 400 µW for audio scene classification), [BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/), and Aspinity AML100 (<20 µA always-on, *analog non-spiking boundary*)—target always-on wake-word detection and voice activity detection (VAD) without background cloud recording.[^edgechips2026]
+
+> **Open-hardware KWS & spiking audio testbeds:** For labs benchmarking temporal audio without vendor SDK lock-in, [YANA](/neuromorphic-computing/hardware/yana-fzi/) (`CERN-OHL-W-2.0`) runs event-driven inference on AMD Kria KR260/KV260 FPGAs with near-linear sparsity scaling on Spiking Heidelberg Digits (SHD, offline-trained via `Norse`/`NIR`), while [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (`SHL-2.1`, small-FPGA portable) demonstrates on-chip `e-prop` keyword spotting at microwatt ASIC budgets (256-neuron single core).
 
 #### 3.2 Real-Time Speech Enhancement & Noise Suppression {#speech-enhancement}
 
@@ -358,7 +371,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 
 ### 4. Commercial High-Speed Imaging, Hearables & Assistive HCI {#imaging-hearables-hci}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Blur-free high-speed metrology, all-day earbud power budgets, low-latency assistive HCI" substrates="Stacked Event Sensors; Sub-mW Edge Audio Silicon; Digital SNN" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;SpiNNaker2|/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Blur-free high-speed metrology, all-day earbud power budgets, low-latency assistive HCI" substrates="Stacked Event Sensors; Sub-mW Edge Audio Silicon; Digital SNN" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;SpiNNaker2|/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/;ReckOn|/neuromorphic-computing/hardware/reckon-frenkel/;SNE (Open RTL)|/neuromorphic-computing/hardware/sne-pulp/" >}}
 
 #### 4.1 Industrial Machine Vision, Sports Analytics & Computational Photography
 
@@ -382,9 +395,11 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Static ASL recognition on Intel Loihi:** SNNs on [Intel Loihi](/neuromorphic-computing/hardware/loihi-intel/) achieve 99.30% (Alphabet) and 99.03% (Digits) accuracy at 20.64x lower power (4.10x lower energy) than an Intel Neural Compute Stick 2.[^mohammadi2022asl]
 - **Event-based ASL on SpiNNaker:** An end-to-end pipeline pairing a spiking visual-attention (`sVA`) ROI front-end *(validated on Apple M4 MPS at 68.29 ± 6.19 ms)* with a compact SNN classifier deployed on SpiNNaker achieves 92.27% accuracy in simulation and 83.1% on hardware at 3 ms classifier latency and ~0.565 mW *estimated dynamic synaptic power (computed from spike counts, excluding SpiNNaker board idle and baseline service power)*.[^liskova2026asl]
 
+> **Open-RTL gesture recognition benchmarks:** [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (`SHL-2.1`, deployable on small FPGAs) demonstrates on-chip `e-prop` DVS gesture learning without external memory (<50 µW in 28 nm FDSOI; single-core, 256 neurons), complementing [SNE](/neuromorphic-computing/hardware/sne-pulp/) on DVS-Gesture as inspectable open-RTL baselines for HCI gesture experiments.
+
 ### 5. Consumer Electronics, Wearables & IoT {#consumer-iot}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="On-device privacy, multi-day battery life, zero cloud round-trip latency" substrates="Hybrid SNN + MCU; Analog Non-Spiking ML; Event Vision; Organic OECT" guides="Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Akida|/neuromorphic-computing/hardware/akida-brainchip/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="On-device privacy, multi-day battery life, zero cloud round-trip latency" substrates="Hybrid SNN + MCU; Analog Non-Spiking ML; Event Vision; Organic OECT" guides="Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Akida|/neuromorphic-computing/hardware/akida-brainchip/;tinyODIN|/neuromorphic-computing/hardware/tinyodin-frenkel/;TENNLab FPGA|/neuromorphic-computing/hardware/tennlab-fpga/" >}}
 
 Consumer and IoT deployments pull directly from the enabling silicon and benchmarks detailed in Sections 1–4:
 
@@ -392,6 +407,8 @@ Consumer and IoT deployments pull directly from the enabling silicon and benchma
 - **Health wearables:** Event-driven ECG/PPG arrhythmia sensing (BioSpike-Net) and skin-conformable OECT patches ([Section 1.5](#cardiac-monitoring)).[^ding2026][^wang2023]
 - **AR/VR smart glasses:** Event-based eye tracking on Speck ([Section 2.2](#eye-pupil-tracking))[^simpsi2026spell] and the Prophesee-Tobii eyewear collaboration ([Section 4.3](#smart-eyewear-hci)).[^visionvendors2026]
 - **Smart home & IoT presence sensing:** Always-on local event-based anomaly and radar presence detection (including vendor-reported 600 µW radar-based presence detection on Pulsar) without continuous video streaming.[^edgechips2026]
+
+> **Open edge prototyping before custom silicon:** Labs validating always-on IoT classifiers before committing to commercial dev kits or custom tape-outs can prototype compact inference topologies on low-cost FPGAs via [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) (static RISP bitstreams on Basys3/Cyclone V), [ModNEF](/neuromorphic-computing/hardware/modnef/), or stripped-down crossbar baselines like [tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/) (bearing in mind that FPGA static power exceeds sub-milliwatt commercial ASICs).
 
 ### 6. Ultrafast Optical Signal Processing {#neuromorphic-photonics}
 
@@ -425,7 +442,7 @@ Suggested Alt Text: Four-quadrant diagram depicting neuromorphic robotics, orbit
 
 ### 7. Robotics {#robotics}
 
-{{< vertical-meta maturity="proto" cluster="Autonomy & Mobility" drivers="Millisecond sensorimotor loops, tight onboard payload/battery SWaP, online inertia adaptation" substrates="Digital SNN; Mixed-Signal Analog (ROLLS); Event Vision (DVS)" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;ROLLS|/neuromorphic-computing/hardware/rolls-ini/;Nengo|/neuromorphic-computing/software/snn-frameworks/nengo/" >}}
+{{< vertical-meta maturity="proto" cluster="Autonomy & Mobility" drivers="Millisecond sensorimotor loops, tight onboard payload/battery SWaP, online inertia adaptation" substrates="Digital SNN; Mixed-Signal Analog (ROLLS); Event Vision (DVS)" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;ROLLS|/neuromorphic-computing/hardware/rolls-ini/;Nengo|/neuromorphic-computing/software/snn-frameworks/nengo/;YANA (KR260 FPGA)|/neuromorphic-computing/hardware/yana-fzi/;SNE (Open RTL)|/neuromorphic-computing/hardware/sne-pulp/;ReckOn|/neuromorphic-computing/hardware/reckon-frenkel/" >}}
 
 Embodied intelligence is a natural home for neuromorphic hardware because biological sensorimotor loops demand millisecond reaction times under tight onboard weight and battery budgets.[^bartolozzi2022]
 
@@ -445,6 +462,8 @@ Embodied intelligence is a natural home for neuromorphic hardware because biolog
 - **Spiking CPG locomotion:** Central pattern generators (CPGs) deployed on SpiNNaker and Intel Loihi boards control simulated lamprey swimming locomotion.[^angelidis2021]
 - **Neuromorphic signal filtering:** Spike-domain filters process low-latency robot sensor streams.[^garciasebastian2022]
 
+> **Open-RTL & FPGA navigation prototyping:** [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (`SHL-2.1`, small-FPGA portable) demonstrates on-chip `e-prop` cue-accumulation navigation over second-long timescales, while [YANA](/neuromorphic-computing/hardware/yana-fzi/) (`CERN-OHL-W-2.0`) directly targets the **AMD Kria KR260 Robotics Starter Kit**, giving robotics labs an NDA-free FPGA deployment target (inference-only; offline training).
+
 #### 7.3 Drones & UAVs: Vision and Flight Control
 
 {{< maturity tier="proto" compact="true" >}}
@@ -454,6 +473,8 @@ One of the most active end-to-end robotics frontiers.
 - **Event-based UAV perception & control:** Systematic reviews of event-camera UAV systems highlight microsecond visual odometry, agile obstacle avoidance, high-dynamic-range flight, and onboard spiking perception-to-control pipelines.[^akanbi2026uav]
 - **Spiking optical flow:** Stateless convolutional SNNs estimate dense optical flow directly from event-camera streams using lightweight architectures (~1.2M parameters).[^cuadrado2023of]
 - **Airborne beacon tracking & drone detection:** Event-based spiking optical-flow pipelines enable simultaneous optical beacon identification and tracking on simulated inspection drones,[^vonarnim2024uav] while magnocellular-inspired SNNs extract motion cues for low-latency drone detection.[^zheng2025drone]
+
+> **Open-RTL nano-UAV vision reference:** ETH Zurich and University of Bologna's [SNE](/neuromorphic-computing/hardware/sne-pulp/) (`SHL-0.51`) was co-integrated inside the 22 nm FD-SOI RISC-V **Kraken** SoC specifically for heterogeneous event-camera and frame-based perception on nano-UAVs (note: academic tape-out reference rather than a commercial board, with standalone ModelSim testbenches).
 
 #### 7.4 Underwater & Maritime Robotics {#underwater-robotics}
 
@@ -475,7 +496,7 @@ One of the most active end-to-end robotics frontiers.
 
 ### 8. Space & Aerospace {#space-aerospace}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Autonomy & Mobility" drivers="Extreme SWaP, limited downlink bandwidth, HDR orbital optics, radiation environments" substrates="Space-Modified DAVIS Cameras; Digital SNN; RRAM (research)" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Autonomy & Mobility" drivers="Extreme SWaP, limited downlink bandwidth, HDR orbital optics, radiation environments" substrates="Space-Modified DAVIS Cameras; Digital SNN; RRAM (research)" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/;TENNLab FPGA|/neuromorphic-computing/hardware/tennlab-fpga/;OpenSpike|/neuromorphic-computing/hardware/openspike-ucsc/" >}}
 
 Space systems combine extreme SWaP limits, tight downlink bandwidth, high-dynamic-range optical scenes, and harsh radiation environments, creating unique drivers for neuromorphic adoption.
 
@@ -485,6 +506,8 @@ Space systems combine extreme SWaP limits, tight downlink bandwidth, high-dynami
 
 - **AFRL spaceflight programs:** The U.S. Air Force Research Laboratory's Neuromorphic Computing Intelligence Systems+ (NICS+) 6.2 program targets on-system learning in space and airborne platforms, alongside the FalconSAT-X AI Neuromorphic-computing Technology Experiment (ANTE).[^afrl2024space]
 - **Radiation resilience & RRAM bottlenecks:** Neuromorphic architectures are actively investigated for space fault tolerance via inherently parallel redundancy, information-theoretic error detection and masking, and error-correcting memory modules (as incorporated in Loihi),[^afrl2024space] while memristive/RRAM in-memory payloads remain constrained for flight qualification by thermal sensitivity and device non-idealities.
+
+> **Open-RTL fault-tolerance testbeds:** Because fault-injection campaigns, triple modular redundancy (TMR), and single-event-upset (SEU) masking require gate- or RTL-level visibility that commercial black-box ASICs rarely expose, open-RTL platforms ([TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/), [ODIN](/neuromorphic-computing/hardware/odin-frenkel/)/[tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/), [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/)) serve as practical pre-flight fault-tolerance research testbeds on radiation-tolerant or commercial FPGAs (none of these open-RTL baselines are flight-qualified rad-hard silicon).
 
 #### 8.2 Satellite Communications & Earth-Observation Edge Compute {#satcom-earth-observation}
 
@@ -571,7 +594,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 ### 11. Computational Neuroscience, Connectomics & Brain Simulation {#neuroscience-connectomics}
 
-{{< vertical-meta maturity="deployed-proto" cluster="Science, Math & Brain-Scale" drivers="Real-time & accelerated multi-area plasticity, whole-connectome emulation" substrates="Digital Spiking Clusters; Accelerated Mixed-Signal Analog" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/;BrainScaleS-2|/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/;SpiNNaker2|/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/;Brian 2|/neuromorphic-computing/software/snn-frameworks/brian/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Science, Math & Brain-Scale" drivers="Real-time & accelerated multi-area plasticity, whole-connectome emulation" substrates="Digital Spiking Clusters; Accelerated Mixed-Signal Analog" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/;BrainScaleS-2|/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/;SpiNNaker2|/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/;NeuroCoreX (FPGA)|/neuromorphic-computing/hardware/neurocorex-ornl/;Spikeling|/neuromorphic-computing/hardware/spikeling-baden-lab/;Lu.i|/neuromorphic-computing/hardware/lu-i-universitat-heidelberg/" >}}
 
 *(The founding scientific mission of large-scale neuromorphic engineering.)*
 
@@ -595,6 +618,15 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 {{< maturity tier="deployed-proto" compact="true" >}}
 
 - **BrainScaleS-2 (Heidelberg / EBRAINS):** Mixed-signal analog single-chip (HICANN-X) architecture emulating multi-compartment biological neurons and STDP at ~1,000x biological real time, compressing days of biological learning, sleep consolidation, and structural plasticity into minutes (or hours into seconds).[^christensen2022]
+
+#### 11.3 Open-Hardware Plasticity Testbeds & Classroom Electrophysiology
+
+{{< maturity tier="proto" compact="true" >}}
+
+While rack-scale machines (`Hala Point`, `SpiNNaker2`, `BrainScaleS-2`) target brain-scale emulation, teaching labs and small-circuit neuroscience groups often need transparent, affordable hardware they can wire or modify directly:
+
+- **FPGA on-chip plasticity emulators:** ORNL's [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/) (`BSD-3-Clause`, Artix-7 FPGA) emulates arbitrary all-to-all bidirectional graphs (up to 100 LIF neurons, 10k recurrent synapses) with real-time on-chip STDP and live UART membrane and spike streaming for co-design against `SuperNeuroMAT`, while [ODIN](/neuromorphic-computing/hardware/odin-frenkel/) (`SHL-2.0`) provides 20 phenomenological Izhikevich firing behaviors and SDSP on small FPGAs.
+- **Low-cost open-PCB benchtop neurons (education & outreach):** [Spikeling](/neuromorphic-computing/hardware/spikeling-baden-lab/) (`MIT`/`GPL-3.0`, ~£25 microcontroller PCB with photodiode input and USB oscilloscope readout) and Heidelberg's [Lu.i](/neuromorphic-computing/hardware/lu-i-universitat-heidelberg/) (`CERN-OHL-S-2.0`, ~€3/board coin-cell discrete analog LIF PCB with LED membrane display) make biological spiking dynamics tactile for courses and neurophysiology outreach (1 neuron per board; designed for small circuits and pedagogy rather than large-scale simulation).
 
 ### 12. Non-Cognitive Mathematical & Scientific Computing {#non-cognitive-science}
 
@@ -625,7 +657,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 ### 13. Large-Scale AI, Data Centers & Scientific Computing {#large-scale-ai-hpc}
 
-{{< vertical-meta maturity="proto-early" cluster="Science, Math & Brain-Scale" drivers="AI electricity/water footprint, MatMul-free sparsity, 40 MHz collider trigger rates" substrates="Digital SNN; Mixed-Precision AIMC (non-spiking ANN boundary); Heterogeneous HPC" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
+{{< vertical-meta maturity="proto-early" cluster="Science, Math & Brain-Scale" drivers="AI electricity/water footprint, MatMul-free sparsity, 40 MHz collider trigger rates" substrates="Digital SNN; Mixed-Precision AIMC (non-spiking ANN boundary); Heterogeneous HPC" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/;TENNLab FPGA|/neuromorphic-computing/hardware/tennlab-fpga/" >}}
 
 #### 13.1 Energy-Efficient LLM Inference {#llm-inference}
 
@@ -648,6 +680,8 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 - **High-Energy Physics: MP-AIMC trigger benchmark *(AIMC non-spiking ANN boundary)*:** Mixed-precision Analog In-Memory Computing (MP-AIMC) running anomaly-detection ANNs reduced the simulated LHC trigger rate from 40 MHz down to <75 kHz at *modeled/estimated* performance up to 10x lower latency and 1,000x lower energy compared to measured CPU/GPU baselines.[^aplml2023]
 - **High-Energy Physics: True spiking collider filters:** Evolutionary spiking neural networks designed for HL-LHC smart-pixel on-sensor filtering achieve ~91% signal efficiency with roughly half the parameters of a comparable deep neural network for transverse-momentum particle track rejection.[^kulkarni2023hep]
 - **Climate & weather modeling:** Exploratory SNN research investigates low-energy climate-pattern emulation *(distinct from standard deep-learning weather models such as NeuralGCM and Aurora)*.
+
+> **Open FPGA detector-front-end pathway:** For labs exploring deterministic, low-resource embedded detector front-ends outside proprietary silicon, open FPGA synthesis pathways from the same UTK/ORNL research ecosystem (such as [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) static RISP bitstreams, alongside open FPGA ML trigger ecosystems) offer reproducible prototyping targets (not deployed in CERN LHC hardware itself).
 
 ### 14. Fundamental Physics Beyond Colliders: Radio Astronomy & Quantum Systems {#radio-astronomy-quantum}
 
@@ -842,7 +876,7 @@ Suggested Alt Text: Four-quadrant diagram showing neuromorphic cybersecurity and
 
 ### 22. Hardware Security, Cryptography & Adversarial Edge Threats {#hardware-security}
 
-{{< vertical-meta maturity="proto-early" cluster="Security, Hazard & Finance" drivers="Physical randomness for cryptographic roots of trust; defending edge SNN silicon" substrates="RRAM / Diffusive & SnTe Memristors; Analog/Digital SNN" >}}
+{{< vertical-meta maturity="proto-early" cluster="Security, Hazard & Finance" drivers="Physical randomness for cryptographic roots of trust; defending edge SNN silicon" substrates="RRAM / Diffusive & SnTe Memristors; Analog/Digital SNN" guides="ODIN|/neuromorphic-computing/hardware/odin-frenkel/;tinyODIN|/neuromorphic-computing/hardware/tinyodin-frenkel/;OpenSpike|/neuromorphic-computing/hardware/openspike-ucsc/;ModNEF|/neuromorphic-computing/hardware/modnef/" >}}
 
 #### 22.1 Neuromorphic Physical Unclonable Functions (PUFs) & TRNGs
 
@@ -861,9 +895,11 @@ As neuromorphic silicon enters edge and safety-critical deployment, dedicated ha
 - **Voltage fault-injection attacks:** Fault injection can disrupt spiking execution flow and ferroelectric/memristive synaptic states.[^nagarajan2022fi]
 - **Side-channel IP extraction (SCANN):** Demonstrates how power and timing side-channel traces from analog spiking neurons can reverse-engineer proprietary synaptic weights and membrane thresholds unless protected by masking or balanced circuit countermeasures.[^nagarajan2023scann]
 
+> **Why open RTL matters for hardware-security auditing:** Reproducing fault-injection,[^nagarajan2022fi] side-channel masking,[^nagarajan2023scann] and SNN Trojan defenses requires inspectable RTL, SRAM/macro layouts, or physical FPGA power rails. Open-RTL cores such as [ODIN](/neuromorphic-computing/hardware/odin-frenkel/), [tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/), [ModNEF](/neuromorphic-computing/hardware/modnef/), and open-PDK silicon flows like [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) (SkyWater 130 nm / OpenLane / OpenRAM) provide transparent white-box benchmarks where labs can instrument power/EM traces and test countermeasures directly.
+
 ### 23. Nuclear, Radiation & Hazard Detection {#nuclear-radiation}
 
-{{< vertical-meta maturity="proto" cluster="Security, Hazard & Finance" drivers="Idling between sparse photon events, portable battery-powered border/port detectors" substrates="Memristor Crossbars (AIMC); Embedded Digital SNN" >}}
+{{< vertical-meta maturity="proto" cluster="Security, Hazard & Finance" drivers="Idling between sparse photon events, portable battery-powered border/port detectors" substrates="Memristor Crossbars (AIMC); Embedded Digital SNN" guides="TENNLab FPGA|/neuromorphic-computing/hardware/tennlab-fpga/;NeuroCoreX|/neuromorphic-computing/hardware/neurocorex-ornl/" >}}
 
 #### 23.1 Radioisotope Identification & Gamma-Ray Anomaly Detection
 
@@ -871,6 +907,8 @@ As neuromorphic silicon enters edge and safety-critical deployment, dedicated ha
 
 - **Memristor crossbars + Locally Competitive Algorithm (LCA) *(memristive AIMC crossbar + sparse-coding LCA substrate)*:** Comparative architectural evaluations identify memristor cross-point arrays running sparse-coding LCA models as a leading hardware candidate for low-power portable radionuclide identification at ports, airports, and borders.[^pmcrad2024]
 - **ORNL embedded neuromorphic radiation detectors:** Oak Ridge National Laboratory's DOE-funded neuromorphic radiation detector program (PD3Ra) developed ultra-low-power, compact spiking neural networks for real-time gamma-ray anomaly detection on embedded edge hardware while idling between photon events.[^ghawaly2024osti]
+
+> **Open FPGA radiation-detector prototyping:** Researchers prototyping compact, duty-cycled embedded SNN detectors in this ORNL/UTK ecosystem can inspect and synthesize open FPGA implementations such as [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) (`CERN-OHL-W-2.0`, static RISP bitstreams on Basys3/Cyclone V) or [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/) (`BSD-3-Clause`, Artix-7) without proprietary chip access.
 
 #### 23.2 Critical Infrastructure & Nuclear Physics Crossovers
 
@@ -924,7 +962,7 @@ Use this applications map alongside our companion landscape article and communit
 ## Community Contributions & Taxonomy Maintenance
 
 {{% callout variant="takeaway" title="Help Keep This Living Guide Accurate" %}}
-This guide is maintained under the Open Neuromorphic Content Taxonomy Initiative, with ongoing domain-expert review and citation updates. Suggest new hardware-validated pilots, verified open-licensed primary DOIs, or vertical refinements in **#taxonomy-dev** on Discord.
+This guide is maintained under the Open Neuromorphic Content Taxonomy Initiative, with ongoing domain-expert review and citation updates. Suggest new hardware-validated pilots, verified open-licensed primary DOIs, or vertical refinements in **#taxonomy-dev** on Discord. Researchers and labs building reproducible open-RTL, FPGA, or open-silicon demos for any of these 24 verticals can also share walkthroughs through [Open Neuromorphic Research](/neuromorphic-computing/research/)'s **Open Hardware & FPGA Showcase** and discuss hardware profiling in **#hardware**.
 {{% /callout %}}
 
 {{< cta-button text="Join #taxonomy-dev on Discord" link="site-link:discord_invite" >}}
