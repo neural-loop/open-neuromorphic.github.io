@@ -1,5 +1,5 @@
 {{/* INPUT CONTRACT
-. (Page) required — Hugo Page rendered for breadcrumb, edit link, title, and description
+. (Page) required — Hugo Page rendered for breadcrumb, edit link, title, and optional description (suppressed when .Params.hide_header_description is true)
 */}}
 <section class="from-body to-theme-light dark:from-darkmode-body dark:to-darkmode-theme-light bg-gradient-to-b py-6">
   <div class="container">
@@ -9,7 +9,9 @@
         {{ partial "components/edit-page-link.html" . }}
       </div>
       <h1 class="mb-3">{{ .Title }}</h1>
-      <p class="mb-3">{{ .Description }}</p>
+      {{ if and .Description (not .Params.hide_header_description) }}
+        <p class="mb-3">{{ .Description }}</p>
+      {{ end }}
     </div>
   </div>
 </section>

@@ -383,7 +383,7 @@ const classifySubstrates = (text) => {
   if (/mixed-signal|analog\s+spiking|dynap-se|brainscales|rolls/.test(t)) {
     tokens.add('mixed-signal');
   }
-  if (/event\s+vision|event\s+camera|dvs|davis|imx636|imx637|aeveon|cni/.test(t)) {
+  if (/event\s+(?:vision|camera|sensor)|dvs|davis|imx636|imx637|aeveon|cni|silicon\s+cochlea|electronic-nose|egofet|chemosensor/.test(t)) {
     tokens.add('event-vision');
   }
   if (/aimc|memrist|oxram|rram|oect|fefet|crossbar|reservoir computing/.test(t)) {

@@ -4,9 +4,9 @@
 <div class="app-explorer__legend">
 <div class="app-explorer__legend-items" aria-label="Maturity tier key">
 <span class="app-explorer__legend-title">Maturity Key:</span>
-<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span><strong>Pilots &amp; Deployed</strong> (shipping silicon, flight test, or shared facility)</span>
-<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span><strong>Prototype</strong> (hardware or benchmark)</span>
-<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span><strong>Early</strong> (simulated or conceptual)</span>
+<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span><strong>Commercial Silicon &amp; Pilots</strong> (shipping silicon, flight test, or shared facility)</span>
+<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span><strong>Prototypes</strong> (hardware or dataset benchmarks)</span>
+<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span><strong>Early</strong> (simulated or conceptual frontiers)</span>
 </div>
 <a href="#how-to-read" class="app-explorer__legend-link !no-underline">{{ partial "icon.html" (dict "style" "solid" "name" "circle-info" "class" "w-3.5 h-3.5") }}<span>Methodology &amp; caveats &darr;</span></a>
 </div>
@@ -20,9 +20,9 @@
 <span class="app-explorer__filter-label">{{ partial "icon.html" (dict "style" "solid" "name" "sliders" "class" "w-3.5 h-3.5") }}<span>Maturity:</span></span>
 <div class="app-explorer__btn-group" role="group" aria-label="Filter by maturity">
 <button type="button" class="app-maturity-btn is-active" data-filter-maturity="all" aria-pressed="true">All (24)</button>
-<button type="button" class="app-maturity-btn" data-filter-maturity="deployed" aria-pressed="false"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span>Pilots &amp; Deployed (7)</button>
-<button type="button" class="app-maturity-btn" data-filter-maturity="proto" aria-pressed="false"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span>Prototypes</button>
-<button type="button" class="app-maturity-btn" data-filter-maturity="early" aria-pressed="false"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span>Early / Conceptual</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="deployed" aria-pressed="false"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span>Commercial Silicon &amp; Pilots (7)</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="proto" aria-pressed="false"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span>Prototypes (10)</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="early" aria-pressed="false"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span>Prototypes &amp; Early (7)</button>
 </div>
 </div>
 
@@ -45,7 +45,7 @@
 <button type="button" class="app-substrate-btn is-active" data-filter-substrate="all" aria-pressed="true">All Substrates</button>
 <button type="button" class="app-substrate-btn" data-filter-substrate="digital-snn" aria-pressed="false">Digital SNN</button>
 <button type="button" class="app-substrate-btn" data-filter-substrate="mixed-signal" aria-pressed="false">Mixed-Signal Analog</button>
-<button type="button" class="app-substrate-btn" data-filter-substrate="event-vision" aria-pressed="false">Event Vision</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="event-vision" aria-pressed="false">Event Sensors</button>
 <button type="button" class="app-substrate-btn" data-filter-substrate="aimc" aria-pressed="false">AIMC / Memristive / OECT</button>
 <button type="button" class="app-substrate-btn" data-filter-substrate="photonic" aria-pressed="false">Photonic</button>
 <button type="button" class="app-substrate-btn" data-filter-substrate="analog-non-spiking" aria-pressed="false">Analog Non-Spiking</button>
