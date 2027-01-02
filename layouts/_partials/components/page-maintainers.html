@@ -37,6 +37,11 @@
 {{ $ctaUrl = partial "helpers/site-link.html" "github_new_software" }}
 {{ $prompt = "Know a tool to add, or spotted an error?" }}
 {{ $isSubmissionForm = true }}
+{{ else if eq .Type "neuromorphic-applications" }}
+{{ $title = cond $isPlural "Applications Guide Curators" "Applications Guide Curator" }}
+{{ $ctaText = "Suggest a Pilot or Source" }}
+{{ $ctaUrl = partial "helpers/site-link.html" "github_new_issue" }}
+{{ $prompt = "Have a hardware-validated pilot or verified open-licensed DOI?" }}
 {{ else if eq .Layout "community-projects" }}
 {{ $title = "Mission Board Operations" }}
 {{ end }}

@@ -259,6 +259,12 @@ search_category = "Organizations"
 [cascade.target]
 path = "{/neuromorphic-computing/organizations,/neuromorphic-computing/organizations/**}"
 
+[[cascade]]
+[cascade.params]
+search_category = "Applications"
+[cascade.target]
+path = "{/neuromorphic-computing/applications,/neuromorphic-computing/applications/**}"
+
 [sitemap]
 filename = 'sitemap.xml'
 

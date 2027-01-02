@@ -1,0 +1,186 @@
+{{ define "main" }}
+{{ .Store.Set "has_app_explorer" true }}
+{{ partial "page-header.html" . }}
+
+{{ $hwPage := site.GetPage "/neuromorphic-computing/hardware" }}
+{{ $swPage := site.GetPage "/neuromorphic-computing/software" }}
+{{ $ncPage := site.GetPage "/neuromorphic-computing" }}
+{{ $landscapePage := site.GetPage "/blog/research-landscape-neuromorphic-science" }}
+{{ $glossaryPage := false }}
+{{ if .Params.glossary_tooltips }}
+  {{ with $ncPage }}
+    {{ with .Params.glossary }}
+      {{ $glossaryPage = $ncPage }}
+      {{ $.Store.Set "has_glossary_tooltips" true }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<section class="section pt-6 mt-0 pb-16">
+  <div class="container">
+    <div class="apps-guide">
+      <header class="apps-command-header mb-6 space-y-4">
+        {{ with .Params.executive_summary }}
+          <div class="content-panel p-5 md:p-6 border-l-4 border-l-primary dark:border-l-darkmode-primary">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <p class="text-xs font-semibold uppercase tracking-wider text-primary-strong dark:text-darkmode-primary m-0">
+                Living Reference Guide &middot; Real-World Use Cases &amp; Field Pilots
+              </p>
+              {{ if and $.Lastmod (not $.Lastmod.IsZero) }}
+                <span class="text-xs text-gray-500 dark:text-gray-400">
+                  Updated {{ $.Lastmod.Format "January 2, 2006" }}
+                </span>
+              {{ end }}
+            </div>
+            <p class="text-base leading-relaxed text-dark dark:text-darkmode-dark mb-4"{{ if $glossaryPage }} data-glossary-scope{{ end }}>
+              {{ . }}
+            </p>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-3.5 border-t border-border dark:border-darkmode-border text-xs sm:text-sm">
+              <a href="#summary-table" class="inline-flex items-center gap-1.5 font-semibold text-primary-strong dark:text-darkmode-primary hover:underline !no-underline">
+                {{ partial "icon.html" (dict "style" "solid" "name" "magnifying-glass" "class" "w-3.5 h-3.5") }}
+                <span>24-Vertical Explorer</span>
+              </a>
+              <a href="#how-to-read" class="inline-flex items-center gap-1.5 font-semibold text-dark dark:text-darkmode-dark hover:text-primary-strong dark:hover:text-darkmode-primary !no-underline">
+                {{ partial "icon.html" (dict "style" "solid" "name" "circle-info" "class" "w-3.5 h-3.5 text-primary-strong dark:text-darkmode-primary") }}
+                <span>Methodology &amp; Caveats</span>
+              </a>
+              {{ with $hwPage }}
+                <a href="{{ .RelPermalink }}" class="inline-flex items-center gap-1.5 font-semibold text-dark dark:text-darkmode-dark hover:text-primary-strong dark:hover:text-darkmode-primary !no-underline">
+                  {{ partial "icon.html" (dict "style" "solid" "name" "microchip" "class" "w-3.5 h-3.5 text-primary-strong dark:text-darkmode-primary") }}
+                  <span>Hardware Guide</span>
+                </a>
+              {{ end }}
+              {{ with $swPage }}
+                <a href="{{ .RelPermalink }}" class="inline-flex items-center gap-1.5 font-semibold text-dark dark:text-darkmode-dark hover:text-primary-strong dark:hover:text-darkmode-primary !no-underline">
+                  {{ partial "icon.html" (dict "style" "solid" "name" "code" "class" "w-3.5 h-3.5 text-primary-strong dark:text-darkmode-primary") }}
+                  <span>Software Guide</span>
+                </a>
+              {{ end }}
+              {{ with $landscapePage }}
+                <a href="{{ .RelPermalink }}" class="inline-flex items-center gap-1.5 font-semibold text-dark dark:text-darkmode-dark hover:text-primary-strong dark:hover:text-darkmode-primary !no-underline">
+                  {{ partial "icon.html" (dict "style" "solid" "name" "compass" "class" "w-3.5 h-3.5 text-primary-strong dark:text-darkmode-primary") }}
+                  <span>Research Landscape</span>
+                </a>
+              {{ end }}
+              <a href="#references" class="inline-flex items-center gap-1.5 font-semibold text-dark dark:text-darkmode-dark hover:text-primary-strong dark:hover:text-darkmode-primary !no-underline md:ml-auto">
+                {{ partial "icon.html" (dict "style" "solid" "name" "book-open" "class" "w-3.5 h-3.5 text-primary-strong dark:text-darkmode-primary") }}
+                <span>138 Open-Licensed References</span>
+              </a>
+            </div>
+          </div>
+        {{ end }}
+
+        <div class="apps-kpi-grid not-prose" role="group" aria-label="Quick guide filters and metrics">
+          <button type="button" class="apps-kpi-card" data-kpi-action="reset">
+            <span class="apps-kpi-card__value">24</span>
+            <span class="apps-kpi-card__label">Application Verticals</span>
+            <span class="apps-kpi-card__sub">Show all in explorer</span>
+          </button>
+          <button type="button" class="apps-kpi-card apps-kpi-card--deployed" data-kpi-action="maturity:deployed">
+            <span class="apps-kpi-card__value">6</span>
+            <span class="apps-kpi-card__label">Pilots &amp; Deployed</span>
+            <span class="apps-kpi-card__sub">Filter shipping &amp; flight tests</span>
+          </button>
+          <a href="#part-biomedical" class="apps-kpi-card !no-underline">
+            <span class="apps-kpi-card__value">6</span>
+            <span class="apps-kpi-card__label">Domain Clusters</span>
+            <span class="apps-kpi-card__sub">Start with I. Biomedical &rarr;</span>
+          </a>
+          <button type="button" class="apps-kpi-card" data-kpi-action="tab:1">
+            <span class="apps-kpi-card__value">6</span>
+            <span class="apps-kpi-card__label">Hardware Families</span>
+            <span class="apps-kpi-card__sub">Spiking, AIMC &amp; Photonic</span>
+          </button>
+          <a href="#references" class="apps-kpi-card !no-underline">
+            <span class="apps-kpi-card__value">138</span>
+            <span class="apps-kpi-card__label">Verified Sources</span>
+            <span class="apps-kpi-card__sub">CC BY, CC0 &amp; public records</span>
+          </a>
+        </div>
+      </header>
+
+      <article id="apps-guide-article" class="apps-guide__article content min-w-0"{{ if $glossaryPage }} data-glossary-scope{{ end }}>
+        {{ .Content }}
+      </article>
+
+      <dialog id="apps-quick-matrix-dialog" class="apps-quick-dialog not-prose" aria-labelledby="apps-quick-matrix-title">
+        <div class="apps-quick-dialog__panel">
+          <div class="apps-quick-dialog__header">
+            <div>
+              <h2 id="apps-quick-matrix-title" class="apps-quick-dialog__title">All 24 Application Verticals</h2>
+              <p class="apps-quick-dialog__subtitle">Switch directly to any vertical without losing your place, or press <kbd>Esc</kbd> to continue reading.</p>
+            </div>
+            <button type="button" id="apps-quick-matrix-close" class="apps-quick-dialog__close" aria-label="Close quick matrix">
+              {{ partial "icon.html" (dict "style" "solid" "name" "xmark" "class" "w-5 h-5") }}
+            </button>
+          </div>
+          <div class="apps-quick-dialog__toolbar">
+            <div class="apps-quick-dialog__search-wrap">
+              <span class="apps-quick-dialog__search-icon" aria-hidden="true">
+                {{ partial "icon.html" (dict "style" "solid" "name" "magnifying-glass" "class" "w-4 h-4") }}
+              </span>
+              <input id="apps-quick-matrix-search" type="search" class="apps-quick-dialog__search" placeholder="Filter 24 verticals by domain, chip, sensor, or task..." aria-label="Search verticals in quick switcher" autocomplete="off">
+            </div>
+            <div class="apps-quick-dialog__filters" role="group" aria-label="Filter quick switcher by maturity">
+              <button type="button" class="apps-quick-filter-btn is-active" data-quick-maturity="all" aria-pressed="true">All (24)</button>
+              <button type="button" class="apps-quick-filter-btn" data-quick-maturity="deployed" aria-pressed="false"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span>Pilots &amp; Deployed</button>
+              <button type="button" class="apps-quick-filter-btn" data-quick-maturity="proto" aria-pressed="false"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span>Prototypes</button>
+              <button type="button" class="apps-quick-filter-btn" data-quick-maturity="early" aria-pressed="false"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span>Early</button>
+            </div>
+          </div>
+          <div id="apps-quick-matrix-body" class="apps-quick-dialog__body"></div>
+          <div class="apps-quick-dialog__footer">
+            <p id="apps-quick-matrix-count" class="apps-quick-dialog__count" role="status" aria-live="polite">24 verticals across 6 domain clusters</p>
+            <a href="#summary-table" id="apps-quick-matrix-top-link" class="apps-quick-dialog__top-link !no-underline">
+              {{ partial "icon.html" (dict "style" "solid" "name" "arrow-up" "class" "w-3 h-3") }}
+              <span>Jump to full comparison table at top</span>
+            </a>
+          </div>
+        </div>
+      </dialog>
+
+      {{ if $glossaryPage }}
+        {{ range $glossaryPage.Params.glossary }}
+          {{ $termSlug := .id | default (.term | anchorize) }}
+          <div
+            id="glossary-tip-{{ $termSlug }}"
+            popover="hint"
+            role="tooltip"
+            class="glossary-tooltip"
+            data-glossary-tip="{{ $termSlug }}"
+            data-glossary-term="{{ .term }}"
+            data-glossary-href="{{ $glossaryPage.RelPermalink }}#term-{{ $termSlug }}"
+            {{- with .aliases }} data-glossary-aliases="{{ delimit . "|" }}"{{ end }}>
+            <div class="glossary-tooltip-header">
+              <span class="glossary-tooltip-title">{{ .term }}</span>
+              {{ with .category }}<span class="glossary-tooltip-cat">{{ . }}</span>{{ end }}
+            </div>
+            <p class="glossary-tooltip-body">{{ .definition }}</p>
+            <p class="glossary-tooltip-hint">Click term to open in Neuromorphic Glossary</p>
+          </div>
+        {{ end }}
+      {{ end }}
+
+      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 min-w-0">
+          {{ partial "components/hub-context-banner.html" (dict "ctx" . "section" "applications") }}
+        </div>
+        <div class="lg:col-span-4 min-w-0 lg:mt-10">
+          {{ partial "components/page-maintainers.html" . }}
+        </div>
+      </div>
+
+      <div class="mt-12">
+        {{ partial "components/content-contribute-cta.html" (dict
+          "ctx" .
+          "icon" "solid compass"
+          "title" "Help Shape the <span class=\"gradient-text\">Applications Taxonomy</span>"
+          "description" "Share hardware-validated field pilots, verified open-licensed primary papers, or vertical taxonomy feedback with Open Neuromorphic researchers in #taxonomy-dev."
+          "link" (partial "helpers/site-link.html" "discord_invite")
+          "link_text" "Join #taxonomy-dev on Discord"
+        ) }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

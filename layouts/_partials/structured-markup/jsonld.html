@@ -47,6 +47,10 @@
   {{ range (partial "structured-markup/organization-list.html" .) }}
     {{ if gt (len .) 0 }}{{ $jsonLDs = $jsonLDs | append . }}{{ end }}
   {{ end }}
+{{ else if and .IsSection (eq .Type "neuromorphic-applications") }}
+  {{ range (partial "structured-markup/applications-guide.html" .) }}
+    {{ if gt (len .) 0 }}{{ $jsonLDs = $jsonLDs | append . }}{{ end }}
+  {{ end }}
 {{ else if and .IsSection (or (isset $eventsIndex.types_by_id .Type) (isset $eventsIndex.types_by_id .Section)) }}
   {{ range (partial "structured-markup/event-list.html" .) }}
     {{ if gt (len .) 0 }}{{ $jsonLDs = $jsonLDs | append . }}{{ end }}

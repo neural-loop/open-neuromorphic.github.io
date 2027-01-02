@@ -18,12 +18,22 @@ description = "Interactive 4-layer architecture guide covering event sensors, sp
 
 [[main]]
 parent = "learn"
-name = "Fields of Neuromorphic Science"
-pageRef = "/blog/research-landscape-neuromorphic-science"
+name = "Applications Guide"
+pageRef = "/neuromorphic-computing/applications"
 weight = 2
 [main.params]
 slot = "primary"
 badge_key = "new"
+icon = "fas fa-layer-group"
+description = "Interactive map of 24 verticals, maturity tiers, substrates, and 138 open-licensed references."
+
+[[main]]
+parent = "learn"
+name = "Fields of Neuromorphic Science"
+pageRef = "/blog/research-landscape-neuromorphic-science"
+weight = 3
+[main.params]
+slot = "primary"
 icon = "fas fa-compass"
 description = "Map across ML, neuroscience, medicine, event-based vision, materials, and robotics."
 
@@ -31,7 +41,7 @@ description = "Map across ML, neuroscience, medicine, event-based vision, materi
 parent = "learn"
 name = "Workshops"
 pageRef = "/workshops"
-weight = 3
+weight = 4
 [main.params]
 slot = "primary"
 badge_key = "workshops"
@@ -42,7 +52,7 @@ description = "Recorded practitioner deep dives into spiking frameworks, edge de
 parent = "learn"
 name = "Community Resources"
 pageRef = "/neuromorphic-computing/community-resources"
-weight = 4
+weight = 5
 [main.params]
 slot = "primary"
 icon = "fas fa-book-open"
@@ -52,7 +62,7 @@ description = "Curated textbooks, lecture series, surveys, and foundational lear
 parent = "learn"
 name = "Student Talks"
 pageRef = "/neuromorphic-computing/student-talks"
-weight = 5
+weight = 6
 [main.params]
 slot = "secondary"
 icon = "fas fa-graduation-cap"
@@ -63,7 +73,7 @@ description = "Recorded talks by students and early-career researchers."
 parent = "learn"
 name = "Hacking Hours"
 pageRef = "/neuromorphic-computing/hacking-hours"
-weight = 6
+weight = 7
 [main.params]
 slot = "secondary"
 icon = "fas fa-terminal"
@@ -281,21 +291,25 @@ name = "Software Guide"
 pageRef = "/neuromorphic-computing/software"
 weight = 3
 [[footer_explore]]
+name = "Applications Guide"
+pageRef = "/neuromorphic-computing/applications"
+weight = 4
+[[footer_explore]]
 name = "ONM Blog"
 pageRef = "/blog"
-weight = 4
+weight = 5
 [[footer_explore]]
 name = "Research (ONR)"
 pageRef = "/neuromorphic-computing/research"
-weight = 5
+weight = 6
 [[footer_explore]]
 name = "ONM Initiatives"
 pageRef = "/neuromorphic-computing/initiatives"
-weight = 6
+weight = 7
 [[footer_explore]]
 name = "Organizations & Labs"
 pageRef = "/neuromorphic-computing/organizations"
-weight = 7
+weight = 8
 
 [[footer_community]]
 name = "Get Involved"

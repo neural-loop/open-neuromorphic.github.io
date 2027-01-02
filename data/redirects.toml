@@ -152,7 +152,7 @@ target = "/neuromorphic-computing/"
 
 [[redirects]]
 path = "/neuromorphic-computing/use-cases/"
-target = "/neuromorphic-computing/"
+target = "/neuromorphic-computing/applications/"
 
 [[redirects]]
 path = "/ecosystem/"

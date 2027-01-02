@@ -1,37 +1,66 @@
 {{- .Page.Store.Set "has_app_explorer" true -}}
 <div class="app-explorer">
 <div class="app-explorer__controls not-prose">
+<div class="app-explorer__legend">
+<div class="app-explorer__legend-items" aria-label="Maturity tier key">
+<span class="app-explorer__legend-title">Maturity Key:</span>
+<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span><strong>Pilots &amp; Deployed</strong> (shipping silicon, flight test, or shared facility)</span>
+<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span><strong>Prototype</strong> (hardware or benchmark)</span>
+<span class="app-explorer__legend-item"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span><strong>Early</strong> (simulated or conceptual)</span>
+</div>
+<a href="#how-to-read" class="app-explorer__legend-link !no-underline">{{ partial "icon.html" (dict "style" "solid" "name" "circle-info" "class" "w-3.5 h-3.5") }}<span>Methodology &amp; caveats &darr;</span></a>
+</div>
+
 <div class="app-explorer__search-row">
 <span class="app-explorer__search-icon" aria-hidden="true">{{ partial "icon.html" (dict "style" "solid" "name" "magnifying-glass" "class" "w-4 h-4") }}</span>
-<input id="app-explorer-search" class="app-explorer__search" type="search" placeholder="Search 24 verticals by domain, chip, sensor, or task (e.g. Loihi 2, DVS, epilepsy, LHC, OECT)..." aria-label="Filter application verticals by keyword" autocomplete="off">
+<input id="app-explorer-search" class="app-explorer__search" type="search" placeholder="Search 24 verticals by use case, chip, sensor, or domain (e.g. epilepsy, BCI, Loihi 2, DVS, Pulsar, LLM, space)..." aria-label="Filter application verticals by keyword" autocomplete="off">
 </div>
 
 <div class="app-explorer__filter-row">
 <span class="app-explorer__filter-label">{{ partial "icon.html" (dict "style" "solid" "name" "sliders" "class" "w-3.5 h-3.5") }}<span>Maturity:</span></span>
 <div class="app-explorer__btn-group" role="group" aria-label="Filter by maturity">
-<button type="button" class="app-maturity-btn is-active" data-filter-maturity="all" aria-pressed="true">All</button>
-<button type="button" class="app-maturity-btn" data-filter-maturity="deployed" aria-pressed="false"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span>Pilots &amp; Deployed</button>
+<button type="button" class="app-maturity-btn is-active" data-filter-maturity="all" aria-pressed="true">All (24)</button>
+<button type="button" class="app-maturity-btn" data-filter-maturity="deployed" aria-pressed="false"><span class="maturity-dot maturity-dot--deployed" aria-hidden="true"></span>Pilots &amp; Deployed (6)</button>
 <button type="button" class="app-maturity-btn" data-filter-maturity="proto" aria-pressed="false"><span class="maturity-dot maturity-dot--proto" aria-hidden="true"></span>Prototypes</button>
 <button type="button" class="app-maturity-btn" data-filter-maturity="early" aria-pressed="false"><span class="maturity-dot maturity-dot--early" aria-hidden="true"></span>Early / Conceptual</button>
 </div>
 </div>
 
 <div class="app-explorer__filter-row">
-<span class="app-explorer__filter-label"><span>Cluster:</span></span>
+<span class="app-explorer__filter-label">{{ partial "icon.html" (dict "style" "solid" "name" "layer-group" "class" "w-3.5 h-3.5") }}<span>Cluster:</span></span>
 <div class="app-explorer__btn-group" role="group" aria-label="Filter by domain cluster">
 <button type="button" class="app-cluster-btn is-active" data-filter-cluster="all" aria-pressed="true">All Clusters</button>
-<button type="button" class="app-cluster-btn" data-filter-cluster="Sensing &amp; Consumer Edge" aria-pressed="false">Sensing &amp; Edge</button>
-<button type="button" class="app-cluster-btn" data-filter-cluster="Biomedical &amp; Healthcare" aria-pressed="false">Biomedical</button>
-<button type="button" class="app-cluster-btn" data-filter-cluster="Autonomy &amp; Mobility" aria-pressed="false">Autonomy &amp; Mobility</button>
-<button type="button" class="app-cluster-btn" data-filter-cluster="Industrial, Grid &amp; Environment" aria-pressed="false">Industrial &amp; Grid</button>
-<button type="button" class="app-cluster-btn" data-filter-cluster="Security, Hazard &amp; Finance" aria-pressed="false">Security &amp; Finance</button>
-<button type="button" class="app-cluster-btn" data-filter-cluster="Science, Math &amp; Brain-Scale" aria-pressed="false">Science &amp; Brain-Scale</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Biomedical &amp; Healthcare" aria-pressed="false">I. Biomedical (1)</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Sensing &amp; Consumer Edge" aria-pressed="false">II. Sensing &amp; Edge (5)</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Autonomy &amp; Mobility" aria-pressed="false">III. Autonomy &amp; Mobility (4)</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Science, Math &amp; Brain-Scale" aria-pressed="false">IV. Science &amp; Brain-Scale (4)</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Industrial, Grid &amp; Environment" aria-pressed="false">V. Industrial &amp; Grid (6)</button>
+<button type="button" class="app-cluster-btn" data-filter-cluster="Security, Hazard &amp; Finance" aria-pressed="false">VI. Security &amp; Finance (4)</button>
+</div>
+</div>
+
+<div class="app-explorer__filter-row">
+<span class="app-explorer__filter-label">{{ partial "icon.html" (dict "style" "solid" "name" "filter" "class" "w-3.5 h-3.5") }}<span>Substrate:</span></span>
+<div class="app-explorer__btn-group" role="group" aria-label="Filter by architectural substrate">
+<button type="button" class="app-substrate-btn is-active" data-filter-substrate="all" aria-pressed="true">All Substrates</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="digital-snn" aria-pressed="false">Digital SNN</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="mixed-signal" aria-pressed="false">Mixed-Signal Analog</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="event-vision" aria-pressed="false">Event Vision</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="aimc" aria-pressed="false">AIMC / Memristive / OECT</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="photonic" aria-pressed="false">Photonic</button>
+<button type="button" class="app-substrate-btn" data-filter-substrate="analog-non-spiking" aria-pressed="false">Analog Non-Spiking</button>
 </div>
 </div>
 
 <div class="app-explorer__status-row">
-<p id="app-explorer-count" class="app-explorer__count" role="status" aria-live="polite">Showing all 24 application verticals</p>
+<p id="app-explorer-count" class="app-explorer__count" role="status" aria-live="polite">Showing all 24 application verticals &middot; Click any vertical to jump to its deep dive</p>
+<div class="app-explorer__status-actions">
 <button type="button" id="app-explorer-reset" class="app-explorer__reset hidden">{{ partial "icon.html" (dict "style" "solid" "name" "rotate-left" "class" "w-3.5 h-3.5") }}<span>Reset filters</span></button>
+<div class="app-view-toggle" role="group" aria-label="Explorer layout view">
+<button type="button" class="app-view-btn is-active" data-view-mode="table" aria-pressed="true">{{ partial "icon.html" (dict "style" "solid" "name" "table" "class" "w-3.5 h-3.5") }}<span>Table</span></button>
+<button type="button" class="app-view-btn" data-view-mode="cards" aria-pressed="false">{{ partial "icon.html" (dict "style" "solid" "name" "table-cells-large" "class" "w-3.5 h-3.5") }}<span>Cards</span></button>
+</div>
+</div>
 </div>
 </div>
 
@@ -40,5 +69,6 @@
 {{ .Inner }}
 
 </div>
-<p id="app-explorer-empty" class="app-explorer__empty hidden not-prose">No verticals match the active filters. Try clearing a keyword or switching clusters.</p>
+<div id="app-explorer-cards-wrap" class="app-explorer__cards-wrap not-prose" hidden></div>
+<p id="app-explorer-empty" class="app-explorer__empty hidden not-prose">No verticals match the active filters. Try clearing a keyword or switching clusters or substrates.</p>
 </div>
