@@ -16,7 +16,7 @@ author:
   - "justin-riddiough"
 maintainers:
   - "justin-riddiough"
-executive_summary: "This living reference maps 24 real-world application verticals across 6 domain clusters, leading with biomedical bioelectronics, event sensors, and micropower edge devices through robotics, space, brain-scale science, industrial infrastructure, and cybersecurity. Every cited academic paper carries a verified open-reuse license (permissive CC BY or CC0, or share-alike CC BY-SA; all 123 academic papers in this edition are CC BY 4.0), with explicit architectural tags distinguishing event-driven spiking silicon, beyond-CMOS physical substrates (memristive/AIMC, organic bioelectronics, and photonics), and adjacent non-spiking boundaries."
+executive_summary: "This living reference maps 24 real-world application verticals across 6 domain clusters, leading with biomedical bioelectronics, event sensors, and micropower edge devices through robotics, space, brain-scale science, industrial infrastructure, and cybersecurity. Every cited academic paper carries a verified open-reuse license (permissive CC BY or CC0, or share-alike CC BY-SA; all 122 academic papers plus 1 science-news summary in this edition are CC BY 4.0), with explicit architectural tags distinguishing event-driven spiking silicon, beyond-CMOS physical substrates (memristive/AIMC, organic bioelectronics, and photonics), and adjacent non-spiking boundaries."
 showTableOfContents: false
 hide_header_description: true
 math: false
@@ -135,11 +135,11 @@ Compare specifications across documented commercial and academic chips in the [N
   - **[IBM TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/) / [NorthPole](/neuromorphic-computing/hardware/northpole-ibm/):** Foundational digital spiking and non-spiking near-memory inference architectures.
 - **Open software, benchmarks & NDA-free hardware:** Most researchers reproduce vertical benchmarks first via open SNN stacks and datasets in our [Software Guide](/neuromorphic-computing/software/) and [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/), turning to open RTL and FPGA platforms when evaluating hardware co-design without NDAs.[^christensen2022] Full SPDX license breakdowns and educational/classroom PCBs are tracked in the [Hardware Guide](/neuromorphic-computing/hardware/).
 
-#### Researcher Prototyping Pathways (NDA-Free & Reproducible Stacks)
+#### Researcher Prototyping Pathways (NDA-Free & Reproducible Stacks) {#open-prototyping-pathways}
 
 | Researcher Goal | Best-Fit Open Stack or Hardware | Practical Friction & Honest Limits |
 |---|---|---|
-| **Reproduce vertical benchmarks in software** | [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [Brian 2](/neuromorphic-computing/software/snn-frameworks/brian/), [NEST](/neuromorphic-computing/software/snn-frameworks/nest/), [GeNN](/neuromorphic-computing/software/snn-frameworks/genn/), [Tonic](/neuromorphic-computing/software/data-tools/tonic/), [NIR](/neuromorphic-computing/software/data-tools/neuromorphic-intermediate-representation/), [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/) | Fastest starting point for almost all 24 verticals; energy figures are simulated/proxy estimates rather than measured silicon power. |
+| **Reproduce vertical benchmarks in software** | [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [Sinabs](/neuromorphic-computing/software/snn-frameworks/sinabs/), [Rockpool](/neuromorphic-computing/software/snn-frameworks/rockpool/), [Brian 2](/neuromorphic-computing/software/snn-frameworks/brian/), [NEST](/neuromorphic-computing/software/snn-frameworks/nest/), [GeNN](/neuromorphic-computing/software/snn-frameworks/genn/), [Tonic](/neuromorphic-computing/software/data-tools/tonic/), [NIR](/neuromorphic-computing/software/data-tools/neuromorphic-intermediate-representation/), [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/) | Fastest starting point for almost all 24 verticals; energy figures are simulated/proxy estimates rather than measured silicon power. |
 | **Deploy a PyTorch/NIR SNN to an off-the-shelf FPGA without an NDA** | **[YANA](/neuromorphic-computing/hardware/yana-fzi/)** (event-driven, Dockerized Verilator, `Norse`/`NIR`, up to 1,024 neurons & 131k synapses/core on Kria KR260/KV260); **[ModNEF](/neuromorphic-computing/hardware/modnef/)** (clock-driven VHDL, `snnTorch`, Arty-Z7); **[TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/)** (static RISP bitstreams, Basys3/Cyclone V) | **Open RTL, proprietary FPGA EDA:** all require AMD Vivado or Intel Quartus for bitstreams (not Yosys/nextpnr). Offline training only; FPGA static power exceeds custom ASICs. `ModNEF` is clock-driven with strong copyleft and paper-version drift; `TENNLab FPGA` requires resynthesis per topology and uses `TENNLab Framework` rather than PyTorch. |
 | **Inspect or modify on-chip learning RTL (STDP / `e-prop`)** | **[NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/)** (Artix-7 STDP emulator via UART/`SuperNeuroMAT`); **[ODIN](/neuromorphic-computing/hardware/odin-frenkel/)** (SDSP) & **[ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/)** (`e-prop`) raw Verilog | **Circuit/algorithm scale, not large benchmarks:** `NeuroCoreX` caps at 100 LIF neurons (~305 mW est.); `ODIN`/`ReckOn` (and inference-only [tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/)) are 256-neuron single-core ASIC RTL without a NoC, requiring custom FPGA BRAM/IO wrapping and weight-mapping flows. |
 | **Study open ASIC event-vision or Sky130 tape-out IP** | PULP **[SNE](/neuromorphic-computing/hardware/sne-pulp/)** (22 nm sparse event-conv RTL); **[OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/)** (SkyWater 130 nm OpenLane/OpenRAM) + [ReRAM/Caravel Hacking Hours](/neuromorphic-computing/hacking-hours/architecting-neuromorphic-soc-reram-open-source-tools/) | **Reference tape-outs, not dev kits:** no chips sold. `SNE`'s default regression flow requires commercial Siemens ModelSim (repo inactive since Nov 2022); `OpenSpike` (2023, `GPL-3.0`) carries EDA flow version drift against current OpenLane releases. |
@@ -159,7 +159,7 @@ Maturity badges appear in both the interactive matrix and every vertical header 
 Mixed ratings (such as {{< maturity tier="deployed-proto" compact="true" >}} or {{< maturity tier="proto-early" compact="true" >}}) indicate verticals that span shipping silicon or flight-tested subsystems alongside still-conceptual frontiers. *Note: For consumer and edge verticals, **Commercial Silicon & Pilots** (shown as **Silicon & Pilots** on mixed-tier badges) reflects commercially shipping neuromorphic silicon or evaluation hardware, industrial event cameras, orbital flight tests, or operational shared research facilities targeting the use case; named OEM end-product deployments are noted explicitly where public.*
 
 {{% callout variant="info" title="Verified Open-Reuse Reference Policy & Coverage Scope" %}}
-Every academic paper cited in [Selected References](#references) carries a verified open-reuse license (permissive `CC BY` or `CC0`, or share-alike `CC BY-SA`; all 123 academic citations in this edition are `CC BY 4.0`), enabling downstream reuse, adaptation, and knowledge-graph provenance. Closed-copyright papers, `arXiv` default non-exclusive preprints, and `NC`/`ND`-restricted works are excluded. Because this policy prioritizes reusable provenance, seminal closed-access papers (including paywalled IEEE, Nature, and Science articles) and freely readable `arXiv` preprints under arXiv's default non-exclusive license are omitted by licensing rule rather than scientific merit. Vendor announcements and hardware disclosures are tracked separately as explicitly typed commercial-availability records rather than peer-reviewed evidence. Where a journal Version of Record is paywalled, the explicitly licensed `CC BY 4.0` arXiv preprint is linked and labeled accordingly. Federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, government solicitations, and open-licensed science news (`ERCIM News`) are explicitly typed and linked to verifiable public records.
+Every academic paper cited in [Selected References](#references) carries a verified open-reuse license (permissive `CC BY` or `CC0`, or share-alike `CC BY-SA`; all 122 academic papers plus 1 science-news summary; 123 `CC BY 4.0` citations in total), enabling downstream reuse, adaptation, and knowledge-graph provenance. To ensure anyone worldwide can inspect, verify, and build on every cited result without paywalls or institutional gatekeeping, this guide excludes closed-copyright papers, `arXiv` default non-exclusive preprints, and `NC`/`ND`-restricted works. Readers should note that some widely cited paywalled articles (for example in closed IEEE, Nature, or Science issues) and default-license `arXiv` preprints are intentionally omitted under this open-access standard; vendor announcements and hardware disclosures are tracked separately as explicitly typed commercial-availability records rather than peer-reviewed evidence. Where a journal Version of Record is paywalled, the explicitly licensed `CC BY 4.0` arXiv preprint is linked and labeled accordingly. Federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, government solicitations, and open-licensed science news (`ERCIM News`) are explicitly typed and linked to verifiable public records.
 {{% /callout %}}
 
 {{< applications-wayfinder >}}
@@ -260,8 +260,6 @@ One of the most extensively benchmarked biomedical SNN applications.
 
 - **Biomimetic retinal spike encoding:** Retinal prostheses incorporate neural computation models to translate visual scenes into artificial spike trains aimed at restoring functional visual perception.[^fncel2022retina]
 
-> **Open reproducibility & prototyping:** Start with public clinical datasets (`CHB-MIT`, `MIT-BIH`, and [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/) biosignal tasks) trained in open PyTorch SNN stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/)). Off-the-shelf FPGAs (such as [YANA](/neuromorphic-computing/hardware/yana-fzi/) or clock-driven [ModNEF](/neuromorphic-computing/hardware/modnef/), both requiring Vivado) can test compact benchtop SNN classifiers without an NDA, but do not match implantable microwatt thermal envelopes.
-
 #### 1.5 Cardiac Monitoring (ECG/PPG) {#cardiac-monitoring}
 
 {{< maturity tier="proto" compact="true" >}}
@@ -296,6 +294,8 @@ Literature searches in psychiatry frequently return false positives where *"neur
 - <span id="drug-development"></span>**Drug development & disease modeling:** Simulating aberrant network synchronization (e.g., ictal epileptiform oscillations or neurodegenerative synaptic loss) on brain-scale neuromorphic hardware as a rapid *in silico* assay for target discovery and therapeutic perturbation testing (overlapping with [Section 11](#neuroscience-connectomics) and the [Biohybrid / Wetware Sidebar](#biohybrid-sidebar)).
 - **Emerging & conceptual frontiers:** Adaptive respiratory pacing, flexible gut/enteric sensing, skin-to-skin haptic communication, telepresence surgical haptics, and speculative long-horizon topics (cognitive enhancement, brain-to-brain interfaces) remain conceptual/future work.
 
+> **Open reproducibility & prototyping:** Start with public clinical datasets (`CHB-MIT`, `MIT-BIH`, and [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/)'s NHP motor-prediction and EEG motor-imagery benchmarks) trained in open PyTorch SNN stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/)). Off-the-shelf FPGAs ([YANA](/neuromorphic-computing/hardware/yana-fzi/), [ModNEF](/neuromorphic-computing/hardware/modnef/); see [EDA/scale limits](#open-prototyping-pathways)) can test compact benchtop SNN classifiers without an NDA, but do not match implantable microwatt thermal envelopes.
+
 ## Part II: Sensing, Audio & Consumer Edge Platforms {#part-sensing-edge}
 
 Four of these five verticals represent the closest commercial entry points for neuromorphic engineering (with photonics pursuing longer-horizon telecom and RF links): asynchronous sensors eliminate redundant data capture at the physical transducer, while sub-milliwatt edge chips deliver always-on audio, vision, and optical processing directly on device.
@@ -325,8 +325,6 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Optical vibration audio & speech recovery (Event2Audio):** Event cameras capturing laser-illuminated surface micro-vibrations recover intelligible multi-source audio and speech near real time without microphones, eliminating acoustic echo and enabling noisy or underwater sensing.[^cai2025event2audio]
 - **Human-centered analysis & 3D reconstruction:** Dedicated open-access reviews cover event-based face, gaze, gesture, and body analysis,[^adra2025] while neural 3D rendering pipelines combine event streams with Neural Radiance Fields (NeRF) and Event-Enhanced 3D Gaussian Splatting (E2GS) for blur-free novel view synthesis.[^deguchi2024e2gs]
 
-> **Open reproducibility & prototyping:** Build event-camera pipelines with open data tools ([Tonic](/neuromorphic-computing/software/data-tools/tonic/), [Faery](/neuromorphic-computing/software/data-tools/faery/), [AEStream](/neuromorphic-computing/software/data-tools/aestream/)) paired with [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), and [NIR](/neuromorphic-computing/software/data-tools/neuromorphic-intermediate-representation/). For NDA-free hardware testing, [YANA](/neuromorphic-computing/hardware/yana-fzi/) offers event-driven inference on Kria FPGAs (Vivado needed for bitstreams), while PULP's [SNE](/neuromorphic-computing/hardware/sne-pulp/) and [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) serve strictly as open-RTL / open-PDK architectural references (`SNE` defaults to commercial ModelSim and has been inactive since Nov 2022).
-
 #### 2.2 Integrated Wearable Eye & Pupil Tracking {#eye-pupil-tracking}
 
 {{< maturity tier="proto" compact="true" >}}
@@ -341,6 +339,8 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Drift-resilient olfaction:** Neuromorphic machine-olfaction frameworks address turbulent plume dynamics, temporal spike coding, and chemosensor drift across repeated exposures.[^dennler2025olfaction]
 - **Biosensor & diagnostics crossover:** Organic field-effect and electrochemical transistors (OFET/EGOFET/OECT) functionalized with receptors such as antibodies or aptamers are explored for point-of-care protein biomarker detection (e.g., HER2) alongside gas sensing and neuromorphic devices.[^niu2023oect]
 
+> **Open reproducibility & prototyping:** Build event-camera pipelines with open data tools ([Tonic](/neuromorphic-computing/software/data-tools/tonic/), [Faery](/neuromorphic-computing/software/data-tools/faery/), [AEStream](/neuromorphic-computing/software/data-tools/aestream/)) paired with [Sinabs](/neuromorphic-computing/software/snn-frameworks/sinabs/) (open-source Speck/DVS PyTorch stack), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), and [NIR](/neuromorphic-computing/software/data-tools/neuromorphic-intermediate-representation/). For NDA-free hardware testing, see [YANA](/neuromorphic-computing/hardware/yana-fzi/) for event-driven FPGA inference and [SNE](/neuromorphic-computing/hardware/sne-pulp/) / [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) strictly as open-RTL/open-PDK architectural references (see [EDA/scale limits](#open-prototyping-pathways)).
+
 ### 3. Audio, Speech & Natural Language Processing {#audio-speech-nlp}
 
 {{< vertical-meta maturity="deployed-proto" cluster="Sensing & Consumer Edge" drivers="Sub-mW always-on wake word, local privacy-preserving voice UI, low-latency denoising" substrates="Digital SNN; Analog Non-Spiking ML; Hybrid SNN + MCU" guides="Xylo|/neuromorphic-computing/hardware/xylo-synsense/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/;Akida|/neuromorphic-computing/hardware/akida-brainchip/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
@@ -354,8 +354,6 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Lightweight delay-learned spiking KWS:** Convolutional SNNs combining streamable Mel-to-Spike encoding with learnable synaptic delays achieve 94.37% (GSC-V1), 92.87% (GSC-V2), and 99.10% (Heidelberg Digits) using only 64K–68K parameters.[^li2026kws]
 - **Sub-microwatt clock- and power-gated KWS:** Spike-driven clock- and power-gated SNN classifiers target always-on sub-microwatt IoT keyword spotting and wake-up.[^chundi2021kws]
 - **Commercial edge audio silicon:** Shipping ultra-low-power chips—[SynSense Xylo Audio 2](/neuromorphic-computing/hardware/xylo-synsense/), [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/) (0.5 mW typical; vendor-reported 400 µW for audio scene classification), [BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/), and Aspinity AML100 (<20 µA always-on, *analog non-spiking boundary*)—target always-on wake-word detection and voice activity detection (VAD) without background cloud recording.[^edgechips2026]
-
-> **Open reproducibility & prototyping:** Benchmark temporal audio on open datasets (`SHD`, `GSC`, `N-DNS`, and [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/) keyword-spotting tracks) using [Tonic](/neuromorphic-computing/software/data-tools/tonic/) with [Norse](/neuromorphic-computing/software/snn-frameworks/norse/) or [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/). For NDA-free hardware evaluation, [YANA](/neuromorphic-computing/hardware/yana-fzi/) is directly benchmarked on SHD on Kria KR260/KV260 via `Norse`/`NIR` (Vivado needed for bitstreams), while [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) is a raw 256-neuron ASIC Verilog reference for on-chip `e-prop` KWS requiring custom FPGA wrapping.
 
 #### 3.2 Real-Time Speech Enhancement & Noise Suppression {#speech-enhancement}
 
@@ -374,6 +372,8 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 {{< maturity tier="early" compact="true" >}}
 
 - Early-stage spiking demonstrations in sentiment analysis, document classification, and sequence modeling remain substantially less mature than edge audio processing and distinct from the LLM-on-neuromorphic frontier in [Section 13.1](#llm-inference).
+
+> **Open reproducibility & prototyping:** Benchmark temporal audio on open datasets (`SHD`, `GSC`, `N-DNS`, and [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/) keyword-spotting tracks) using [Tonic](/neuromorphic-computing/software/data-tools/tonic/) with [Rockpool](/neuromorphic-computing/software/snn-frameworks/rockpool/) (open-source Xylo/audio stack), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), or [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/). For NDA-free hardware evaluation, see [YANA](/neuromorphic-computing/hardware/yana-fzi/) (SHD-benchmarked event-driven FPGA) and [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (on-chip `e-prop` KWS RTL reference; see [EDA/scale limits](#open-prototyping-pathways)).
 
 ### 4. Commercial High-Speed Imaging, Hearables & Assistive HCI {#imaging-hearables-hci}
 
@@ -401,7 +401,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 - **Static ASL recognition on Intel Loihi:** SNNs on [Intel Loihi](/neuromorphic-computing/hardware/loihi-intel/) achieve 99.30% (Alphabet) and 99.03% (Digits) accuracy at 20.64x lower power (4.10x lower energy) than an Intel Neural Compute Stick 2.[^mohammadi2022asl]
 - **Event-based ASL on SpiNNaker:** An end-to-end pipeline pairing a spiking visual-attention (`sVA`) ROI front-end *(validated on Apple M4 MPS at 68.29 ± 6.19 ms)* with a compact SNN classifier deployed on SpiNNaker achieves 92.27% accuracy in simulation and 83.1% on hardware at 3 ms classifier latency and ~0.565 mW *estimated dynamic synaptic power (computed from spike counts, excluding SpiNNaker board idle and baseline service power)*.[^liskova2026asl]
 
-> **Open reproducibility & prototyping:** Start DVS gesture experiments with [Tonic](/neuromorphic-computing/software/data-tools/tonic/) paired with [Norse](/neuromorphic-computing/software/snn-frameworks/norse/) or [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/). [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (raw 256-neuron `e-prop` Verilog) and [SNE](/neuromorphic-computing/hardware/sne-pulp/) (22 nm sparse event-conv RTL, ModelSim testbench) serve as inspectable open-RTL gesture references rather than turnkey kits.
+> **Open reproducibility & prototyping:** Start DVS gesture experiments with [Tonic](/neuromorphic-computing/software/data-tools/tonic/) paired with [Sinabs](/neuromorphic-computing/software/snn-frameworks/sinabs/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), or [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/). [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) and [SNE](/neuromorphic-computing/hardware/sne-pulp/) serve as inspectable open-RTL gesture references rather than turnkey kits (see [EDA/scale limits](#open-prototyping-pathways)).
 
 ### 5. Consumer Electronics, Wearables & IoT {#consumer-iot}
 
@@ -414,7 +414,7 @@ Consumer and IoT deployments pull directly from the enabling silicon and benchma
 - **AR/VR smart glasses:** Event-based eye tracking on Speck ([Section 2.2](#eye-pupil-tracking))[^simpsi2026spell] and the Prophesee-Tobii eyewear collaboration ([Section 4.3](#smart-eyewear-hci)).[^visionvendors2026]
 - **Smart home & IoT presence sensing:** Always-on local event-based anomaly and radar presence detection (including vendor-reported 600 µW radar-based presence detection on Pulsar) without continuous video streaming.[^edgechips2026]
 
-> **Open reproducibility & prototyping:** Labs prototyping always-on classifiers before ordering commercial dev kits (`Pulsar`, `Xylo`, `Akida`) can benchmark compact quantized SNNs in [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/) or [Norse](/neuromorphic-computing/software/snn-frameworks/norse/) and synthesize FPGA inference baselines via [YANA](/neuromorphic-computing/hardware/yana-fzi/) (event-driven, Vivado), [ModNEF](/neuromorphic-computing/hardware/modnef/) (clock-driven, Vivado), or [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) (static RISP bitstreams via Vivado/Quartus and `TENNLab Framework`), noting that FPGA static power exceeds sub-milliwatt commercial ASICs.
+> **Open reproducibility & prototyping:** Labs prototyping always-on classifiers before ordering commercial dev kits (`Pulsar`, `Xylo`, `Akida`) can benchmark compact quantized SNNs in [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [Rockpool](/neuromorphic-computing/software/snn-frameworks/rockpool/), or [Sinabs](/neuromorphic-computing/software/snn-frameworks/sinabs/), and synthesize pre-silicon FPGA baselines via [YANA](/neuromorphic-computing/hardware/yana-fzi/), [ModNEF](/neuromorphic-computing/hardware/modnef/), or [TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) (see [EDA/scale limits](#open-prototyping-pathways); FPGA static power exceeds sub-milliwatt commercial ASICs).
 
 ### 6. Ultrafast Optical Signal Processing {#neuromorphic-photonics}
 
@@ -468,8 +468,6 @@ Embodied intelligence is a natural home for neuromorphic hardware because biolog
 - **Spiking CPG locomotion:** Central pattern generators (CPGs) deployed on SpiNNaker and Intel Loihi boards control simulated lamprey swimming locomotion.[^angelidis2021]
 - **Neuromorphic signal filtering:** Spike-domain filters process low-latency robot sensor streams.[^garciasebastian2022]
 
-> **Open reproducibility & prototyping:** Robotics groups can start with open control stacks ([Nengo](/neuromorphic-computing/software/snn-frameworks/nengo/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/)) and deploy event-driven inference on the **AMD Kria KR260 Robotics Starter Kit** via [YANA](/neuromorphic-computing/hardware/yana-fzi/) (`Norse`/`NIR` and Vivado; offline training). [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) serves strictly as a raw 256-neuron open-RTL `e-prop` navigation reference.
-
 #### 7.3 Drones & UAVs: Vision and Flight Control
 
 {{< maturity tier="proto" compact="true" >}}
@@ -479,8 +477,6 @@ One of the most active end-to-end robotics frontiers.
 - **Event-based UAV perception & control:** Systematic reviews of event-camera UAV systems highlight microsecond visual odometry, agile obstacle avoidance, high-dynamic-range flight, and onboard spiking perception-to-control pipelines.[^akanbi2026uav]
 - **Spiking optical flow:** Stateless convolutional SNNs estimate dense optical flow directly from event-camera streams using lightweight architectures (~1.2M parameters).[^cuadrado2023of]
 - **Airborne beacon tracking & drone detection:** Event-based spiking optical-flow pipelines enable simultaneous optical beacon identification and tracking on simulated inspection drones,[^vonarnim2024uav] while magnocellular-inspired SNNs extract motion cues for low-latency drone detection.[^zheng2025drone]
-
-> **Open-RTL nano-UAV vision reference:** ETH Zurich and University of Bologna's [SNE](/neuromorphic-computing/hardware/sne-pulp/) was co-integrated inside the 22 nm FD-SOI RISC-V **Kraken** SoC for heterogeneous event-camera and frame-based perception on nano-UAVs. Treat it as an academic open-RTL architectural reference (default ModelSim testbench, inactive since Nov 2022) rather than a flyable dev board.
 
 #### 7.4 Underwater & Maritime Robotics {#underwater-robotics}
 
@@ -500,6 +496,8 @@ One of the most active end-to-end robotics frontiers.
 
 - Mobile robots using neuromorphic electronic noses for real-time chemical plume tracking and gas-source localization remain early lab prototypes (see [Section 2.3](#olfactory-sensing)).[^tayarani2021][^dennler2025olfaction]
 
+> **Open reproducibility & prototyping:** Robotics groups can start with open control stacks ([Nengo](/neuromorphic-computing/software/snn-frameworks/nengo/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/)) and deploy event-driven inference on the AMD Kria KR260 Robotics Starter Kit via [YANA](/neuromorphic-computing/hardware/yana-fzi/). For open-RTL architectural references (not turnkey boards), see [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/) (`e-prop` navigation) and PULP's [SNE](/neuromorphic-computing/hardware/sne-pulp/) (Kraken nano-UAV event-vision SoC; see [EDA/scale limits](#open-prototyping-pathways)).
+
 ### 8. Space & Aerospace {#space-aerospace}
 
 {{< vertical-meta maturity="deployed-proto" cluster="Autonomy & Mobility" drivers="Extreme SWaP, limited downlink bandwidth, HDR orbital optics, radiation environments" substrates="Space-Modified DAVIS Cameras; Digital SNN; RRAM (research)" guides="Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
@@ -512,8 +510,6 @@ Space systems combine extreme SWaP limits, tight downlink bandwidth, high-dynami
 
 - **AFRL spaceflight programs:** The U.S. Air Force Research Laboratory's Neuromorphic Computing Intelligence Systems+ (NICS+) 6.2 program targets on-system learning in space and airborne platforms, alongside the FalconSAT-X AI Neuromorphic-computing Technology Experiment (ANTE).[^afrl2024space]
 - **Radiation resilience & RRAM bottlenecks:** Neuromorphic architectures are actively investigated for space fault tolerance via inherently parallel redundancy, information-theoretic error detection and masking, and error-correcting memory modules (as incorporated in Loihi),[^afrl2024space] while memristive/RRAM in-memory payloads remain constrained for flight qualification by thermal sensitivity and device non-idealities.
-
-> **Open reproducibility & prototyping:** Orbital sensing work can build on the public `EBSSA` space-situational-awareness dataset ([Section 8.4](#space-aerospace)) and open event-data tools ([Tonic](/neuromorphic-computing/software/data-tools/tonic/), [Faery](/neuromorphic-computing/software/data-tools/faery/)). Because pre-flight SEU/TMR fault-injection studies require inspectable RTL unavailable in black-box ASICs, open-RTL baselines ([TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/), [ODIN](/neuromorphic-computing/hardware/odin-frenkel/)/[tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/)) can be studied on lab FPGAs, though none are flight-qualified rad-hard silicon.
 
 #### 8.2 Satellite Communications & Earth-Observation Edge Compute {#satcom-earth-observation}
 
@@ -541,6 +537,8 @@ Space systems combine extreme SWaP limits, tight downlink bandwidth, high-dynami
 {{< maturity tier="early" compact="true" >}}
 
 - Aircraft fault detection, autonomous navigation, and cockpit assistance remain early-stage conceptual areas with limited public engineering validation.
+
+> **Open reproducibility & prototyping:** Orbital sensing work can build on the public `EBSSA` space-situational-awareness dataset and open event-data tools ([Tonic](/neuromorphic-computing/software/data-tools/tonic/), [Faery](/neuromorphic-computing/software/data-tools/faery/)). Because pre-flight SEU/TMR fault-injection studies require inspectable RTL unavailable in black-box ASICs, open-RTL baselines ([TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/), [ODIN](/neuromorphic-computing/hardware/odin-frenkel/)/[tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/)) can be studied on lab FPGAs (see [EDA/scale limits](#open-prototyping-pathways); none are flight-qualified rad-hard silicon).
 
 ### 9. Automotive & Autonomous Vehicles {#automotive-av}
 
@@ -574,6 +572,8 @@ Space systems combine extreme SWaP limits, tight downlink bandwidth, high-dynami
 {{% callout variant="caveat" title="Functional-Safety Bottleneck: ISO 26262 & SOTIF" %}}
 Co-locating neuromorphic cores inside camera, radar, or tire modules minimizes data transport and thermal overhead. However, ISO 26262 / SOTIF functional-safety certification frameworks for asynchronous spiking hardware remain immature, confining near-term automotive adoption to advisory DMS, comfort, and auxiliary ADAS perception rather than primary safety-of-life actuation.
 {{% /callout %}}
+
+> **Open reproducibility:** Event-based automotive perception can be benchmarked directly on the public `GEN1` and `1MP` datasets via [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/)'s Event Camera Object Detection leaderboard, paired with [Tonic](/neuromorphic-computing/software/data-tools/tonic/), [Faery](/neuromorphic-computing/software/data-tools/faery/), and open PyTorch SNN stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [Sinabs](/neuromorphic-computing/software/snn-frameworks/sinabs/)).
 
 ### 10. Maritime & Underwater {#maritime-underwater}
 
@@ -625,7 +625,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 - **BrainScaleS-2 (Heidelberg / EBRAINS):** Mixed-signal analog single-chip (HICANN-X) architecture emulating multi-compartment biological neurons and STDP at ~1,000x biological real time, compressing days of biological learning, sleep consolidation, and structural plasticity into minutes (or hours into seconds).[^christensen2022]
 
-> **Open reproducibility & small-circuit plasticity testbeds:** Most labs start with open neuroscience simulators ([Brian 2](/neuromorphic-computing/software/snn-frameworks/brian/), [NEST](/neuromorphic-computing/software/snn-frameworks/nest/), [GeNN](/neuromorphic-computing/software/snn-frameworks/genn/)) and public connectomes such as *Drosophila* `FlyWire`. For white-box on-chip STDP or Izhikevich circuit dynamics directly in RTL (not brain-scale emulation), see ORNL's [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/) (100 LIF neurons, Artix-7 Vivado, `SuperNeuroMAT` UART readout) and [ODIN](/neuromorphic-computing/hardware/odin-frenkel/) (256-neuron raw ASIC Verilog). Educators seeking low-cost classroom or outreach neuron PCBs can browse the [Neuromorphic Hardware Guide](/neuromorphic-computing/hardware/).
+> **Open reproducibility & small-circuit plasticity testbeds:** Most labs start with open neuroscience simulators ([Brian 2](/neuromorphic-computing/software/snn-frameworks/brian/), [NEST](/neuromorphic-computing/software/snn-frameworks/nest/), [GeNN](/neuromorphic-computing/software/snn-frameworks/genn/)) and public connectomes such as *Drosophila* `FlyWire`. For white-box on-chip STDP or Izhikevich circuit dynamics directly in RTL (not brain-scale emulation), see ORNL's [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/) and [ODIN](/neuromorphic-computing/hardware/odin-frenkel/) (small-circuit testbeds; see [EDA/scale limits](#open-prototyping-pathways)). Educators seeking low-cost classroom or outreach neuron PCBs can browse the [Neuromorphic Hardware Guide](/neuromorphic-computing/hardware/).
 
 ### 12. Non-Cognitive Mathematical & Scientific Computing {#non-cognitive-science}
 
@@ -680,7 +680,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 - **High-Energy Physics: True spiking collider filters:** Evolutionary spiking neural networks designed for HL-LHC smart-pixel on-sensor filtering achieve ~91% signal efficiency with roughly half the parameters of a comparable deep neural network for transverse-momentum particle track rejection.[^kulkarni2023hep]
 - **Climate & weather modeling:** Exploratory SNN research investigates low-energy climate-pattern emulation *(distinct from standard deep-learning weather models such as NeuralGCM and Aurora)*.
 
-> **Open reproducibility:** Evaluate sparse and spiking model baselines in [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/) and open training stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [GeNN](/neuromorphic-computing/software/snn-frameworks/genn/)).
+> **Open reproducibility:** Profile sparse and spiking model footprints using [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/)'s sparsity and operation-count metrics harness alongside open training stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [GeNN](/neuromorphic-computing/software/snn-frameworks/genn/)).
 
 ### 14. Fundamental Physics Beyond Colliders: Radio Astronomy & Quantum Systems {#radio-astronomy-quantum}
 
@@ -700,6 +700,8 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 - **Quantum many-body physics *(AIMC non-spiking ANN boundary)*:** Analog in-memory computing architectures benchmarked for evaluating 2D quantum many-body ground states via neural-network wavefunctions.[^aplml2023]
 - **Quantum neuromorphic & reservoir computing:** Coherently coupled quantum oscillators,[^dudas2023qrc] experimental circuit-QED superconducting-resonator quantum reservoirs (read out via an ancilla qubit),[^carles2026qrc] and noisy/memory-augmented quantum reservoir architectures[^burgess2025qrc][^ercim2026] harness quantum Hilbert-space dynamics for temporal signal processing.
 - **Cryogenic & superconducting spiking hardware:** Josephson-junction Single Flux Quantum (SFQ) synaptic weighting circuits[^schneider2020sfq] and bio-inspired superconducting spiking neurons operating at picosecond, attojoule energy scales[^schegolev2023jj] are researched for ultra-low-dissipation control and readout directly inside cryogenic dilution refrigerators.
+
+> **Open reproducibility:** Radio-astronomy RFI and transient SNN pipelines can be prototyped in open PyTorch stacks including [Rockpool](/neuromorphic-computing/software/snn-frameworks/rockpool/) (the open-source deployment stack for Xylo hardware), [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), and [Norse](/neuromorphic-computing/software/snn-frameworks/norse/).
 
 ## Part V: Industrial, Infrastructure & Environmental Operations {#part-industrial-infrastructure}
 
@@ -793,6 +795,8 @@ Suggested Alt Text: Five-lane horizontal diagram depicting always-on neuromorphi
 While smart-city infrastructure is frequently cited as a long-term target for event-based vision and edge AI, publicly verifiable, peer-reviewed city-scale deployment outcomes remain sparse.
 {{% /callout %}}
 
+> **Open reproducibility:** Urban event-vision traffic pipelines can be reproduced on the public `MEVDT` and `eTraM` datasets using [Tonic](/neuromorphic-computing/software/data-tools/tonic/) and [Faery](/neuromorphic-computing/software/data-tools/faery/) with open PyTorch SNN frameworks.
+
 ### 19. Geosciences, Civil Infrastructure & Ecological Conservation {#geosciences-ecology}
 
 {{< vertical-meta maturity="proto" cluster="Industrial, Grid & Environment" drivers="Remote battery longevity, reduced continuous waveform/video streaming" substrates="Digital SNN; Stereo Event Vision" guides="Loihi|/neuromorphic-computing/hardware/loihi-intel/;Loihi 2|/neuromorphic-computing/hardware/loihi-2-intel/" >}}
@@ -815,6 +819,8 @@ While smart-city infrastructure is frequently cited as a long-term target for ev
 
 - **Event-camera insect monitoring traps:** Field-deployed stereo event-camera setups (DVS-StereoInsect) capture fast-moving insects without motion blur for foreground-background segmentation and biodiversity tracking at drastically lower data rates than high-frame-rate video traps.[^gebler2026insect]
 - *(See also [Section 8.2](#satcom-earth-observation) for orbital Earth-observation edge filtering.)*
+
+> **Open reproducibility:** Distributed geophysical and ecological sensing benchmarks can be replicated on public `OpenFWI` seismic and `DVS-StereoInsect` event datasets using [Tonic](/neuromorphic-computing/software/data-tools/tonic/) and [snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/) / [Norse](/neuromorphic-computing/software/snn-frameworks/norse/).
 
 ### 20. Agriculture & Environmental Monitoring {#agriculture-environmental}
 
@@ -850,7 +856,7 @@ Suggested Alt Text: Four-quadrant diagram showing neuromorphic cybersecurity and
 
 ### 21. Defense, Military, Security & Cybersecurity {#defense-cybersecurity}
 
-{{< vertical-meta maturity="proto" cluster="Security, Hazard & Finance" drivers="Flat scaling on deep-packet inspection, duty-cycled edge wake-up, wideband RF latency" substrates="Digital SNN; Event Vision; RF-Photonic DNN (boundary)" guides="Lava|/neuromorphic-computing/software/snn-frameworks/lava/;Data Tools|/neuromorphic-computing/software/data-tools/" >}}
+{{< vertical-meta maturity="proto" cluster="Security, Hazard & Finance" drivers="Flat scaling on deep-packet inspection, duty-cycled edge wake-up, wideband RF latency" substrates="Digital SNN; Event Vision; RF-Photonic DNN (boundary)" guides="Data Tools|/neuromorphic-computing/software/data-tools/" >}}
 
 #### 21.1 Network Intrusion & Edge Anomaly Detection
 
@@ -873,6 +879,8 @@ Suggested Alt Text: Four-quadrant diagram showing neuromorphic cybersecurity and
 
 - **Large-scale swarm coordination & cyber-twins:** Defense roadmap discussions propose neuromorphic processors to ease the SWaP/energy wall of autonomous ISR, maritime situational awareness, and counter-swarm coordination, alongside conceptual "Neuromorphic Cyber-Twin" defense architectures, though open peer-reviewed field validations remain scarce.
 
+> **Open reproducibility:** With Intel's `Lava` archived (May 2026), intrusion-detection benchmarks on public `UNSW-NB15` traffic traces and event-surveillance pipelines can be reproduced on actively maintained open stacks ([snnTorch](/neuromorphic-computing/software/snn-frameworks/snntorch/), [Norse](/neuromorphic-computing/software/snn-frameworks/norse/), [Tonic](/neuromorphic-computing/software/data-tools/tonic/)).
+
 ### 22. Hardware Security, Cryptography & Adversarial Edge Threats {#hardware-security}
 
 {{< vertical-meta maturity="proto-early" cluster="Security, Hazard & Finance" drivers="Physical randomness for cryptographic roots of trust; defending edge SNN silicon" substrates="RRAM / Diffusive & SnTe Memristors; Analog/Digital SNN" >}}
@@ -894,7 +902,7 @@ As neuromorphic silicon enters edge and safety-critical deployment, dedicated ha
 - **Voltage fault-injection attacks:** Fault injection can disrupt spiking execution flow and ferroelectric/memristive synaptic states.[^nagarajan2022fi]
 - **Side-channel IP extraction (SCANN):** Demonstrates how power and timing side-channel traces from analog spiking neurons can reverse-engineer proprietary synaptic weights and membrane thresholds unless protected by masking or balanced circuit countermeasures.[^nagarajan2023scann]
 
-> **Open reproducibility & white-box security auditing:** Reproducing fault-injection,[^nagarajan2022fi] side-channel masking,[^nagarajan2023scann] and SNN Trojan countermeasures requires inspectable RTL, SRAM macro layouts, or physical FPGA power rails. [ODIN](/neuromorphic-computing/hardware/odin-frenkel/)/[tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/) (raw Verilog), [YANA](/neuromorphic-computing/hardware/yana-fzi/)/[ModNEF](/neuromorphic-computing/hardware/modnef/) (FPGA RTL via Vivado), and [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) (2023 SkyWater 130 nm OpenLane/OpenRAM tape-out artifact) give security researchers transparent white-box targets to instrument directly.
+> **Open reproducibility & white-box security auditing:** Reproducing fault-injection,[^nagarajan2022fi] side-channel masking,[^nagarajan2023scann] and SNN Trojan countermeasures requires inspectable RTL, SRAM macro layouts, or physical FPGA power rails. [ODIN](/neuromorphic-computing/hardware/odin-frenkel/)/[tinyODIN](/neuromorphic-computing/hardware/tinyodin-frenkel/), [YANA](/neuromorphic-computing/hardware/yana-fzi/)/[ModNEF](/neuromorphic-computing/hardware/modnef/), and [OpenSpike](/neuromorphic-computing/hardware/openspike-ucsc/) give security researchers transparent white-box targets to instrument directly (see [EDA/scale limits](#open-prototyping-pathways)).
 
 ### 23. Nuclear, Radiation & Hazard Detection {#nuclear-radiation}
 
@@ -907,13 +915,13 @@ As neuromorphic silicon enters edge and safety-critical deployment, dedicated ha
 - **Memristor crossbars + Locally Competitive Algorithm (LCA) *(memristive AIMC crossbar + sparse-coding LCA substrate)*:** Comparative architectural evaluations identify memristor cross-point arrays running sparse-coding LCA models as a leading hardware candidate for low-power portable radionuclide identification at ports, airports, and borders.[^pmcrad2024]
 - **ORNL embedded neuromorphic radiation detectors:** Oak Ridge National Laboratory's DOE-funded neuromorphic radiation detector program (PD3Ra) developed ultra-low-power, compact spiking neural networks for real-time gamma-ray anomaly detection on embedded edge hardware while idling between photon events.[^ghawaly2024osti]
 
-> **Open reproducibility & prototyping:** While ORNL's `PD3Ra` program targets embedded detector hardware, open FPGA tooling from the same UTK/ORNL research lineage ([TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) static RISP bitstreams via Vivado/Quartus and `TENNLab Framework`, and [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/) for 100-neuron STDP co-design via Vivado/`SuperNeuroMAT`) lets labs inspect compact embedded SNN synthesis flows without NDA silicon. Neither is a turnkey field radiation instrument.
-
 #### 23.2 Critical Infrastructure & Nuclear Physics Crossovers
 
 {{< maturity tier="proto" compact="true" >}}
 
 - See [Section 15.4](#critical-ics) for spiking critical-infrastructure ICS defense and [Section 12.1](#pde-physics-simulation) for neuromorphic PDE solvers on Intel Loihi 2.
+
+> **Open reproducibility & prototyping:** While ORNL's `PD3Ra` program targets embedded detector hardware, open FPGA tooling from the same UTK/ORNL research lineage ([TENNLab FPGA](/neuromorphic-computing/hardware/tennlab-fpga/) and [NeuroCoreX](/neuromorphic-computing/hardware/neurocorex-ornl/); see [EDA/scale limits](#open-prototyping-pathways)) lets labs inspect compact embedded SNN synthesis flows without NDA silicon. Neither is a turnkey field radiation instrument.
 
 ### 24. Finance, Banking & Insurance (BFSI) {#finance-bfsi}
 
@@ -968,7 +976,7 @@ This guide is maintained under the Open Neuromorphic Content Taxonomy Initiative
 
 ## Selected References {#references}
 
-*Every academic publication listed below carries a verified open-reuse license (permissive `CC BY` / `CC0` or share-alike `CC BY-SA`; all 123 academic papers below are `CC BY 4.0`) permitting reuse, adaptation, and redistribution with attribution. Where a publisher's Version of Record is closed, the license label explicitly designates the linked `arXiv` preprint as the open-licensed artifact. U.S. federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, solicitations, open-licensed science news, and vendor disclosures are explicitly labeled by source type. Note that open-access licenses do not automatically cover third-party figures or excerpts within an article; verify figure-level credit lines before reusing individual illustrations.*
+*Every academic publication listed below carries a verified open-reuse license (permissive `CC BY` / `CC0` or share-alike `CC BY-SA`; all 122 academic papers plus 1 science-news summary below are `CC BY 4.0`) permitting reuse, adaptation, and redistribution with attribution. Where a publisher's Version of Record is closed, the license label explicitly designates the linked `arXiv` preprint as the open-licensed artifact. U.S. federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, solicitations, open-licensed science news, and vendor disclosures are explicitly labeled by source type. Note that open-access licenses do not automatically cover third-party figures or excerpts within an article; verify figure-level credit lines before reusing individual illustrations.*
 
 [^christensen2022]: Christensen, D. V. et al. "2022 roadmap on neuromorphic computing and engineering." *Neuromorphic Computing and Engineering* 2(2), 022501 (2022). [doi:10.1088/2634-4386/ac4a83](https://doi.org/10.1088/2634-4386/ac4a83) | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
