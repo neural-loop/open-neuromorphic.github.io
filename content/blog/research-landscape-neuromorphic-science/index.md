@@ -4,6 +4,7 @@ date: 2026-12-23
 description: "Neuromorphic science spans independent disciplines, from spintronics and event-based sensing to predictive processing and biohybrid computing. Here's a map of the research landscape and the connections between its communities."
 tags: []
 image: fields-of-neuromorphics.png
+glossary_tooltips: true
 draft: false
 author:
   - "justin-riddiough"
@@ -18,7 +19,7 @@ A condensed-matter physicist studying skyrmions for computation, a cognitive sci
 
 Understanding why means separating two layers. The **Primary Fields** are the broad foundational knowledge domains that neuromorphic research draws its methods and concepts from. The second layer maps the **research areas, computational paradigms, technological approaches, and emerging communities** that develop where those domains meet. These are not all the same kind of category: some describe ways of computing, others describe physical implementations, and still others describe specialized research communities. The distinction is useful for organizing the landscape, not for imposing a single academic hierarchy.
 
-> **Put this landscape into practice with Open Neuromorphic:** Explore how these seven pillars and convergences feed into shared ontology work, open FPGA and hardware showcases, and daily open-license paper discovery at **[Open Neuromorphic Research (ONR)](/neuromorphic-computing/research/#active-workstreams)**, or browse our **[Neuromorphic Computing Hub](/neuromorphic-computing/)**.
+> **Put this landscape into practice with Open Neuromorphic:** Explore how these seven pillars and convergences feed into shared ontology work, open FPGA and hardware showcases, and daily open-license paper discovery at **[Open Neuromorphic Research (ONR)](/neuromorphic-computing/research/#active-workstreams)**, see how the full engineering stack works in our **[Neuromorphic Computing Hub](/neuromorphic-computing/)**, or browse 24 real-world verticals in our **[Neuromorphic Computing Applications Guide](/neuromorphic-computing/applications/)**.
 
 ## Part 1: Primary Fields (The Foundational Pillars)
 
@@ -258,21 +259,13 @@ This map is a work in progress, and it gets better with more perspectives. If yo
 
 Use this landscape map alongside our community guides and active programs to go deeper into any discipline:
 
-- **[Neuromorphic Computing Guide](/neuromorphic-computing/):** Start with our canonical overview comparing neuromorphic architectures across the full stack.
+- **[Neuromorphic Computing Guide](/neuromorphic-computing/):** Start with our canonical overview comparing von Neumann, GPU, and neuromorphic architectures across the full stack, with a core glossary and FAQs.
+- **[Neuromorphic Computing Applications Guide](/neuromorphic-computing/applications/):** Explore 24 real-world verticals, maturity signals, and hardware-validated pilots across spiking, memristive, organic, and photonic substrates.
 - **[Neuromorphic Hardware Guide](/neuromorphic-computing/hardware/):** Compare specifications, publications, and availability across documented commercial and academic neuromorphic chips.
 - **[Neuromorphic Software Guide](/neuromorphic-computing/software/):** Browse open-source SNN frameworks, simulators, compilers, event-based data tools, benchmarks, and FPGA implementations.
 - **[Open Neuromorphic Research (ONR)](/neuromorphic-computing/research/):** Explore open technical submissions and community peer review across neuromorphic disciplines.
 - **[Open Neuromorphic Initiatives](/neuromorphic-computing/initiatives/):** Explore active working groups, shared benchmarks, educational series, and community-led open research infrastructure.
 - **[Get Involved & Volunteer](/getting-involved/):** Find a [volunteer role](/volunteer-opportunities/), propose a workshop or talk, tackle open issues on the [Key Challenges Mission Board](/getting-involved/solving-neuromorphic-computings-key-challenges/), or connect on [Discord](site-link:discord_invite) and [GitHub](https://github.com/open-neuromorphic).
-
-## Explore Open Neuromorphic Resources
-
-Ready to move from the conceptual map into concrete systems, code, and active research groups?
-
-- **[Neuromorphic Computing Guide](/neuromorphic-computing/):** Start with our canonical overview comparing von Neumann, GPU, and neuromorphic architectures across the full stack, with a core glossary and FAQs.
-- **[Neuromorphic Hardware Guide](/neuromorphic-computing/hardware/):** Compare specifications, publications, and availability across documented commercial and academic neuromorphic chips.
-- **[Neuromorphic Software Guide](/neuromorphic-computing/software/):** Browse open-source SNN frameworks, simulators, compilers, event-based data tools, benchmarks, and FPGA implementations.
-- **[Open Neuromorphic Initiatives](/neuromorphic-computing/initiatives/):** Explore active working groups, shared benchmarks, educational series, and community-led open research infrastructure.
 
 ## Development Note
 

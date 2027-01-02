@@ -3,7 +3,7 @@ title: "Neuromorphic Computing"
 meta_title: "What Is Neuromorphic Computing? Chips, SNNs & Software"
 description: "Open guide to neuromorphic computing: what it is, how event-driven chips compare to CPUs, GPUs & NPUs, spiking neural networks, hardware, software & use cases."
 date: 2024-01-15
-lastmod: 2026-12-27
+lastmod: 2027-01-02
 draft: false
 author:
   - "justin-riddiough"
@@ -27,6 +27,8 @@ learning_paths:
     links:
       - label: "Map the Research Landscape"
         url: "/blog/research-landscape-neuromorphic-science/"
+      - label: "Explore 24 Application Verticals"
+        url: "/neuromorphic-computing/applications/"
       - label: "Browse Community Resources"
         url: "/neuromorphic-computing/community-resources/"
       - label: "Watch Student Talks"
@@ -47,6 +49,8 @@ learning_paths:
     links:
       - label: "Compare Neuromorphic Hardware"
         url: "/neuromorphic-computing/hardware/"
+      - label: "Explore 24 Application Verticals"
+        url: "/neuromorphic-computing/applications/"
       - label: "Compiler Toolchains"
         url: "/neuromorphic-computing/software/compilers/"
   - role: "Researchers & Academic Labs"
@@ -152,11 +156,26 @@ glossary:
     aliases: ["resistive random-access memory", "phase-change memory", "ferroelectric FETs", "RRAM", "PCM", "FeFETs", "FeFET"]
     category: "Devices & Substrates"
     definition: "Devices retaining programmable synaptic weights without power via insulator resistance switching (RRAM), chalcogenide phase transitions (PCM), or persistent ferroelectric gate polarization (FeFET)."
+  - id: "oect"
+    term: "Organic Electrochemical Transistor (OECT)"
+    aliases: ["organic electrochemical transistors", "organic electrochemical transistor", "cv-OECTs", "cv-OECT", "OECTs", "OECT"]
+    category: "Devices & Substrates"
+    definition: "A soft, biocompatible transistor whose channel conductance is modulated by ion injection from an electrolyte, enabling low-voltage flexible artificial synapses, biosensors, and physical reservoirs."
+  - id: "predictive-coding"
+    term: "Predictive Coding"
+    aliases: ["predictive coding", "predictive processing"]
+    category: "Models & Learning"
+    definition: "A hierarchical neural paradigm in which layers generate top-down predictions and propagate local prediction errors rather than relying on globally backpropagated gradients."
   - id: "refractory-period"
     term: "Refractory Period"
     aliases: ["refractory period"]
     category: "Models & Learning"
     definition: "A brief recovery window immediately after a neuron emits a spike during which it typically ignores or resists incoming inputs, limiting maximum firing rate and stabilizing network activity."
+  - id: "reservoir-computing"
+    term: "Reservoir Computing"
+    aliases: ["physical reservoir computing", "reservoir computing", "liquid state machines", "echo state networks"]
+    category: "Models & Learning"
+    definition: "A paradigm that projects temporal inputs through the fixed nonlinear dynamics of a recurrent network or physical substrate (optical, spintronic, memristive, or organic), training only a lightweight readout layer."
   - id: "stdp"
     term: "Spike-Timing-Dependent Plasticity (STDP)"
     aliases: ["Spike-Timing-Dependent Plasticity", "STDP"]
@@ -199,7 +218,7 @@ glossary:
     definition: "The throughput and energy penalty caused by separating memory from compute across shared interconnects, forcing continuous data shuttling between DRAM, caches, and processors."
 faqs:
   - question: "Will neuromorphic chips replace GPUs for Large Language Models (LLMs)?"
-    answer: "Not in the near term. Training and serving dense, multi-billion-parameter Transformers rely on massive off-chip HBM capacity and dense matrix throughput where GPUs and tensor accelerators excel. Neuromorphic hardware targets a complementary regime of continuous, sparse, real-time sensory processing, closed-loop control, and low-power on-device adaptation. However, sparse event-driven sequence models, temporal-kernel architectures (such as BrainChip's TENNs), and MatMul-free ternary recurrent language models (demonstrating roughly 10× lower energy per token than edge-GPU Transformer baselines at the 370M-parameter scale on multi-chip Loihi 2 hardware in preprint evaluations) represent an active research bridge."
+    answer: "Not in the near term. Training and serving dense, multi-billion-parameter Transformers rely on massive off-chip HBM capacity and dense matrix throughput where GPUs and tensor accelerators excel. Neuromorphic hardware targets a complementary regime of continuous, sparse, real-time sensory processing, closed-loop control, and low-power on-device adaptation. However, sparse event-driven sequence models, temporal-kernel architectures (such as BrainChip's TENNs), and MatMul-free ternary recurrent language models at the 370M-parameter scale on Loihi 2 (projecting ~3× higher throughput and ~2× lower energy per token in single-block 120-neurocore verification vs. a Jetson Orin Nano, and up to ~10× lower energy per token in multi-chip preprint evaluations) represent an active research bridge."
   - question: "Are neuromorphic computers the same as quantum computers?"
     answer: "No. Gate-model quantum computers exploit qubit superposition and entanglement to tackle specialized algebraic, cryptographic, or quantum-simulation problems, whereas mainstream neuromorphic systems are room-temperature CMOS or emerging-device processors inspired by biological neural circuits for adaptive, low-power sensory intelligence and control. While a small frontier niche explores cryogenic superconducting spiking circuits and quantum reservoir computing, the two fields address largely distinct computational regimes."
   - question: "Is neuromorphic computing only about Spiking Neural Networks (SNNs)?"
@@ -278,7 +297,7 @@ Building a complete neuromorphic system requires co-design across four tightly c
 Neuromorphic and brain-inspired hardware spans a wide spectrum of circuit implementations and physical substrates, each making different trade-offs between biological fidelity, operating speed, programmability, energy efficiency, and manufacturing maturity:[^christensen2022][^mehonic2024]
 
 - **Analog and Mixed-Signal CMOS VLSI:** Circuits built in standard CMOS (Complementary Metal-Oxide-Semiconductor, the mainstream silicon chip process) use transistor physics directly to emulate continuous-time membrane dynamics and synaptic currents alongside digital control and asynchronous Address-Event Representation (AER) routing. Real-time subthreshold platforms such as [DYNAP-SE2](/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/) and [TEXEL](/neuromorphic-computing/hardware/texel/) match biological millisecond timescales natively at microwatt power, whereas [BrainScaleS-2](/neuromorphic-computing/hardware/brainscales-2-universitat-heidelberg/) runs continuous-time analog dynamics roughly 1,000× faster than biological real time alongside embedded digital plasticity processors. Analog chips offer rich native dynamics and high energy efficiency while requiring calibration and hardware-aware training to manage device mismatch and noise.
-- **Digital Event-Driven and Many-Core Silicon:** Digital neuromorphic processors build neural cores and fast on-chip SRAM in standard CMOS or FPGA fabrics, trading native analog physics for deterministic execution, programmable neuron models, and mainstream foundry scaling. Prominent single-chip platforms span academic many-core architectures ([SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/)[^scholze2026]), industrial and research digital processors ([Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/) and imec's RISC-V-based [SENeCA](/neuromorphic-computing/hardware/seneca-imec/)), and commercial event-based edge chips ([Akida](/neuromorphic-computing/hardware/akida-brainchip/), including the AKD1500 co-processor; [Xylo](/neuromorphic-computing/hardware/xylo-synsense/); and [Speck](/neuromorphic-computing/hardware/speck-synsense/), which co-integrates an on-die analog DVS pixel array directly with asynchronous digital spiking CNN cores). At the rack-scale frontier, multi-chip systems push these digital fabrics past a billion neurons, led by Intel's 1,152-chip Hala Point system (1.15 billion neurons and 128 billion synapses at Sandia National Laboratories) and Zhejiang University's Darwin Monkey ("Wukong") system (combining 960 Darwin3 chips[^ma2024] to exceed 2 billion spiking neurons and 100 billion synapses). Large multi-board SpiNNaker2[^scholze2026] clusters are similarly deployed at Sandia National Laboratories (NERL Braunfels, ~175 million neurons), UTSA (THOR, >393 million neurons), and Forschungszentrum Jülich (the 90-board, 4,320-chip, 656,640-core JUBIS system built by Sparxity, formerly SpiNNcloud).
+- **Digital Event-Driven and Many-Core Silicon:** Digital neuromorphic processors build neural cores and fast on-chip SRAM in standard CMOS or FPGA fabrics, trading native analog physics for deterministic execution, programmable neuron models, and mainstream foundry scaling. Prominent single-chip platforms span academic many-core architectures ([SpiNNaker2](/neuromorphic-computing/hardware/spinnaker-2-university-of-dresden/)[^scholze2026]), industrial and research digital processors ([Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/) and imec's RISC-V-based [SENeCA](/neuromorphic-computing/hardware/seneca-imec/)), and commercial event-based edge chips ([Akida](/neuromorphic-computing/hardware/akida-brainchip/), including the AKD1500 co-processor; [Innatera Pulsar](/neuromorphic-computing/hardware/pulsar-by-innatera/); [Xylo](/neuromorphic-computing/hardware/xylo-synsense/); and [Speck](/neuromorphic-computing/hardware/speck-synsense/), which co-integrates an on-die analog DVS pixel array directly with asynchronous digital spiking CNN cores). At the rack-scale frontier, multi-chip systems push these digital fabrics past a billion neurons, led by Intel's 1,152-chip Hala Point system (1.15 billion neurons and 128 billion synapses at Sandia National Laboratories) and Zhejiang University's Darwin Monkey ("Wukong") system (combining 960 Darwin3 chips[^ma2024] to exceed 2 billion spiking neurons and 100 billion synapses). Large multi-board SpiNNaker2[^scholze2026] clusters are similarly deployed at Sandia National Laboratories (NERL Braunfels, ~175 million neurons), UTSA (THOR, >393 million neurons), and Forschungszentrum Jülich (the 90-board, 4,320-chip, 656,640-core JUBIS system built by Sparxity, formerly SpiNNcloud).
 - **Open-Source Hardware and Open Silicon:** Openly licensed designs let researchers inspect, modify, and deploy neuromorphic circuits without proprietary barriers, spanning open Verilog processors ([ODIN](/neuromorphic-computing/hardware/odin-frenkel/) and [ReckOn](/neuromorphic-computing/hardware/reckon-frenkel/)), permissively licensed spiking accelerators for RISC-V SoCs (such as ETH Zürich's PULP Sparse Neural Engine), and open FPGA stacks (covered under Software Toolchains below). Emerging open-silicon flows are extending this openness to compact neuromorphic test blocks and research prototypes, combining synchronous open Electronic Design Automation (EDA) tools and open Process Design Kits (PDKs) (OpenLane/OpenROAD on SkyWater 130 nm and IHP 130 nm, plus shared shuttles like Tiny Tapeout) with open asynchronous EDA toolchains (such as Yale's ACT toolkit for clockless circuits and event routing).
 - **Hybrid, Near-Memory, and In-Memory Architectures:** Cross-paradigm chips such as [Tianjic](/neuromorphic-computing/hardware/tianjic-tsinghua-university/) unify spiking and conventional ANN execution on a shared fabric. It is also useful to distinguish **near-memory computing** from **analog in-memory computing (AIMC)**: near-memory architectures such as [NorthPole](/neuromorphic-computing/hardware/northpole-ibm/) (evolving from earlier spiking spatial designs like [TrueNorth](/neuromorphic-computing/hardware/truenorth-ibm/)) eliminate off-chip DRAM traffic by interleaving digital SRAM tightly beside parallel compute cores for deterministic, non-spiking neural inference, whereas AIMC executes weighted summation physically inside memory crossbars via Ohm's and Kirchhoff's laws, achieving extreme synaptic density while contending with analog noise, conductance drift, and ADC/DAC peripheral overhead.[^mehonic2024]
 - **Emerging Non-Volatile Memory and Crossbar Devices:** Beyond volatile SRAM, researchers investigate resistive random-access memory (memristors/RRAM), phase-change memory (PCM), and ferroelectric FETs (FeFETs) to store synaptic weights densely as persistent physical conductance states for non-volatile in-memory computing, alongside volatile threshold-switching materials for compact artificial neurons.[^mehonic2024][^mehonic2020]
@@ -302,7 +321,7 @@ Under the hood, the mathematics of a LIF neuron reduces to one simple dynamical 
 
 That mathematical kinship is also bridging neuromorphic computing with modern AI sequence modeling. Much like emerging **State-Space Models (SSMs)**, temporal-kernel networks (such as BrainChip's TENNs)[^pei2024], and linear-attention architectures, leaky spiking neurons summarize temporal history inside a fixed-size recurrent state rather than growing attention caches over long sequences, while adding event-driven sparsity so chips only spend energy when neurons actually fire.
 
-Similarly, MatMul-free ternary language models using linear gated recurrent units replace dense matrix multiplications with additions and fixed-size recurrent state; mapped onto multi-chip Intel Loihi 2 hardware, a 370M-parameter model achieved ~10× lower energy per token for autoregressive generation than edge-GPU Transformer baselines in preprint evaluations (with energy measured on multi-chip hardware and throughput derived with ~20% inter-chip overhead).[^zhu2025]
+Similarly, MatMul-free ternary language models using linear gated recurrent units replace dense matrix multiplications with additions and fixed-size recurrent state. At the 370M-parameter scale on Intel Loihi 2, single-block verification across 120 neurocores projects up to ~3× higher autoregressive generation throughput at ~2× lower energy per token than a Jetson Orin Nano FP16 edge GPU baseline,[^abreu2025] while multi-chip Loihi 2 preprint evaluations report up to ~10× lower energy per token than edge-GPU Transformer baselines (with energy measured on multi-chip hardware and throughput derived with ~20% inter-chip overhead).[^zhu2025]
 
 Maintaining internal state over time allows spike trains to encode information in several distinct ways: **rate coding** (average firing frequency), **temporal coding** (exact spike arrival times or time-to-first-spike), **rank-order coding** (relative firing order across a neuron population), and **graded spikes** (discrete events carrying multi-bit payload values).[^eshraghian2023]
 
@@ -402,6 +421,8 @@ Open Neuromorphic works across these boundaries by coordinating the [Collaborati
 [^pei2024]: Pei, Y. R. & Coenen, O. "PLEIADES: Building Temporal Kernels with Orthogonal Polynomials." *arXiv preprint arXiv:2405.12179* (v6, 2025; accepted at NeurIPS 2025). [doi:10.48550/arXiv.2405.12179](https://doi.org/10.48550/arXiv.2405.12179) | Access: Open Access | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [^zhu2025]: Zhu, R.-J., Zhang, Y., Abreu, S., Sifferman, E., Sheaves, T., Wang, Y., Richmond, D., Shrestha, S. B., Zhou, P. & Eshraghian, J. K. "Scalable MatMul-free Language Modeling." *arXiv preprint arXiv:2406.02528* (v7, 2025). [doi:10.48550/arXiv.2406.02528](https://doi.org/10.48550/arXiv.2406.02528) | Access: Open Access | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[^abreu2025]: Abreu, S., Shrestha, S. B., Zhu, R.-J. & Eshraghian, J. "Neuromorphic Principles for Efficient Large Language Models on Intel Loihi 2." *ICLR 2025 SCOPE Workshop*; [arXiv:2503.18002](https://arxiv.org/abs/2503.18002) (Mar 25, 2025) | Access: Open Access | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 [^bellec2020]: Bellec, G., Scherr, F., Subramoney, A., Hajek, E., Salaj, D., Legenstein, R. & Maass, W. "A solution to the learning dilemma for recurrent networks of spiking neurons." *Nature Communications* 11, 3625 (2020). [doi:10.1038/s41467-020-17236-y](https://doi.org/10.1038/s41467-020-17236-y) | Access: Open Access | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
