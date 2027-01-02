@@ -498,7 +498,6 @@ const initSubnavStickyAndSpy = () => {
   const update = () => {
     const isDesktop = window.innerWidth >= 1024;
     const stickyTop = getStickyTop();
-    const spyLine = window.scrollY + stickyTop + 88;
 
     navEntries.forEach((entry) => {
       const navRect = entry.nav.getBoundingClientRect();
@@ -506,6 +505,7 @@ const initSubnavStickyAndSpy = () => {
       const stuck = isDesktop && navRect.top <= stickyTop + 2 && panelRect.bottom > stickyTop + navRect.height + 24;
       entry.nav.classList.toggle('is-stuck', stuck);
 
+      const spyLine = window.scrollY + stickyTop + navRect.height + 36;
       let active = entry.targets[0];
       if (isDesktop) {
         entry.targets.forEach((t) => {
