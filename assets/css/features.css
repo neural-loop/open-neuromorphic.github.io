@@ -1923,12 +1923,45 @@ dialog.shorts-lightbox::backdrop {
 
     > p,
     > ul,
-    > ol {
+    > ol,
+    > blockquote {
       @apply max-w-4xl;
     }
 
     > :last-child {
       margin-bottom: 0;
+    }
+  }
+
+  .content .vertical-panel__body blockquote {
+    @apply my-4 rounded-r-lg border border-l-[3px] px-4 py-3 text-sm leading-relaxed text-text;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-prose-body);
+    border-color: rgba(67, 56, 202, 0.22);
+    border-left-color: var(--color-primary-strong);
+    background-color: rgba(67, 56, 202, 0.045);
+
+    @media (min-width: 768px) {
+      font-size: 0.925rem;
+    }
+
+    code {
+      @apply text-[0.82em] px-1.5 py-0.5;
+      background-color: rgba(255, 255, 255, 0.72);
+      border-color: rgba(67, 56, 202, 0.18);
+    }
+  }
+
+  .dark .content .vertical-panel__body blockquote {
+    color: var(--color-prose-body);
+    border-color: rgba(165, 180, 252, 0.2);
+    border-left-color: var(--color-primary);
+    background-color: rgba(99, 102, 241, 0.085);
+
+    code {
+      background-color: rgba(15, 23, 42, 0.45);
+      border-color: rgba(165, 180, 252, 0.2);
     }
   }
 
