@@ -33,13 +33,35 @@ const smoothScrollTo = (target, hash) => {
     const subnav = target.closest('.vertical-panel')?.querySelector('.vertical-subnav');
     if (subnav) subnavH = subnav.getBoundingClientRect().height;
   }
-  const offset = Math.round(headerH + barH + subnavH + 16);
+  const isFootnoteTarget = target.id && (target.id.startsWith('fn:') || target.id.startsWith('fnref:'));
+  const offset = Math.round(headerH + barH + subnavH + (isFootnoteTarget ? 28 : 16));
   const top = targetDocTop - offset;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
   if (hash) {
     history.pushState(null, null, hash);
   }
+};
+
+let activeHighlightTimer = null;
+const flashReferenceTarget = (target) => {
+  if (!target) return;
+  document.querySelectorAll('.is-fn-highlight').forEach((el) => {
+    el.classList.remove('is-fn-highlight');
+  });
+  if (activeHighlightTimer) {
+    clearTimeout(activeHighlightTimer);
+    activeHighlightTimer = null;
+  }
+  if (target.hidden) {
+    target.hidden = false;
+  }
+  void target.offsetWidth;
+  target.classList.add('is-fn-highlight');
+  activeHighlightTimer = setTimeout(() => {
+    target.classList.remove('is-fn-highlight');
+    activeHighlightTimer = null;
+  }, 2600);
 };
 
 const collectSiblingsUntil = (startEl, stopPredicate) => {
@@ -935,11 +957,13 @@ const initFootnotePopovers = (article) => {
   popover.addEventListener('mouseenter', () => clearTimeout(hideTimer));
   popover.addEventListener('mouseleave', scheduleHide);
   jumpLink.addEventListener('click', (e) => {
-    const target = getElementByHash(jumpLink.getAttribute('href'));
+    const href = jumpLink.getAttribute('href');
+    const target = getElementByHash(href);
     if (target) {
       e.preventDefault();
       hidePopover();
-      smoothScrollTo(target, jumpLink.getAttribute('href'));
+      smoothScrollTo(target, href);
+      flashReferenceTarget(target);
     }
   });
 
@@ -1246,17 +1270,44 @@ const initApplicationExplorer = () => {
     if (!container) return;
     container.addEventListener('click', (e) => {
       const link = e.target.closest('a[href^="#"]');
-      if (!link || link.closest('sup')) return;
+      if (!link) return;
       const href = link.getAttribute('href');
       const target = getElementByHash(href);
       if (!target) return;
       e.preventDefault();
+      if (link.matches('a[role="doc-noteref"]')) {
+        const pop = document.getElementById('footnote-hovercard');
+        if (pop) {
+          if (Object.hasOwn(HTMLElement.prototype, 'popover')) {
+            try {
+              if (pop.matches(':popover-open')) pop.hidePopover();
+            } catch (err) {
+              pop.hidden = true;
+            }
+          } else {
+            pop.hidden = true;
+          }
+        }
+      }
       smoothScrollTo(target, href);
+      if (href.startsWith('#fn:') || href.startsWith('#fnref:')) {
+        flashReferenceTarget(target);
+      }
     });
   };
 
   wireSmoothHashLinks(document.querySelector('.apps-command-header'));
   wireSmoothHashLinks(article);
+
+  if (window.location.hash && (window.location.hash.startsWith('#fn:') || window.location.hash.startsWith('#fnref:'))) {
+    const hashTarget = getElementByHash(window.location.hash);
+    if (hashTarget) {
+      requestAnimationFrame(() => {
+        smoothScrollTo(hashTarget, window.location.hash);
+        flashReferenceTarget(hashTarget);
+      });
+    }
+  }
 
   applyView();
   applyFilters(false);
