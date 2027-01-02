@@ -161,24 +161,29 @@
         {{ end }}
       {{ end }}
 
-      <div class="mt-12">
-        {{ partial "components/hub-context-banner.html" (dict "ctx" . "section" "applications") }}
+      <div id="apps-refs-aside-source" class="hidden" aria-hidden="true">
+        <div class="apps-refs-aside-stack not-prose">
+          {{ partial "components/page-maintainers.html" . }}
+          <div class="content-panel p-5 border-l-4 border-l-primary dark:border-l-darkmode-primary">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary-strong dark:bg-darkmode-primary/15 dark:text-darkmode-primary">
+                {{ partial "icon.html" (dict "style" "solid" "name" "compass" "class" "w-4 h-4") }}
+              </span>
+              <h3 class="text-sm font-bold text-dark dark:text-darkmode-dark m-0">Help Shape the Taxonomy</h3>
+            </div>
+            <p class="text-xs leading-relaxed text-text dark:text-darkmode-text mb-3">
+              Share hardware-validated field pilots, verified open-licensed DOIs, or vertical feedback with researchers in <strong>#taxonomy-dev</strong>.
+            </p>
+            <a href="{{ partial "helpers/site-link.html" "discord_invite" }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary w-full justify-center !no-underline">
+              {{ partial "icon.html" (dict "style" "brands" "name" "discord" "class" "w-3.5 h-3.5") }}
+              <span>Join #taxonomy-dev</span>
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-8 min-w-0">
-          {{ partial "components/content-contribute-cta.html" (dict
-            "ctx" .
-            "icon" "solid compass"
-            "title" "Help Shape the <span class=\"gradient-text\">Applications Taxonomy</span>"
-            "description" "Share hardware-validated field pilots, verified open-licensed primary papers, or vertical taxonomy feedback with Open Neuromorphic researchers in #taxonomy-dev."
-            "link" (partial "helpers/site-link.html" "discord_invite")
-            "link_text" "Join #taxonomy-dev on Discord"
-          ) }}
-        </div>
-        <div class="lg:col-span-4 min-w-0">
-          {{ partial "components/page-maintainers.html" . }}
-        </div>
+      <div class="mt-12">
+        {{ partial "components/hub-context-banner.html" (dict "ctx" . "section" "applications") }}
       </div>
     </div>
   </div>

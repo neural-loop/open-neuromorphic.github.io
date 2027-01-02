@@ -713,6 +713,30 @@ const initFootnotePopovers = (article) => {
     filterWrap.appendChild(input);
     filterWrap.appendChild(status);
     footnotesWrap.insertAdjacentElement('beforebegin', filterWrap);
+
+    const asideSource = document.getElementById('apps-refs-aside-source');
+    const asideStack = asideSource ? asideSource.firstElementChild : null;
+    if (asideStack) {
+      const refsNodes = collectSiblingsUntil(refsHeading, (el) => el.tagName === 'H2');
+      const grid = document.createElement('div');
+      grid.className = 'apps-refs-layout';
+
+      const mainCol = document.createElement('div');
+      mainCol.className = 'apps-refs-layout__main min-w-0';
+
+      const sideCol = document.createElement('aside');
+      sideCol.className = 'apps-refs-layout__aside min-w-0';
+      sideCol.setAttribute('aria-label', 'Guide curation and community feedback');
+
+      refsHeading.before(grid);
+      mainCol.appendChild(refsHeading);
+      refsNodes.forEach((n) => mainCol.appendChild(n));
+      sideCol.appendChild(asideStack);
+      asideSource.remove();
+
+      grid.appendChild(mainCol);
+      grid.appendChild(sideCol);
+    }
   }
 
   const hasNativePopover = Object.hasOwn(HTMLElement.prototype, 'popover');

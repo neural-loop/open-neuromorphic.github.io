@@ -1932,6 +1932,43 @@ dialog.shorts-lightbox::backdrop {
     @apply text-xs font-semibold text-gray-600 dark:text-gray-400 whitespace-nowrap;
   }
 
+  .apps-refs-layout {
+    @apply grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-10;
+  }
+
+  .apps-refs-layout__main {
+    @apply lg:col-span-9;
+
+    > h2 {
+      margin-top: 0;
+    }
+
+    .footnotes > ol {
+      @apply grid grid-cols-1 md:grid-cols-2 items-start gap-x-8 gap-y-3 space-y-0 pl-6;
+    }
+
+    .footnotes li {
+      @apply text-xs leading-relaxed break-words;
+
+      > p {
+        @apply text-xs leading-relaxed;
+      }
+
+      &[hidden] {
+        display: none;
+      }
+    }
+  }
+
+  .apps-refs-layout__aside {
+    @apply lg:col-span-3 lg:sticky;
+    top: 9.25rem;
+  }
+
+  .apps-refs-aside-stack {
+    @apply flex flex-col gap-5;
+  }
+
   .footnote-popover {
     position: fixed;
     z-index: 60;
