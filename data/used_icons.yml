@@ -46,6 +46,9 @@ fontawesome_svgs:
   - { style: solid, name: filter }
   - { style: solid, name: table }
   - { style: solid, name: table-cells-large }
+  - { style: solid, name: camera }
+  - { style: solid, name: eye }
+  - { style: solid, name: wave-square }
   - { style: brands, name: discord }
   - { style: brands, name: github }
   - { style: brands, name: gitlab }

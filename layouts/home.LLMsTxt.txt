@@ -30,6 +30,8 @@
 {{- range (slice
   "neuromorphic-computing"
   "neuromorphic-computing/hardware"
+  "neuromorphic-computing/hardware/sensors"
+  "neuromorphic-computing/hardware/sensors/event-cameras"
   "neuromorphic-computing/software"
   "neuromorphic-computing/applications"
   "neuromorphic-computing/organizations"
@@ -75,11 +77,13 @@
   {{- end }}
 {{- end }}
 
-## Neuromorphic Hardware Guide ({{ len $hwIdx.items }} systems)
+## Neuromorphic Hardware & Sensors Guide ({{ len $hwIdx.items }} systems)
 {{- range $hwIdx.items }}
   {{- $meta := slice }}
   {{- if .org_name }}{{- $meta = $meta | append .org_name }}{{- end }}
+  {{- if .sensor_modality_label }}{{- $meta = $meta | append .sensor_modality_label }}{{- end }}
   {{- if .chip_type_raw }}{{- $meta = $meta | append .chip_type_raw }}{{- end }}
+  {{- if .resolution }}{{- $meta = $meta | append .resolution }}{{- end }}
   {{- if .availability_label }}{{- $meta = $meta | append .availability_label }}{{- end }}
   {{- if .open_hardware }}{{- $meta = $meta | append (printf "Open HW: %s" (.license | default "verified")) }}{{- end }}
 - [{{ .title }}]({{ .page.Permalink }}){{ if gt (len $meta) 0 }} ({{ delimit $meta ", " }}){{ end }}: {{ .summary }}

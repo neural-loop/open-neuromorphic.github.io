@@ -1,4 +1,11 @@
 [[organizations]]
+slug = "ait-austrian-institute-of-technology"
+name = "AIT Austrian Institute of Technology"
+kind = "research-lab"
+aliases = ["AIT"]
+website = "https://www.ait.ac.at/"
+
+[[organizations]]
 slug = "applied-brain-research"
 name = "Applied Brain Research"
 kind = "company"
@@ -82,6 +89,14 @@ twitter = "https://twitter.com/imec_int"
 wikipedia = "https://en.wikipedia.org/wiki/IMEC"
 
 [[organizations]]
+slug = "inivation"
+name = "iniVation"
+kind = "company"
+aliases = ["iniLabs"]
+website = "https://inivation.com/"
+linkedin = "https://www.linkedin.com/company/inivation/"
+
+[[organizations]]
 slug = "innatera"
 name = "Innatera"
 kind = "company"
@@ -132,6 +147,15 @@ name = "Oak Ridge National Laboratory"
 kind = "research-lab"
 aliases = ["ORNL"]
 website = "https://www.ornl.gov/"
+
+[[organizations]]
+slug = "prophesee"
+name = "Prophesee"
+kind = "company"
+aliases = ["Chronocam"]
+website = "https://www.prophesee.ai/"
+linkedin = "https://www.linkedin.com/company/chronocam"
+twitter = "https://x.com/Prophesee_ai"
 
 [[organizations]]
 slug = "pulp-platform"

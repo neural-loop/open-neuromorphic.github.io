@@ -18,18 +18,31 @@ product:
   availability: "commercial" # commercial | research-access | open-rtl | academic-prototype | discontinued
   availability_note: "Brief access note (e.g., quote-based dev kit, EBRAINS account, INRC application, or Solderpad RTL on GitHub)"
   chip_type: "Digital / Mixed-signal / Analog"
-  interfaces: "I/O interfaces (e.g., UART, AER, SPI, I2C)"
+  hardware_class: "compute" # compute | sensor | sensor-compute
+  # sensor_modality: "vision" # Required for sensor / sensor-compute: vision | audio | tactile | radar | olfactory | multimodal
+  # sensor_type: "Event Camera (DVS)" # Optional display label for sensor entries
+  interfaces: "I/O interfaces (e.g., UART, AER, SPI, I2C, USB 3.0, MIPI CSI-2)"
   license: "Proprietary" # SPDX ID (e.g., SHL-2.1, Apache-2.0, CERN-OHL-P-2.0) or Proprietary
   neurons: "Number or Approx. (e.g., 1 million, 128k)"
   open_hardware: false # true only when verified open-source/open-hardware LICENSE file exists
   openness: "proprietary" # open-hardware | source-available | proprietary
-  realization: "fabricated-asic" # fabricated-asic | multi-chip-system | fpga-rtl | pre-silicon
+  realization: "fabricated-asic" # fabricated-asic | multi-chip-system | fpga-rtl | discrete-pcb | pre-silicon | sensor-module | sensor-asic
   # repo_url: "https://github.com/org/repo" # Optional public RTL/HDL repository URL
   synapses: "Number or Approx. (e.g., 120 million max, 256 million)"
   weight_bits: "e.g., 8-bit, 1-4 bit configurable"
   activation_bits: "e.g., 1-bit (spikes), 16-bit (neuron state)"
   on_chip_learning: true
   power: "~X mW / W (typical or range)"
+  # Sensor-specific optional fields (for hardware_class: sensor | sensor-compute)
+  # resolution: "e.g., 1280 × 720 (HD)"
+  # pixel_size: "e.g., 4.86 µm"
+  # dynamic_range: "e.g., >120 dB"
+  # latency: "e.g., <200 µs"
+  # max_event_rate: "e.g., 1.066 Geps"
+  # min_illumination: "e.g., 0.08 lux"
+  # channels: "e.g., 64 binaural"
+  # bandwidth: "e.g., 100 Hz – 10 kHz"
+  # output_format: "e.g., EVT 3.0 / AER"
   release_year: YYYY
   release_date: "YYYY-MM-DD"
   software: "Primary SDK/Software (e.g., Lava, Sinabs, Rockpool)"

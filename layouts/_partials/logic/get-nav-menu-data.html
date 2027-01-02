@@ -24,6 +24,7 @@ OUTPUT: dict — badges (map), software_categories (slice), featured_hardware (s
 {{- $badges := dict
   "new" "New Guide"
   "hardware" (printf "%d Platforms" (len $hwIdx.flat))
+  "sensors" (printf "%d Sensors" (int ($hwIdx.counts.sensors | default 0)))
   "software" (printf "%d Tools" (len $swIdx.all))
   "organizations" (printf "%d Orgs" $ecoDir.stats.total_orgs)
   "issues" $issuesBadge

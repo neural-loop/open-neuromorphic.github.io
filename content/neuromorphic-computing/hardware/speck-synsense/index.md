@@ -28,6 +28,11 @@ product:
   open_hardware: false
   license: Proprietary
   realization: fabricated-asic
+  hardware_class: sensor-compute
+  sensor_modality: vision
+  sensor_type: "Vision SoC (DVS + SNN)"
+  resolution: "128 × 128"
+  latency: "3.36 µs (9-layer sCNN)"
 product_name: Speck
 summary: Speck is a fully event-driven neuromorphic vision SoC. Speck is able to support large-scale spiking
   convolutional neural network (sCNN) with a fully asynchronous chip architecture. Speck is fully configurable

@@ -42,6 +42,9 @@
           <span>Open HW · {{ $item.license | default "Verified" }}</span>
         </span>
       {{ end }}
+      {{ with $item.sensor_modality_label }}
+        {{ partial "components/badge-pill.html" (dict "label" . "tone" $item.sensor_modality_tone) }}
+      {{ end }}
       {{ with $item.chip_type_raw }}
         {{ partial "components/badge-pill.html" (dict "label" . "tone" "indigo") }}
       {{ end }}
@@ -139,6 +142,72 @@
       {{ with $item.chip_type_raw }}
         <div class="flex justify-between items-start gap-3">
           <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Chip Type</dt>
+          <dd class="text-right m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.sensor_type }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Sensor Type</dt>
+          <dd class="text-right m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.sensor_modality_label }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Modality</dt>
+          <dd class="text-right m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.resolution }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Resolution</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.pixel_size }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Pixel Size</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.channels }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Channels</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.dynamic_range }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Dynamic Range</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.latency }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Latency</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.max_event_rate }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Max Event Rate</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.min_illumination }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Min Illumination</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.bandwidth }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Bandwidth</dt>
+          <dd class="text-right tabular-nums m-0">{{ . }}</dd>
+        </div>
+      {{ end }}
+      {{ with $item.output_format }}
+        <div class="flex justify-between items-start gap-3">
+          <dt class="font-semibold shrink-0 text-dark dark:text-darkmode-dark">Output Format</dt>
           <dd class="text-right m-0">{{ . }}</dd>
         </div>
       {{ end }}

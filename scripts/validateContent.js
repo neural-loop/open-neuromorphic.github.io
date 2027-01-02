@@ -24,6 +24,7 @@ const {
 } = require('./lib/validators/assetsAndTemplates');
 const {
   collectBundleDirSlugs,
+  collectHardwareLayout,
   collectSoftwareLayout,
 } = require('./lib/validators/softwareLayout');
 const { auditContentFiles } = require('./lib/validators/contentFrontmatter');
@@ -44,9 +45,11 @@ async function main() {
   const orgIndex = await loadOrganizations(ROOT);
 
   const softwareDir = path.join(CONTENT, 'neuromorphic-computing/software');
-  const { categorySlugs: validSwCats, softwareSlugs, errors: layoutErrors } =
+  const { categorySlugs: validSwCats, softwareSlugs, errors: swLayoutErrors } =
     await collectSoftwareLayout(ROOT, softwareDir);
-  const hardwareSlugs = await collectBundleDirSlugs(path.join(CONTENT, 'neuromorphic-computing/hardware'));
+  const { hardwareSlugs, errors: hwLayoutErrors } =
+    await collectHardwareLayout(ROOT, path.join(CONTENT, 'neuromorphic-computing/hardware'));
+  const layoutErrors = [...swLayoutErrors, ...hwLayoutErrors];
   const initiativeSlugs = await collectBundleDirSlugs(path.join(CONTENT, 'neuromorphic-computing/initiatives'));
   const layoutFiles = (await findFilesWithExt(LAYOUTS, ['.html', '.xml', '.json', '.txt'])).sort();
 

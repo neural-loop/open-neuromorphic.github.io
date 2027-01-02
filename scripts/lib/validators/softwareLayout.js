@@ -16,6 +16,43 @@ async function collectBundleDirSlugs(dir) {
   return slugs;
 }
 
+async function collectHardwareLayout(root, hardwareDir) {
+  const hardwareSlugs = new Set();
+  const slugToRel = new Map();
+  const errors = [];
+
+  if (!(await pathExists(hardwareDir))) {
+    return { hardwareSlugs, errors };
+  }
+
+  const scanDir = async (dir, allowedBranches = new Set()) => {
+    const entries = await fs.readdir(dir, { withFileTypes: true });
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const entryDir = path.join(dir, entry.name);
+      const leafPath = path.join(entryDir, 'index.md');
+      const branchPath = path.join(entryDir, '_index.md');
+      if (await pathExists(leafPath)) {
+        const rel = toPosixRel(root, leafPath);
+        if (slugToRel.has(entry.name)) {
+          errors.push([
+            rel,
+            `duplicate hardware slug ${JSON.stringify(entry.name)} (already defined at ${slugToRel.get(entry.name)})`,
+          ]);
+        } else {
+          slugToRel.set(entry.name, rel);
+          hardwareSlugs.add(entry.name);
+        }
+      } else if (allowedBranches.has(entry.name) && (await pathExists(branchPath))) {
+        await scanDir(entryDir, new Set(['event-cameras']));
+      }
+    }
+  };
+
+  await scanDir(hardwareDir, new Set(['sensors']));
+  return { hardwareSlugs, errors };
+}
+
 async function collectSoftwareLayout(root, softwareDir) {
   const categorySlugs = new Set();
   const softwareSlugs = new Set();
@@ -87,5 +124,6 @@ async function collectSoftwareLayout(root, softwareDir) {
 
 module.exports = {
   collectBundleDirSlugs,
+  collectHardwareLayout,
   collectSoftwareLayout,
 };
