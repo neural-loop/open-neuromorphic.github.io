@@ -506,23 +506,21 @@ const initSubnavStickyAndSpy = () => {
       entry.nav.classList.toggle('is-stuck', stuck);
 
       const spyLine = window.scrollY + stickyTop + navRect.height + 36;
-      let active = entry.targets[0];
-      if (isDesktop) {
+      const inView = isDesktop && panelRect.top <= spyLine - window.scrollY && panelRect.bottom >= stickyTop + 40;
+      let nextActiveEl = null;
+      if (inView) {
+        nextActiveEl = entry.targets[0].el;
         entry.targets.forEach((t) => {
           const top = t.el.getBoundingClientRect().top + window.scrollY;
-          if (top <= spyLine) active = t;
+          if (top <= spyLine) nextActiveEl = t.el;
         });
       }
-      if (active && entry.activeEl !== active.el) {
-        entry.activeEl = active.el;
+      if (entry.activeEl !== nextActiveEl) {
+        entry.activeEl = nextActiveEl;
         entry.targets.forEach((t) => {
-          const match = t.el === active.el && panelRect.top <= spyLine - window.scrollY && panelRect.bottom >= stickyTop + 40;
+          const match = Boolean(nextActiveEl && t.el === nextActiveEl);
           t.pill.classList.toggle('is-active', match);
           t.pill.setAttribute('aria-current', match ? 'true' : 'false');
-          if (match && isDesktop && entry.nav.scrollWidth > entry.nav.clientWidth + 4) {
-            const targetLeft = t.pill.offsetLeft - entry.nav.clientWidth / 2 + t.pill.offsetWidth / 2;
-            entry.nav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
-          }
         });
       }
     });
