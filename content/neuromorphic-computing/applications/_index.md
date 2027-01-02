@@ -27,7 +27,7 @@ glossary_tooltips: true
 
 Use keyword search, maturity pills, and domain-cluster filters below to narrow all 24 verticals, compare their most mature pilots against earliest-stage frontiers, and jump straight into any section.
 
-*Note: Several horizontal modality verticals (#2, #3, #6) share shipping sensors or edge silicon with downstream industry verticals (#4, #5, #15), so the 7 Fielded Silicon & Pilots entries reflect cross-cutting hardware reuse rather than 7 separate mature consumer markets.*
+*Note: Several horizontal modality verticals (#2, #3) share shipping event cameras and edge silicon (Sony-Prophesee, Akida, Pulsar, Xylo, AML100) with downstream industry verticals (#4, #5, #15), so the 7 Fielded Silicon & Pilots entries reflect cross-cutting hardware reuse rather than 7 separate mature consumer markets. Separately, optical photonics (#6, rated Prototypes) overlaps telecom (#17) and defense (#21).*
 
 <!-- FIGURE BRIEF (Figure 2 - 24-Vertical Neuromorphic Applications Landscape):
 [FIGURE BRIEF — Figure 2: Latency x Power Envelope x Maturity Map (All 24 Verticals)]
