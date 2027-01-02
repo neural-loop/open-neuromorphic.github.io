@@ -142,7 +142,7 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 
 ## Part I: Sensing, Audio & Consumer Edge Platforms {#part-sensing-edge}
 
-These five verticals represent the closest commercial entry points for neuromorphic engineering: asynchronous sensors eliminate redundant data capture at the physical transducer, while sub-milliwatt edge chips deliver always-on audio, vision, and optical processing directly on device.
+Four of these five verticals represent the closest commercial entry points for neuromorphic engineering (with photonics pursuing longer-horizon telecom and RF links): asynchronous sensors eliminate redundant data capture at the physical transducer, while sub-milliwatt edge chips deliver always-on audio, vision, and optical processing directly on device.
 
 <!-- IMAGE PLACEHOLDER (Figure 3): Event Vision, Micropower Cochleas & Photonic Equalization -->
 ```text
@@ -202,7 +202,7 @@ Neuromorphic *sensors* output sparse, asynchronous event streams natively, preve
 
 {{< maturity tier="proto" compact="true" >}}
 
-- **Intel Neuromorphic DNS Challenge (N-DNS):** Established a real-time speech-enhancement benchmark pairing a simulation track with a [Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/) hardware track; its sigma-delta SNN baseline achieved ~10x lower power-proxy compute (M-Ops/s) and 5x fewer parameters (22x smaller model size with quantization-aware training) than Microsoft NsNet2 in Track 1 benchmarks, informing low-power hearable DSP architectures.[^timcheck2023]
+- **Intel Neuromorphic DNS Challenge (N-DNS):** Established a real-time speech-enhancement benchmark pairing a simulation track with a [Loihi 2](/neuromorphic-computing/hardware/loihi-2-intel/) hardware track; its sigma-delta SNN baseline achieved ~10x lower power-proxy compute (M-Ops/s) and 5x fewer parameters (22x smaller model size with quantization-aware training) than Microsoft NsNet2 in Track 1 benchmarks.[^timcheck2023]
 
 #### 2.3 Environmental Sound Tagging & General Audio Classification
 
@@ -322,7 +322,7 @@ One of the most extensively benchmarked biomedical SNN applications.
 
 {{< maturity tier="proto" compact="true" >}}
 
-- **Closed-loop DBS (CL-DBS):** Replaces continuous open-loop stimulation with adaptive stimulation modulated in real time by local field potential (LFP) biomarkers, particularly beta-band (13–35 Hz) oscillations in the subthalamic nucleus (STN), where conventional DSP/AI compute exceeds implantable power budgets.[^levi2018][^pawlak2025]
+- **Closed-loop DBS (CL-DBS):** Replaces continuous open-loop stimulation with adaptive stimulation modulated in real time by local field potential (LFP) biomarkers, particularly beta-band (13–35 Hz) oscillations in the subthalamic nucleus (STN). Adaptive DBS driven by STN beta-band LFP biomarkers is now clinically available on conventional electronics; neuromorphic controllers are researched to cut sensing and classification power further and to support richer multi-biomarker closed loops within implant thermal budgets.[^levi2018][^pawlak2025]
 - **In-vivo organic neuromorphic biointerfaces:** Bio-compatible organic electrochemical transistor (OECT) arrays demonstrate real-time *in-vivo* mapping of evoked striatal dopamine release.[^xie2020oect]
 - **Aptamer-mediated OECT artificial synapses:** Explore local neuromorphic modulation of biochemical signaling for closed-loop bioelectronics.[^ding2025oect]
 - **Broader neurological/psychiatric DBS:** Conventional DBS is FDA-approved for essential tremor, Parkinson's disease, and epilepsy, with Humanitarian Device Exemptions (HDEs) for dystonia and OCD, and is investigated for depression, Tourette syndrome, and addiction; neuromorphic controllers are researched as the ultra-low-power adaptive control layer for next-generation devices.
@@ -364,7 +364,6 @@ One of the most extensively benchmarked biomedical SNN applications.
 {{< maturity tier="proto" compact="true" >}}
 
 - **Biomimetic retinal spike encoding:** Retinal prostheses incorporate neural computation models to translate visual scenes into artificial spike trains aimed at restoring functional visual perception.[^fncel2022retina]
-- Optoelectronic 2D/memristive in-sensor devices combining photoreception, memory, and spiking computation aim to improve visual-percept fidelity, complementing biological therapies (gene therapy, optogenetics).
 
 #### 6.5 Cardiac Monitoring (ECG/PPG) {#cardiac-monitoring}
 
@@ -402,7 +401,7 @@ Literature searches in psychiatry frequently return false positives where *"neur
 
 {{< maturity tier="early" compact="true" >}}
 
-- Adaptive respiratory pacing, flexible gut/enteric sensing, skin-to-skin haptic communication, telepresence surgical haptics, and speculative long-horizon topics (cognitive enhancement, brain-to-brain interfaces) explicitly categorized as conceptual/future work in biomedical reviews.
+- Adaptive respiratory pacing, flexible gut/enteric sensing, skin-to-skin haptic communication, telepresence surgical haptics, and speculative long-horizon topics (cognitive enhancement, brain-to-brain interfaces) remain conceptual/future work.
 
 ---
 
@@ -464,7 +463,7 @@ One of the most active end-to-end robotics frontiers.
 
 {{< maturity tier="proto-early" compact="true" >}}
 
-- Decentralized reward-modulated SNNs for self-organizing drone-swarm collision avoidance and multi-tasking embodied platforms with continual on-device learning.[^bartolozzi2022]
+- Multi-tasking embodied platforms with continual on-device learning build on tightly coupled sensorimotor loops,[^bartolozzi2022] while decentralized reward-modulated SNNs for self-organizing drone-swarm collision avoidance remain an early research frontier.
 
 #### 7.6 Olfactory Robotics
 
@@ -521,7 +520,7 @@ Space systems combine extreme SWaP limits, tight downlink bandwidth, high-dynami
 {{< maturity tier="proto" compact="true" >}}
 
 - **Event-based driver distraction & drowsiness monitoring:** SNN pipelines (Spiking-DD) analyzing event-camera facial dynamics detect driver distraction efficiently at the edge,[^shariff2024] building on event-based facial and eye/mouth motion drowsiness datasets reviewed across human-centered event-vision surveys.[^adra2025]
-- **On-device personalization & cabin monitoring:** Commercial neuromorphic processors ([BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/)) target in-cabin DMS (drowsiness, yawn, distraction, seatbelt monitoring) and engine-off hands-free voice control.[^edgechips2026]
+- **On-device personalization & cabin monitoring:** Commercial neuromorphic processors ([BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/)) target low-power automotive in-cabin driver and occupant monitoring (DMS/IMS) and edge voice/sensor processing.[^edgechips2026]
 
 #### 9.2 Automotive Radar & Perception Processing
 
@@ -644,7 +643,6 @@ Suggested Alt Text: Five-lane horizontal diagram depicting always-on neuromorphi
 {{< vertical-meta maturity="proto-early" cluster="Industrial, Grid & Environment" drivers="24/7 glare- and rain-resilient traffic perception, municipal power/cooling constraints" substrates="Event Vision (DAVIS/HD); Edge AI Clusters" >}}
 
 - **24/7 event-based urban traffic monitoring:** Multimodal synchronized event-plus-frame traffic datasets (MEVDT: 63 DAVIS 240C traffic sequences, 5M events, 10k labeled vehicle/tracking trajectories)[^elshair2025mevdt] and static HD event-camera traffic benchmarks (such as eTraM, reviewed in end-to-end event-perception surveys)[^smagulova2025ad] demonstrate continuous vehicle, cyclist, and pedestrian monitoring under nighttime darkness, headlight glare, and rain.
-- **Thermal & power-delivery infrastructure:** Scaling neuromorphic clusters into data centers or municipal edge hubs introduces non-trivial burst-power delivery and direct-to-chip liquid cooling considerations as rack densities grow.
 
 {{% callout variant="caveat" title="Evidence Caveat: City-Scale Deployments" %}}
 While smart-city infrastructure is frequently cited as a long-term target for event-based vision and edge AI, publicly verifiable, peer-reviewed city-scale deployment outcomes remain sparse.
@@ -835,7 +833,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 {{< maturity tier="deployed-proto" compact="true" >}}
 
-- **BrainScaleS-2 (Heidelberg / EBRAINS):** Mixed-signal analog wafer/chip architecture emulating multi-compartment biological neurons and STDP at ~1,000x biological real time, compressing days of biological learning, sleep consolidation, and structural plasticity into seconds.[^christensen2022]
+- **BrainScaleS-2 (Heidelberg / EBRAINS):** Mixed-signal analog single-chip (HICANN-X) architecture emulating multi-compartment biological neurons and STDP at ~1,000x biological real time, compressing days of biological learning, sleep consolidation, and structural plasticity into minutes (or hours into seconds).[^christensen2022]
 
 ### 22. Non-Cognitive Mathematical & Scientific Computing {#non-cognitive-science}
 
@@ -854,7 +852,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 {{< maturity tier="proto" compact="true" >}}
 
 - **Digital spiking QUBO solvers:** Quadratic Unconstrained Binary Optimization (QUBO) on Intel Loihi 2 yields feasible solutions in ~1 ms, up to 37x energy efficiency vs. CPU baselines.[^pierro2024]
-- **Constraint satisfaction & MAXCUT:** Explored via stochastic spiking networks on SpiNNaker[^fonsecaguerra2017] and stochastic neuromorphic MAXCUT circuits.
+- **Constraint satisfaction:** Explored via stochastic spiking networks on SpiNNaker.[^fonsecaguerra2017]
 - **Thermodynamic & device-intrinsic annealers *(non-spiking analog/CIM boundary)*:** Weight annealing in memristive Hopfield networks,[^fahimi2021] quantum-inspired parallel annealing in analog memristor crossbars,[^jiang2023mem] and ferroelectric compute-in-memory annealers[^yin2024fe] execute stochastic combinatorial optimization directly in physical device dynamics.
 - **Neuromorphic Quadratic Programming for MPC:** Solving convex quadratic programs on neuromorphic hardware for fast, low-power Model Predictive Control (MPC) in robotics.[^mangalore2024]
 
@@ -887,7 +885,7 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 
 - **U.S. DOE ASCR Science Roadmap:** The *2024 ASCR Workshop on Neuromorphic Computing for Science* report (Sept 2024)[^doe2024ascr] outlines a national strategy targeting beyond-exascale scientific simulation, sparse numerical algorithms, and intelligent laboratory agents.
 - **High-Energy Physics: MP-AIMC trigger benchmark *(AIMC boundary)*:** Mixed-precision Analog In-Memory Computing (MP-AIMC) running anomaly-detection ANNs reduced the simulated LHC trigger rate from 40 MHz down to <75 kHz at *modeled/estimated* performance up to 10x lower latency and 1,000x lower energy compared to measured CPU/GPU baselines.[^aplml2023]
-- **High-Energy Physics: True spiking collider filters:** Evolutionary spiking neural networks designed for HL-LHC smart-pixel on-sensor filtering achieve ~91% signal efficiency with roughly half the parameters of a comparable deep neural network for transverse-momentum particle track rejection,[^kulkarni2023hep] complemented by sub-microsecond FPGA readout implementations.
+- **High-Energy Physics: True spiking collider filters:** Evolutionary spiking neural networks designed for HL-LHC smart-pixel on-sensor filtering achieve ~91% signal efficiency with roughly half the parameters of a comparable deep neural network for transverse-momentum particle track rejection.[^kulkarni2023hep]
 - **Climate & weather modeling:** Exploratory SNN research investigates low-energy climate-pattern emulation *(distinct from standard deep-learning weather models such as NeuralGCM and Aurora)*.
 
 ### 24. Fundamental Physics Beyond Colliders: Radio Astronomy & Quantum Systems {#radio-astronomy-quantum}
@@ -1128,7 +1126,7 @@ This guide is maintained under the Open Neuromorphic Content Taxonomy Initiative
 
 [^lee2024wsn]: Lee, J., Lee, A. H., Leung, V., Laiwalla, F., Lopez-Gordo, M. A., Larson, L. & Nurmikko, A. "An asynchronous wireless network for capturing event-driven data from large populations of autonomous sensors." *Nature Electronics* 7, 313–324 (2024; PMC11078753). [doi:10.1038/s41928-024-01134-y](https://doi.org/10.1038/s41928-024-01134-y) | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-[^eu2025spikehero]: EU Horizon / EIC Pathfinder Grant 101223134: *SpikeHERO* (Fraunhofer IIS consortium, Oct 1, 2025 – Sept 30, 2029). [CORDIS Grant 101223134](https://cordis.europa.eu/project/id/101223134) | Source Type: Funded Program / Grant Record.
+[^eu2025spikehero]: EU Horizon / EIC Pathfinder Grant 101223134: *SpikeHERO* (Fraunhofer IIS consortium, Oct 1, 2025 – Sept 30, 2029). [CORDIS Grant 101223134](https://cordis.europa.eu/project/id/101223134); Fraunhofer IIS press release (latency target `<6 ns` vs. `10 µs` conventional DSP), [iis.fraunhofer.de](https://www.iis.fraunhofer.de/en/pr/2025/pressrelease_spiking_neural_networks.html) | Source Type: Funded Program / Institutional Release.
 
 [^elshair2025mevdt]: El Shair, Z. A. & Rawashdeh, S. A. "MEVDT: Multi-Modal Event-Based Vehicle Detection and Tracking Dataset." *Data in Brief* 58, 111205 (2025). [doi:10.1016/j.dib.2024.111205](https://doi.org/10.1016/j.dib.2024.111205) | License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -1210,12 +1208,12 @@ This guide is maintained under the Open Neuromorphic Content Taxonomy Initiative
 
 [^intel2024hala]: Intel Corporation, *"Intel Builds World's Largest Neuromorphic System to Enable More Sustainable AI"* (Apr 17, 2024), [newsroom.intel.com](https://newsroom.intel.com/artificial-intelligence/intel-builds-worlds-largest-neuromorphic-system-to-enable-more-sustainable-ai); Sandia National Laboratories, *"1.15 billion artificial neurons arrive at Sandia"* (Apr 17, 2024), [newsreleases.sandia.gov/artificial_neuron](https://newsreleases.sandia.gov/artificial_neuron/); Intel *Lava* repository archive notice (archived May 13, 2026), [github.com/lava-nc/lava](https://github.com/lava-nc/lava) & [github.com/lava-nc/lava-docs](https://github.com/lava-nc/lava-docs). | Source Type: Institutional / Vendor Disclosure.
 
-[^sparxity2026]: Sparxity (formerly SpiNNcloud), *"Sparxity Announces Multi-Million-Dollar Sparse-Native Computing Deployment at the Jülich Supercomputing Centre"* (rebrand & JUBIS/ESAB 656,640-core SpiNNaker2 cluster, Oct 28, 2026), [Business Wire](https://www.businesswire.com/news/home/20261028075211/en/); *"Sparxity Closes Series A, Bringing Total Funding to $90M"* (Nov 10, 2026), [Business Wire](https://www.businesswire.com/news/home/20261110433588/en/). <!-- TODO(Pass 5): add browser-verified deep URLs for Sandia NERL Braunfels (2025 HPC report) and UTSA THOR (Feb 2026 launch) before setting draft: false --> | Source Type: Vendor Disclosure.
+[^sparxity2026]: Sparxity (formerly SpiNNcloud), *"Sparxity Announces Multi-Million-Dollar Sparse-Native Computing Deployment at the Jülich Supercomputing Centre"* (rebrand & JUBIS/ESAB 656,640-core SpiNNaker2 cluster, Oct 28, 2026), [Business Wire](https://www.businesswire.com/news/home/20261028075211/en/); *"Sparxity Closes Series A, Bringing Total Funding to $90M"* (Nov 10, 2026), [Business Wire](https://www.businesswire.com/news/home/20261110433588/en/); Sandia National Laboratories NERL *Braunfels* SpiNNaker2 deployment (~175M neurons), [sandia.gov/ccr](https://www.sandia.gov/ccr/news/sandia-deploys-spinnaker2-neuromorphic-system/) & [sandia.gov/research](https://www.sandia.gov/research/news/brain-based-computing-for-nuclear-deterrence-solutions/); UTSA *THOR* SpiNNaker2 delivery, [ACCESS Newswire](https://www.accessnewswire.com/newsroom/en/computers-technology-and-internet/spinncloud-delivers-brain-inspired-supercomputer-to-thor-a-landma-1100627). | Source Type: Vendor / Institutional Disclosure.
 
-[^edgechips2026]: Innatera, *"Innatera Rolls Out Neuromorphic Developer Program with New Portal and Evaluation Hardware on DigiKey"* (Nov 5, 2026; EU rollout, Talamo/Spine SDK), [PR Newswire](https://www.prnewswire.com/news-releases/innatera-rolls-out-neuromorphic-developer-program-with-new-portal-and-evaluation-hardware-on-digikey-302930756.html) & [developer.innatera.com](https://developer.innatera.com); BrainChip, *"BrainChip AKD1500 Now Available in Compact M.2 Form Factor"* (July 28, 2026), [Business Wire](https://www.businesswire.com/news/home/20260728144608/en/); POLYN Technology, *"POLYN Delivers First VibroSense TMS Engineering Sensor Nodes for Customer Evaluation"* (Sept 28, 2026; TPMS samples & 55.5 m vs. 63.2 m braking test), [Business Wire](https://www.businesswire.com/news/home/20260928198992/en/); Aspinity, *AnalogML AML100 (<20 µA always-on, shipping)*, [aspinity.com](https://aspinity.com/). <!-- TODO(Pass 5): add browser-verified deep URLs for Innatera May 21, 2025 Pulsar launch (400/600 µW) + datasheet (28 nm / 0.5–10 mW), BrainChip June 30 / Sept 17 / Oct 22 AKD1500 releases, and POLYN Apr 29, 2026 GF tapeout & June 18, 2025 IDIADA releases before draft: false --> | Source Type: Vendor Disclosure.
+[^edgechips2026]: Innatera, *Pulsar* unveil (400 µW audio scene classification / 600 µW radar presence detection, May 21, 2025), [innatera.com/newsroom](https://www.innatera.com/newsroom/innatera-unveils-pulsar-the-worlds-first-mass-market-neuromorphic-microcontroller-for-the-sensor-edge/), & EU DigiKey developer rollout (Nov 5, 2026; Talamo/Spine SDK), [PR Newswire](https://www.prnewswire.com/news-releases/innatera-rolls-out-neuromorphic-developer-program-with-new-portal-and-evaluation-hardware-on-digikey-302930756.html) & [developer.innatera.com](https://developer.innatera.com); BrainChip *Akida AKD1500* — M.2 (July 28, 2026), [Business Wire](https://www.businesswire.com/news/home/20260728144608/en/), PCIe (Sept 17, 2026), [brainchip.com/press](https://brainchip.com/press/brainchip-launches-akd1500-pcie-card-for-edge-ai-evaluation-everywhere/), SPI via BrainChip Shop & DigiKey (Oct 22, 2026), [brainchip.com/press](https://brainchip.com/press/brainchip-unveils-akd1500-spi-chip-bringing-neuromorphic-ai-to-everyday-edge-devices/) & [GlobeNewswire](https://www.globenewswire.com/news-release/2026/10/22/3386419/0/en/brainchip-unveils-akd1500-spi-chip-bringing-neuromorphic-ai-to-everyday-edge-devices.html), & automotive use cases, [brainchip.com/use-cases-tabs](https://brainchip.com/use-cases-tabs/); SynSense *Xylo Audio* commercial tapeout/HDKs, [synsense.ai](https://www.synsense.ai/synsense-tapes-out-neuromorphic-ai-chip-eenews-europe/); POLYN Technology *VibroSense TMS*, [polyn.ai/vibrosense-tms](https://polyn.ai/vibrosense-tms/) & TPMS engineering samples (Sept 28, 2026; 55.5 m vs. 63.2 m braking test), [Business Wire](https://www.businesswire.com/news/home/20260928198992/en/); Aspinity *AnalogML AML100* (<20 µA always-on, shipping), [aspinity.com](https://aspinity.com/). | Source Type: Vendor Disclosure.
 
-[^visionvendors2026]: Commercial event-vision disclosures: LUCID Vision Labs *Triton2 EVS* (IMX636/IMX637, Oct 2024), IDS Imaging *uEye EVS* (IMX636/IMX637, Mar 2025), Prophesee–Tobii smart-eyewear eye-tracking partnership (May 2025), and SynSense *Aeveon* 1,000 fps multi-mode vision sensor (announced June 24, 2026; sampling as of Dec 2026). <!-- TODO(Pass 5): resolve canonical deep URLs on thinklucid.com, ids-imaging.com, prophesee.ai, and synsense.ai in browser before draft: false --> | Source Type: Vendor Disclosure.
+[^visionvendors2026]: Commercial event-vision disclosures: LUCID Vision Labs *Triton2 EVS* (IMX636/IMX637, 2.5GigE), [thinklucid.com](https://thinklucid.com/lucid-showcases-the-triton2-evs-event-based-camera-and-phoenix-camera-module-at-control-2025/); IDS Imaging *uEye EVS* (IMX636/IMX637, USB3), [en.ids-imaging.com](https://en.ids-imaging.com/ueye-evs-cameras.html); Prophesee–Tobii smart-eyewear eye-tracking partnership (May 20, 2025), [prophesee.ai](https://www.prophesee.ai/2025/05/20/prophesee-and-tobii-partner-to-develop-next-generation-event-based-eye-tracking-solution-for-ar-vr-and-smart-eyewear/); SynSense *Aeveon* 1,000 fps multi-mode vision sensor / strategic round (June 2026), [synsense.ai](https://www.synsense.ai/synsense-closes-strategic-round-to-accelerate-the-development-of-their-high-speed-3d-neuromorphic-processor-dynap-cnn2-2/). | Source Type: Vendor Disclosure.
 
-[^zju2025darwin]: Zhejiang University State Key Laboratory of Brain-Machine Intelligence, *"Darwin Monkey ('Wukong')"* announcement (960 Darwin-III chips, >2B spiking neurons, >100B synapses, ~2,000 W typical; unveiled Aug 2, 2025). <!-- TODO(Pass 5): resolve canonical deep URL on zju.edu.cn / ai.zju.edu.cn in browser before draft: false --> | Source Type: Institutional Disclosure.
+[^zju2025darwin]: Zhejiang University College of Computer Science and Technology, *"Darwin Monkey ('Wukong')"* announcement (960 Darwin-III chips, >2B spiking neurons, >100B synapses, ~2,000 W typical; Sept 10, 2025 English release of Aug 2025 unveiling), [en.cs.zju.edu.cn](http://www.en.cs.zju.edu.cn/2025/0910/c55703a3079378/page.htm). | Source Type: Institutional Disclosure.
 
-[^corticallabs2026]: Cortical Labs *CL1* (~800,000 planar cultured human neurons on a 59-electrode MEA, launched March 2025); deployment records: Reply & University of Milan CL1 collaboration (Jan 28, 2026), [Business Wire](https://www.businesswire.com/news/home/20260128715625/en/); DayOne, Cortical Labs & NUS Medicine Singapore Biological Data Center Prototype (Aug 17, 2026), [PR Newswire](https://www.prnewswire.com/apac/news-releases/dayone-launches-singapores-first-biological-data-center-prototype-with-cortical-labs-and-nus-medicine-302852460.html). <!-- TODO(Pass 5): add browser-verified deep URL for March 2025 CL1 launch / product page before draft: false --> | Source Type: Vendor Disclosure.
+[^corticallabs2026]: Cortical Labs *CL1* (~800,000 planar cultured human neurons on a 59-electrode MEA, launched March 2025), [corticallabs.com/press](https://corticallabs.com/press/australian-government-backed-cortical-labs-hits-commercial-milestones-with-world-s-first-biological-computer/); Reply & University of Milan CL1 collaboration (Jan 28, 2026), [Business Wire](https://www.businesswire.com/news/home/20260128715625/en/); DayOne, Cortical Labs & NUS Medicine Singapore Biological Data Center Prototype (Aug 17, 2026), [PR Newswire](https://www.prnewswire.com/apac/news-releases/dayone-launches-singapores-first-biological-data-center-prototype-with-cortical-labs-and-nus-medicine-302852460.html). | Source Type: Vendor Disclosure.
