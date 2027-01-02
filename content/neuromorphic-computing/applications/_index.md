@@ -3,7 +3,7 @@ title: "Neuromorphic Computing Applications Guide"
 meta_title: "Neuromorphic Computing Applications: 24 Use Cases, Pilots & Verticals"
 date: 2026-12-28
 lastmod: 2027-01-01
-description: "Explore 24 real-world neuromorphic computing applications and use cases across biomedical implants, event vision, edge audio and IoT, robotics, space, brain simulation, scientific computing, and cybersecurity, with maturity signals and 138 open-licensed references."
+description: "Explore 24 real-world neuromorphic computing applications and use cases across biomedical implants, event vision, edge audio and IoT, robotics, space, brain simulation, scientific computing, and cybersecurity, with maturity signals and 138 verified open-licensed and public sources."
 type: "neuromorphic-applications"
 cascade:
   type: "neuromorphic-applications"
@@ -44,7 +44,7 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 | 2 | **[Novel & Event Sensing](#event-based-sensing)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Commercial event cameras (IMX636/637, DVXplorer; Aeveon sampling), SpELL eye tracking on Speck, Event2Audio | Antibody-functionalized bio-olfaction |
 | 3 | **[Audio, Speech & NLP](#audio-speech-nlp)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Micropower KWS/VAD silicon (Xylo, Pulsar, Akida, AML100), N-DNS speech enhancement benchmarks, SATRN audio tagging | General spiking NLP (sentiment, reasoning, generation) |
 | 4 | **[High-Speed Imaging, Hearables & HCI](#imaging-hearables-hci)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping Sony-Prophesee industrial cameras (uEye EVS, Triton2 EVS), Loihi & SpiNNaker ASL | Sub-mW hearable end-products, commercial smart-eyewear eye tracking (Prophesee-Tobii), microexpression HCI |
-| 5 | **[Consumer Electronics & IoT](#consumer-iot)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Commercial wake-word/audio/edge-anomaly silicon (Pulsar, Xylo, Akida, AML100) | Always-on multi-modal personal edge agents |
+| 5 | **[Consumer Electronics & IoT](#consumer-iot)** | Sensing & Consumer Edge | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping edge audio/radar/anomaly silicon (Pulsar, Xylo, Akida, AML100 via DigiKey; OEM consumer end-products largely undisclosed) | Always-on multi-modal personal edge agents |
 | 6 | **[Neuromorphic Photonics](#neuromorphic-photonics)** | Sensing & Consumer Edge | {{< maturity tier="proto" compact="true" >}} | 10,080 km fiber nonlinearity compensation, all-optical packet-header RC, 60 ns/layer RF-photonic processors | Commercial all-optical telecom transceivers |
 | 7 | **[Robotics](#robotics)** | Autonomy & Mobility | {{< maturity tier="proto" compact="true" >}} | Loihi peg-in-hole RL & wheelchair-arm online control, ROLLS DVS mobile navigation | Large-scale autonomous swarm coordination |
 | 8 | **[Space & Aerospace](#space-aerospace)** | Autonomy & Mobility | {{< maturity tier="deployed-proto" compact="true" >}} | Experimental ISS event-camera flight (Falcon Neuro, 2022–2024), ground SSA (EBSSA), Loihi 2 SatCom benchmarking | Operational orbital debris & proximity-navigation payloads (AstrAware), deep-space rad-hard neuromorphic chips |
@@ -54,7 +54,7 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 | 12 | **[Non-Cognitive Math & Science](#non-cognitive-science)** | Science, Math & Brain-Scale | {{< maturity tier="proto" compact="true" >}} | Loihi 2 FEM/PDE solvers (*Nat. Mach. Intell.*, 2025), QUBO & memristor/ferroelectric annealers | Multiphysics HPC replacement, learned spiking PDE foundation models |
 | 13 | **[Large-Scale AI & HPC](#large-scale-ai-hpc)** | Science, Math & Brain-Scale | {{< maturity tier="proto-early" compact="true" >}} | LHC trigger benchmarks (MP-AIMC & ORNL smart-pixel SNN filters) | Neuromorphic LLM inference (Loihi 2, N-MDLM), green AI data-center integration, climate modeling |
 | 14 | **[Radio Astronomy & Quantum](#radio-astronomy-quantum)** | Science, Math & Brain-Scale | {{< maturity tier="proto-early" compact="true" >}} | SNN RFI flagging on Xylo 2 (100 mW instrument-scaled), SND FRB pipelines, circuit-QED quantum reservoirs, 2D quantum AIMC | Cryogenic superconducting Josephson neuromorphic qubit controllers |
-| 15 | **[Industrial & Manufacturing](#industrial-manufacturing)** | Industrial, Grid & Environment | {{< maturity tier="proto" compact="true" >}} | CNI defect inspection, vibration predictive maintenance (DYNAP-SE prototype; Pulsar/AML100 edge silicon) | Fully autonomous closed-loop smart-factory self-tuning |
+| 15 | **[Industrial & Manufacturing](#industrial-manufacturing)** | Industrial, Grid & Environment | {{< maturity tier="deployed-proto" compact="true" >}} | Shipping industrial event cameras (uEye EVS, Triton2 EVS), CNI defect inspection, vibration predictive maintenance (DYNAP-SE prototype; Pulsar/AML100 edge silicon) | Fully autonomous closed-loop smart-factory self-tuning |
 | 16 | **[Energy & Smart Grids](#energy-smart-grids)** | Industrial, Grid & Environment | {{< maturity tier="proto" compact="true" >}} | Microgrid neuromorphic semantic communication, spiking immune smart-grid cyber protection | Utility-certified field-deployed neuromorphic protection relays |
 | 17 | **[Logistics & Telecom](#logistics-telecom)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | NeuHH *p*-hub routing, Lead Federated Neuromorphic Learning, SpikeHERO optical-electrical SNNs, event WSNs | Mainstream 6G semantic wireless infrastructure |
 | 18 | **[Smart Cities](#smart-cities)** | Industrial, Grid & Environment | {{< maturity tier="proto-early" compact="true" >}} | 24/7 event-based traffic monitoring (MEVDT, eTraM) | Verified city-scale neuromorphic cognitive deployments |
@@ -97,7 +97,7 @@ Reducing a digital SNN classifier's energy by 100x can yield modest total-system
 {{% /callout %}}
 
 {{% callout variant="caveat" title="Evidence Caveat: Simulated SOP Counts vs. Silicon-Measured Power" %}}
-Many SNN studies report *estimated* energy based on synaptic-operation (SOP) counts or scaled projections rather than direct on-chip power measurements. Where energy numbers are estimated, modeled, or extrapolated rather than measured directly on physical silicon, this guide flags them explicitly.
+Many SNN studies report *estimated* energy based on synaptic-operation (SOP) counts or scaled projections rather than direct on-chip power measurements. Where energy numbers are estimated, modeled, or extrapolated rather than measured directly on physical silicon, this guide flags them explicitly. For hardware-normalized evaluation protocols, see our [standardized neuromorphic benchmarks](/neuromorphic-computing/software/benchmarks/) directory (including [NeuroBench](/neuromorphic-computing/software/benchmarks/neurobench/)).
 {{% /callout %}}
 
 <!-- FIGURE BRIEF (Figure 1 - End-to-End Event-Driven Co-Design vs. Clocked AFE/ADC Power Floor):
@@ -113,9 +113,9 @@ Suggested Caption: Architectural contrast showing why eliminating clock-driven f
 Suggested Alt Text: Two-row pipeline diagram comparing a clocked frame-based sensor-ADC-DRAM-GPU stack against an asynchronous event-driven sensor-AER-neuromorphic stack.
 -->
 
-### Hardware & Open-Ecosystem Landscape (as of December 2026)
+### Hardware & Open-Ecosystem Landscape (as of January 2027)
 
-Compare specifications across documented commercial and academic chips in the [Neuromorphic Hardware Guide](/neuromorphic-computing/hardware/) and explore compilers, simulators, and toolchains in the [Neuromorphic Software Guide](/neuromorphic-computing/software/).
+Compare specifications across documented commercial and academic chips in the [Neuromorphic Hardware Guide](/neuromorphic-computing/hardware/) and explore [SNN frameworks](/neuromorphic-computing/software/snn-frameworks/), [simulators](/neuromorphic-computing/software/simulators/), and [compilers and intermediate representations](/neuromorphic-computing/software/compilers/) in the [Neuromorphic Software Guide](/neuromorphic-computing/software/).
 
 - **Commercial edge & event-vision silicon:**[^edgechips2026][^visionvendors2026][^christensen2022]
   - **[BrainChip Akida](/neuromorphic-computing/hardware/akida-brainchip/):** AKD1000 / AKD1500 in volume production (AKD1500 commercial production shipments announced June 2026; M.2, PCIe, and SPI variants shipping via BrainChip Shop and DigiKey by Oct 2026) for edge vision, audio, and anomaly workloads, supporting SNNs alongside quantized event-based CNNs.
@@ -137,7 +137,7 @@ Maturity badges appear in both the interactive matrix and every vertical header 
 - {{< maturity tier="proto" >}} Active applied research with working hardware or standardized dataset prototypes.
 - {{< maturity tier="early" >}} Early-stage, simulated, or conceptual research.
 
-Mixed ratings (such as {{< maturity tier="deployed-proto" compact="true" >}} or {{< maturity tier="proto-early" compact="true" >}}) indicate verticals that span shipping silicon or flight-tested subsystems alongside still-conceptual frontiers. *Note: For consumer and edge verticals, `deployed` reflects commercially shipping neuromorphic silicon or sensors targeting the use case; named end-product deployments are noted explicitly where public.*
+Mixed ratings (such as {{< maturity tier="deployed-proto" compact="true" >}} or {{< maturity tier="proto-early" compact="true" >}}) indicate verticals that span shipping silicon or flight-tested subsystems alongside still-conceptual frontiers. *Note: For consumer and edge verticals, **Pilots & Deployed** reflects commercially shipping neuromorphic silicon or sensors targeting the use case; named end-product deployments are noted explicitly where public.*
 
 {{% callout variant="info" title="Verified Permissive Open-License Reference Policy" %}}
 Every academic paper cited in [Selected References](#references) carries a verified permissive open license (`CC BY`, `CC BY-SA`, or `CC0`) guaranteeing downstream reuse, adaptation, and redistribution rights. Closed-copyright papers, `arXiv` default non-exclusive preprints, and `NC`/`ND`-restricted works are excluded. Where a journal Version of Record is paywalled, the explicitly licensed `CC BY 4.0` arXiv preprint is linked and labeled accordingly. Federal agency works, DOE OSTI technical reports (public-release contractor/government-sponsored records), research grants, government solicitations, open-licensed science news (`ERCIM News`), and vendor disclosures are explicitly typed and linked to verifiable public records.
@@ -267,17 +267,12 @@ One of the most extensively benchmarked biomedical SNN applications.
 Literature searches in psychiatry frequently return false positives where *"neuromorphic"* refers to **neuroanatomical brain morphology** (e.g., structural MRI cortical-thickness continua in Major Depressive Disorder) rather than neuromorphic computing hardware. Separate these strictly when building citation corpora.
 {{% /callout %}}
 
-#### 1.8 Drug Development & Disease Modeling {#drug-development}
+#### 1.8 Drug Modeling & Conceptual Medical Frontiers {#emerging-medical}
 
 {{< maturity tier="early" compact="true" >}}
 
-- Simulating aberrant network synchronization (e.g., ictal epileptiform oscillations or neurodegenerative synaptic loss) on brain-scale neuromorphic hardware as a rapid *in silico* assay for target discovery and therapeutic perturbation testing (overlapping with [Section 11](#neuroscience-connectomics) and the [Biohybrid / Wetware Sidebar](#biohybrid-sidebar)).
-
-#### 1.9 Emerging & Frontier Medical Applications {#emerging-medical}
-
-{{< maturity tier="early" compact="true" >}}
-
-- Adaptive respiratory pacing, flexible gut/enteric sensing, skin-to-skin haptic communication, telepresence surgical haptics, and speculative long-horizon topics (cognitive enhancement, brain-to-brain interfaces) remain conceptual/future work.
+- <span id="drug-development"></span>**Drug development & disease modeling:** Simulating aberrant network synchronization (e.g., ictal epileptiform oscillations or neurodegenerative synaptic loss) on brain-scale neuromorphic hardware as a rapid *in silico* assay for target discovery and therapeutic perturbation testing (overlapping with [Section 11](#neuroscience-connectomics) and the [Biohybrid / Wetware Sidebar](#biohybrid-sidebar)).
+- **Emerging & conceptual frontiers:** Adaptive respiratory pacing, flexible gut/enteric sensing, skin-to-skin haptic communication, telepresence surgical haptics, and speculative long-horizon topics (cognitive enhancement, brain-to-brain interfaces) remain conceptual/future work.
 
 ## Part II: Sensing, Audio & Consumer Edge Platforms {#part-sensing-edge}
 
@@ -683,7 +678,7 @@ Suggested Alt Text: Five-lane horizontal diagram depicting always-on neuromorphi
 
 ### 15. Industrial & Manufacturing (Industry 4.0) {#industrial-manufacturing}
 
-{{< vertical-meta maturity="proto" cluster="Industrial, Grid & Environment" drivers="Battery-powered rotating-asset monitoring, high-speed defect inspection, ICS resilience" substrates="Mixed-Signal Analog SNN; Analog Non-Spiking ML; Hybrid SNN + MCU; Event Vision (CNI)" guides="DYNAP-SE2|/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/" >}}
+{{< vertical-meta maturity="deployed-proto" cluster="Industrial, Grid & Environment" drivers="Battery-powered rotating-asset monitoring, high-speed defect inspection, ICS resilience" substrates="Mixed-Signal Analog SNN; Analog Non-Spiking ML; Hybrid SNN + MCU; Event Vision (CNI)" guides="DYNAP-SE2|/neuromorphic-computing/hardware/dynap-se2-institute-of-neuroinformatics/;Pulsar|/neuromorphic-computing/hardware/pulsar-by-innatera/" >}}
 
 #### 15.1 Predictive Maintenance
 
@@ -700,7 +695,7 @@ Suggested Alt Text: Five-lane horizontal diagram depicting always-on neuromorphi
 
 #### 15.3 Quality Inspection & Computational Neuromorphic Imaging (CNI)
 
-{{< maturity tier="proto" compact="true" >}}
+{{< maturity tier="deployed-proto" compact="true" >}}
 
 - **Dynamic defect inspection:** Event-based cameras paired with modulated illumination (Computational Neuromorphic Imaging, CNI) inspect ultrafast production lines and micron-scale defects under shifting lighting without motion blur,[^zhu2025cni] backed by optical linear-systems frameworks linking event sensing and computational imaging.[^kruger2026cni] *(Shipping industrial event-vision cameras are covered in [Section 4.1](#imaging-hearables-hci).)*
 

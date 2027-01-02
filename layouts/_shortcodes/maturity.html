@@ -1,19 +1,19 @@
 {{- $tier := .Get "tier" | default (.Get 0) | default "proto" -}}
 {{- $compact := eq (printf "%v" (.Get "compact" | default "")) "true" -}}
 {{- $labels := dict
-  "deployed" "Deployed / Pilot"
-  "deployed-proto" "Commercial/Flight Pilots & Prototypes"
+  "deployed" "Pilots & Deployed"
+  "deployed-proto" "Pilots & Prototypes"
   "proto" "Hardware & Dataset Prototypes"
   "proto-early" "Prototypes & Early Research"
   "early-proto" "Early & Emerging Prototypes"
   "early" "Early / Conceptual"
 -}}
 {{- $compactLabels := dict
-  "deployed" "Deployed / Pilot"
-  "deployed-proto" "Pilot & Prototypes"
+  "deployed" "Pilots & Deployed"
+  "deployed-proto" "Pilots & Prototypes"
   "proto" "Prototype"
-  "proto-early" "Prototype & Early"
-  "early-proto" "Early & Prototype"
+  "proto-early" "Prototypes & Early"
+  "early-proto" "Early & Prototypes"
   "early" "Early / Conceptual"
 -}}
 {{- $groups := dict

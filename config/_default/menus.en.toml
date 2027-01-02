@@ -25,7 +25,7 @@ weight = 2
 slot = "primary"
 badge_key = "new"
 icon = "fas fa-layer-group"
-description = "Interactive map of 24 verticals, maturity tiers, substrates, and 138 open-licensed references."
+description = "Interactive map of 24 verticals, maturity tiers, substrates, and 138 verified open-licensed and public sources."
 
 [[main]]
 parent = "learn"

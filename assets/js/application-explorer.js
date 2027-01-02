@@ -109,7 +109,7 @@ const initFramingTabs = (article) => {
   const shortLabels = {
     'Core Value Proposition': 'Core Value',
     'Architectural Boundaries & System-Level Caveats': 'Architectural Boundaries',
-    'Hardware & Open-Ecosystem Landscape (as of December 2026)': 'Hardware Landscape (Dec 2026)',
+    'Hardware & Open-Ecosystem Landscape (as of January 2027)': 'Hardware Landscape (Jan 2027)',
     'Maturity Signals & Open-License Reference Policy': 'Maturity & Open Licenses',
   };
 
@@ -360,6 +360,7 @@ const initVerticalPanels = (article) => {
       row.className = 'vertical-subheading-row';
       subH.before(row);
       row.appendChild(subH);
+      row.appendChild(document.createTextNode(' '));
       row.appendChild(pillEl);
       if (removeHost) removeHost.remove();
     });
@@ -502,7 +503,7 @@ const initSubnavStickyAndSpy = () => {
     navEntries.forEach((entry) => {
       const navRect = entry.nav.getBoundingClientRect();
       const panelRect = entry.panel.getBoundingClientRect();
-      const stuck = isDesktop && navRect.top <= stickyTop + 2 && panelRect.bottom > stickyTop + navRect.height + 24;
+      const stuck = isDesktop && navRect.top <= stickyTop + 2 && panelRect.bottom > stickyTop + navRect.height;
       entry.nav.classList.toggle('is-stuck', stuck);
 
       const spyLine = window.scrollY + stickyTop + navRect.height + 36;
