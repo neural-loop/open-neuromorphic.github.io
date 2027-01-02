@@ -161,24 +161,24 @@
         {{ end }}
       {{ end }}
 
-      <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div class="lg:col-span-8 min-w-0">
-          {{ partial "components/hub-context-banner.html" (dict "ctx" . "section" "applications") }}
-        </div>
-        <div class="lg:col-span-4 min-w-0 lg:mt-10">
-          {{ partial "components/page-maintainers.html" . }}
-        </div>
+      <div class="mt-12">
+        {{ partial "components/hub-context-banner.html" (dict "ctx" . "section" "applications") }}
       </div>
 
-      <div class="mt-12">
-        {{ partial "components/content-contribute-cta.html" (dict
-          "ctx" .
-          "icon" "solid compass"
-          "title" "Help Shape the <span class=\"gradient-text\">Applications Taxonomy</span>"
-          "description" "Share hardware-validated field pilots, verified open-licensed primary papers, or vertical taxonomy feedback with Open Neuromorphic researchers in #taxonomy-dev."
-          "link" (partial "helpers/site-link.html" "discord_invite")
-          "link_text" "Join #taxonomy-dev on Discord"
-        ) }}
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 min-w-0">
+          {{ partial "components/content-contribute-cta.html" (dict
+            "ctx" .
+            "icon" "solid compass"
+            "title" "Help Shape the <span class=\"gradient-text\">Applications Taxonomy</span>"
+            "description" "Share hardware-validated field pilots, verified open-licensed primary papers, or vertical taxonomy feedback with Open Neuromorphic researchers in #taxonomy-dev."
+            "link" (partial "helpers/site-link.html" "discord_invite")
+            "link_text" "Join #taxonomy-dev on Discord"
+          ) }}
+        </div>
+        <div class="lg:col-span-4 min-w-0">
+          {{ partial "components/page-maintainers.html" . }}
+        </div>
       </div>
     </div>
   </div>

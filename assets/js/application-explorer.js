@@ -18,13 +18,17 @@ const getHeaderOffset = () => {
 
 const smoothScrollTo = (target, hash) => {
   if (!target) return;
+  const scrollTarget = (target.matches('h2.part-banner__title, h3.vertical-panel__title')
+    ? target.closest('.part-banner, .vertical-panel')
+    : null) || target;
   const headerEl = document.querySelector('header');
   const clusterBar = document.getElementById('apps-cluster-bar');
   const headerH = headerEl ? headerEl.getBoundingClientRect().height : 72;
-  const targetDocTop = target.getBoundingClientRect().top + window.scrollY;
-  const barDocTop = clusterBar ? clusterBar.getBoundingClientRect().top + window.scrollY : Infinity;
-  const barH = clusterBar && targetDocTop >= barDocTop - 40 ? clusterBar.getBoundingClientRect().height : 0;
-  const offset = Math.round(headerH + barH + 14);
+  const targetDocTop = scrollTarget.getBoundingClientRect().top + window.scrollY;
+  const firstPart = document.querySelector('.part-banner');
+  const firstPartDocTop = firstPart ? firstPart.getBoundingClientRect().top + window.scrollY : Infinity;
+  const barH = clusterBar && targetDocTop >= firstPartDocTop - 10 ? clusterBar.getBoundingClientRect().height : 0;
+  const offset = Math.round(headerH + barH + 16);
   const top = targetDocTop - offset;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
