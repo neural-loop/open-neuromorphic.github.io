@@ -67,8 +67,6 @@ Suggested Alt Text: 2D scatter map plotting 24 neuromorphic application vertical
 
 {{% /application-explorer %}}
 
----
-
 ## How to Read This Guide: Advantages, Boundaries & Hardware Landscape {#how-to-read}
 
 This reference informs Open Neuromorphic's [Content Taxonomy Initiative](/blog/charting-the-path-forward/) alongside our companion [Research Landscape of Neuromorphic Science](/blog/research-landscape-neuromorphic-science/).
@@ -281,8 +279,6 @@ Literature searches in psychiatry frequently return false positives where *"neur
 
 - Adaptive respiratory pacing, flexible gut/enteric sensing, skin-to-skin haptic communication, telepresence surgical haptics, and speculative long-horizon topics (cognitive enhancement, brain-to-brain interfaces) remain conceptual/future work.
 
----
-
 ## Part II: Sensing, Audio & Consumer Edge Platforms {#part-sensing-edge}
 
 Four of these five verticals represent the closest commercial entry points for neuromorphic engineering (with photonics pursuing longer-horizon telecom and RF links): asynchronous sensors eliminate redundant data capture at the physical transducer, while sub-milliwatt edge chips deliver always-on audio, vision, and optical processing directly on device.
@@ -407,8 +403,6 @@ Photonic neuromorphic architectures use light rather than electrons to achieve *
 - **Hybrid optical-electrical 6G fiber chips:** EU SpikeHERO (launched Oct 2025) extends optical-electrical SNN equalization toward real-time telecom fiber monitoring ([Section 17.2](#telecommunications)).[^eu2025spikehero]
 - **All-optical packet networking:** Integrated photonic reservoir computers with all-optical readout demonstrate 3-bit optical packet-header recognition and high-speed nonlinear optical logic without O-E-O bottlenecks.[^ma2023photonic]
 - **Wideband RF photonics:** Analog RF-photonic deep-learning processors (MAFT-ONN) achieve 60 ns time-of-flight latency per layer *(1 ms Gabor-limit readout)* for wideband wireless modulation classification ([Section 21.2](#defense-cybersecurity)).[^rfphotonic2025]
-
----
 
 ## Part III: Embodied Autonomy, Mobility & Extreme Environments {#part-autonomy-mobility}
 
@@ -557,8 +551,6 @@ Subsea and littoral environments impose severe battery, acoustic-clutter, and op
 - **Underwater optical ISAC (U-OISAC):** Experimental systems pair modulated LED transmitters with an event-camera receiver on underwater vehicles, recovering high-speed optical wireless data while exploiting negative-event counts to estimate water turbidity in real time without dedicated turbidity probes.[^fang2026uoisac]
 - **Exploratory subsea autonomy:** Conceptual and early research explores spiking hydrophone/sonar clutter rejection and bio-inspired multimodal fusion (hydrodynamic flow and magnetoreception) for long-endurance GPS-denied operation.
 
----
-
 ## Part IV: Scientific, Mathematical & Brain-Scale Computing {#part-science-brain-scale}
 
 A major post-2022 shift expanded neuromorphic engineering far beyond sensory perception into whole-connectome neuroscience, sparse PDE solving, combinatorial optimization, collider triggers, radio astronomy, and quantum/cryogenic control.
@@ -671,8 +663,6 @@ Suggested Alt Text: Three-panel scientific schematic showing a spiking finite-el
 - **Quantum many-body physics *(AIMC boundary)*:** Analog in-memory computing architectures benchmarked for evaluating 2D quantum many-body ground states via neural-network wavefunctions.[^aplml2023]
 - **Quantum neuromorphic & reservoir computing:** Coherently coupled quantum oscillators,[^dudas2023qrc] experimental circuit-QED superconducting-resonator quantum reservoirs (read out via an ancilla qubit),[^carles2026qrc] and noisy/memory-augmented quantum reservoir architectures[^burgess2025qrc][^ercim2026] harness quantum Hilbert-space dynamics for temporal signal processing.
 - **Cryogenic & superconducting spiking hardware:** Josephson-junction Single Flux Quantum (SFQ) synaptic weighting circuits[^schneider2020sfq] and bio-inspired superconducting spiking neurons operating at picosecond, attojoule energy scales[^schegolev2023jj] are researched for ultra-low-dissipation control and readout directly inside cryogenic dilution refrigerators.
-
----
 
 ## Part V: Industrial, Infrastructure & Environmental Operations {#part-industrial-infrastructure}
 
@@ -806,8 +796,6 @@ While smart-city infrastructure is frequently cited as a long-term target for ev
 
 - **Food quality, ripeness & ambient air monitoring:** Neuromorphic olfactory SNNs and visual-olfactory crossmodal synaptic devices target food freshness and quality assessment (such as distinguishing spoiled vs. fresh eggs and classifying wines), mixed/toxic gas detection, and ambient air-quality monitoring, complemented by multimodal vision-tactile ripeness detection and artificial gustatory ("electronic tongue") food-safety sensors (see [Section 2.3](#olfactory-sensing)).[^xue2024enose][^lu2024]
 
----
-
 ## Part VI: Security, Defense, Hazard & Financial Systems {#part-security-finance}
 
 High-stakes threat detection, physical-layer cryptography, radiological monitoring, and streaming fraud detection share a common constraint: spotting rare, adversarial anomalies in real time under strict power, privacy, or explainability budgets.
@@ -907,8 +895,6 @@ Commercial deployments in BFSI remain largely proposed or proprietary; however, 
 
 - **High-frequency trading & risk modeling:** Proposed for sub-millisecond streaming order-book pattern recognition and lower-carbon ML inference in banking/insurance operations, though rigorous public hardware benchmarks remain scarce.
 - **Neuromorphic consensus concepts:** Early conceptual proposals explore replacing energy-intensive Proof-of-Work mining with spiking-dynamics consensus protocols for sustainable decentralized ledgers, though rigorous hardware-validated benchmarks remain absent.
-
----
 
 ## Boundary Sidebar: Synthetic Biological Intelligence (SBI) / Biohybrid Wetware {#biohybrid-sidebar}
 
