@@ -105,6 +105,7 @@
 
   :is(.content, .prose) :is(p, blockquote, td, th, figcaption) a:not(.btn):not([class*="no-underline"]):not(.footnote-ref):not(.footnote-backref):not(.glossary-term),
   :is(.content, .prose) > :is(ul, ol) li a:not(.btn):not([class*="no-underline"]):not(.footnote-ref):not(.footnote-backref):not(.glossary-term),
+  :is(.content, .prose) :is(.vertical-panel__body, .guide-callout__body, .apps-framing-tabs__inner) > :is(ul, ol) li a:not(.btn):not([class*="no-underline"]):not(.footnote-ref):not(.footnote-backref):not(.glossary-term),
   a.styled-link:not(.footnote-ref):not(.footnote-backref):not(.glossary-term) {
     color: var(--color-link);
     border-bottom: 0;
@@ -132,6 +133,7 @@
   .dark {
     :is(.content, .prose) :is(p, blockquote, td, th, figcaption) a:not(.btn):not([class*="no-underline"]):not(.footnote-ref):not(.footnote-backref):not(.glossary-term),
     :is(.content, .prose) > :is(ul, ol) li a:not(.btn):not([class*="no-underline"]):not(.footnote-ref):not(.footnote-backref):not(.glossary-term),
+    :is(.content, .prose) :is(.vertical-panel__body, .guide-callout__body, .apps-framing-tabs__inner) > :is(ul, ol) li a:not(.btn):not([class*="no-underline"]):not(.footnote-ref):not(.footnote-backref):not(.glossary-term),
     a.styled-link:not(.footnote-ref):not(.footnote-backref):not(.glossary-term) {
       color: var(--color-link);
       text-decoration-color: var(--color-primary-hover);
